@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.3 · 2026-12-02
+Version 0.4 · 2026-12-03
 
 ## Requirements (from kickoff)
 
@@ -53,7 +53,7 @@ Version 0.3 · 2026-12-02
 
 | # | Topic | Decision |
 |---|-------|----------|
-| D23 | Channel | Direct download: signed + notarized .dmg on GitHub Releases, Homebrew cask, Sparkle auto-update. Code kept sandbox-friendly (security-scoped bookmarks). |
+| D23 | Channel | Direct download: signed + notarized .dmg on GitHub Releases, Homebrew cask, Sparkle auto-update (EdDSA public key `qLIfwnrI…` in Release builds only; feed at thom-preemptive.github.io/sightline/appcast.xml on `gh-pages`, updated by the release workflow; build number = commit count). Code kept sandbox-friendly (security-scoped bookmarks). |
 | D24 | Apple Developer | Use existing preEmptive Apple Developer team (Team ID `D438B49WZ6`). Release builds are Developer ID signed and notarized; dev builds stay ad-hoc signed so contributors build without certificates. |
 | D25 | Min macOS | macOS 26+, `SpeechAnalyzer` only. |
 | D26 | GitHub owner | Personal account `thom-preemptive`, public repo. |

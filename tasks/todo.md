@@ -75,7 +75,9 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [ ] Run scripts/setup-signing-secrets.sh (export .p12 + notary .p8 → GitHub secrets) (Thom)
 - [x] `scripts/release.sh`: archive → notarize (`notarytool`) → staple → dmg (untested until signing identity exists)
 - [x] Sparkle 2.10 integrated; updater inactive until `SIGHTLINE_SPARKLE_PUBLIC_KEY` set
-- [ ] Generate Sparkle EdDSA keys (Thom: private key stays in his keychain / CI secret); appcast via `generate_appcast` on GitHub Pages
+- [x] Sparkle EdDSA keys generated (private key in login keychain); public key in project.yml (Release)
+- [x] Appcast feed on gh-pages; release workflow signs + appends entries (scripts/appcast.sh)
+- [ ] Run scripts/setup-sparkle-secret.sh to put the private key in CI + back it up to the vault (Thom)
 - [x] `.github/workflows/release.yml` on `v*` tags: signed+notarized dmg with secrets, unsigned zip prerelease without
 - [x] Homebrew cask template `packaging/sightline.rb`
 - Verified: Release config builds; ad-hoc signature has hardened runtime + audio-input entitlement.

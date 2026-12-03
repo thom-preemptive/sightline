@@ -19,18 +19,22 @@ settings:
     # Set SIGHTLINE_APTABASE_APP_KEY in a local xcconfig or CI secret; never hard-code in forks' PRs.
     SIGHTLINE_APTABASE_APP_KEY: ""
     SIGHTLINE_APTABASE_HOST: ""
-    # Sparkle (D23). Empty key = updater disabled. Generate with Sparkle's generate_keys.
+    # Sparkle (D23). Empty key = updater disabled; only Release builds carry the key, so dev
+    # builds never check for updates. Private key: login keychain + SPARKLE_PRIVATE_KEY secret.
     SIGHTLINE_SPARKLE_PUBLIC_KEY: ""
     SIGHTLINE_SPARKLE_FEED_URL: "https://thom-preemptive.github.io/sightline/appcast.xml"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
-    # Signing (DECISIONS D24): dev builds are ad-hoc signed; scripts/release.sh and the release
-    # workflow override CODE_SIGN_IDENTITY="Developer ID Application" for distribution.
+    # Signing (DECISIONS D24): builds are ad-hoc signed; scripts/release.sh re-signs the archive
+    # for Developer ID via xcodebuild -exportArchive.
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
     DEVELOPMENT_TEAM: D438B49WZ6
     ENABLE_HARDENED_RUNTIME: YES
+  configs:
+    Release:
+      SIGHTLINE_SPARKLE_PUBLIC_KEY: "qLIfwnrIXipwW4Q+76leP7iKebLJS+hvZPBYeQ65K7M="
 
 targets:
   Sightline:
