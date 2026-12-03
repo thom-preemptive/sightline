@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.1 · 2026-12-02
+Version 0.2 · 2026-12-02
 
 ## Requirements (from kickoff)
 
@@ -72,9 +72,20 @@ Version 0.1 · 2026-12-02
 | D34 | Repo name | GitHub repo `thom-preemptive/sightline`; local folder renamed `~/dev/teleprompter` → `~/dev/sightline`. "Teleprompter" kept as README keyword and repo topic. |
 | D35 | README | Hero: webcam dot with one word below it, ORP letter in red; tagline along the lines of "Look them in the eye. Read every word."; animated SVG of scroll morphing into RSVP, generated from the app's own renderer; "eyes stay on the lens" diagram; privacy/telemetry promise block; one-line Homebrew install. |
 
+### Implementation clarifications (2026-12-02)
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D36 | Resync jump | Under speech-follow, if the speaker is >20 words ahead of the display (skipped a section), the display jumps to them. This is a re-sync, not a speed-up, so D6 still holds. |
+| D37 | Markdown parsing | Own small parser instead of `swift-markdown`: no dependency, keeps source line per word for editor jump. |
+| D38 | Phrase ORP | In phrase mode the fixation letter is the ORP rule applied to the whole phrase, snapped to the nearest letter. |
+| D39 | Pedal keys | PageUp/PageDown/arrows step paragraph (Scroll) or phrase (RSVP) while Sightline is frontmost and no text field has focus; global capture of PageUp/PageDown is opt-in. |
+| D40 | Telemetry key | Aptabase app key is a build setting (`SIGHTLINE_APTABASE_APP_KEY`), empty by default; builds without it cannot send anything. |
+
 ### Pending inputs
 
 - Apple Developer Team ID (from Thom) — unblocks signing and notarization (D24).
+- Aptabase app key (create app at aptabase.com or self-host) — unblocks telemetry delivery (D32).
 
 Environment facts (2026-12-02): macOS 27.2.1, Xcode 27.2, GitHub CLI signed in as `thom-preemptive`, no code-signing identities in keychain.
 
