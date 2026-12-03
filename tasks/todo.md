@@ -55,7 +55,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Speed ceiling rule; RSVP hold-until-caught-up (Pacer)
 - Verified: ScriptAlignerTests, PacerTests; `scripts/speech-check.sh` runs synthesized speech through the real on-device analyzer and tracks word by word.
 - [ ] Live read-through with a real microphone (needs Thom: mic permission prompt)
-- [ ] Measure recognition latency for telemetry
+- [x] Recognition latency (audio time → result time) reported as mean ms in session_ended
 
 ## M7 — Controls (D10) ✅
 - [x] Carbon global hotkeys (no Accessibility permission), rebindable in Settings

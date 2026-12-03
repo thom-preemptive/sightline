@@ -153,7 +153,9 @@ final class AppModel {
         guard let start = sessionStart else { return }
         sessionStart = nil
         let e = engine
-        telemetry.track("session_ended", [
+        var latency: [String: TelemetryValue] = [:]
+        if let ms = voice.drainMeanLatency() { latency["recognitionLatencyMs"] = .int(Int(ms * 1000)) }
+        telemetry.track("session_ended", latency.merging([
             "durationSec": .int(Int(CACurrentMediaTime() - start)),
             "mode": .label(settings.s.mode.rawValue),
             "voice": .label(settings.s.voiceMode.rawValue),
@@ -162,7 +164,7 @@ final class AppModel {
             "syncLosses": .int(e.syncLosses),
             "resyncJumps": .int(e.resyncJumps),
             "frameDropShare": .double(e.frames > 0 ? Double(e.frameDrops) / Double(e.frames) : 0),
-        ])
+        ]) { $1 })
     }
 
     // MARK: Hotkeys (D10)

@@ -36,6 +36,15 @@ final class VoiceEngine {
     @ObservationIgnored private var resultsTask: Task<Void, Never>?
     @ObservationIgnored private var finalized: [String] = []
     @ObservationIgnored private var noiseFloor: Double = 0.01
+    @ObservationIgnored private var audioStart: CFTimeInterval?
+    /// Recognition latency samples (seconds from speech to result), for telemetry (D31).
+    @ObservationIgnored private(set) var latencySamples: [Double] = []
+
+    /// Mean latency since the last call, then reset.
+    func drainMeanLatency() -> Double? {
+        defer { latencySamples = [] }
+        return latencySamples.isEmpty ? nil : latencySamples.reduce(0, +) / Double(latencySamples.count)
+    }
 
     var isRunning: Bool { audioEngine != nil }
 
@@ -98,6 +107,7 @@ final class VoiceEngine {
                 do {
                     for try await result in transcriber.results {
                         let text = String(result.text.characters)
+                        self?.recordLatency(audioEnd: result.range.end.seconds)
                         self?.handleTranscript(text, isFinal: result.isFinal)
                     }
                 } catch {
@@ -122,6 +132,7 @@ final class VoiceEngine {
             return
         }
         audioEngine = engine
+        audioStart = CACurrentMediaTime()
         self.pipe = pipe
         recognitionEnabled = transcriber != nil
         if case .failed = status {} else { status = .listening }
@@ -157,6 +168,13 @@ final class VoiceEngine {
     }
 
     // MARK: Handlers
+
+    private func recordLatency(audioEnd: Double) {
+        guard let start = audioStart, audioEnd.isFinite, audioEnd > 0 else { return }
+        let latency = CACurrentMediaTime() - start - audioEnd
+        if latency >= 0, latency < 10 { latencySamples.append(latency) }
+        if latencySamples.count > 2000 { latencySamples.removeFirst(1000) }
+    }
 
     private func handleLevel(_ rms: Double) {
         // Adaptive noise floor: drifts down quickly, up slowly.
