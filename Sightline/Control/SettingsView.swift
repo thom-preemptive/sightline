@@ -8,9 +8,10 @@ struct SettingsView: View {
             Tab("RSVP & PRISM", systemImage: "eye") { RSVPSettings() }
             Tab("Voice", systemImage: "waveform") { VoiceSettings() }
             Tab("Hotkeys", systemImage: "keyboard") { HotKeySettings() }
+            Tab("AI", systemImage: "sparkles") { AISettingsView() }
             Tab("Privacy", systemImage: "hand.raised") { PrivacySettings() }
         }
-        .frame(width: 560, height: 480)
+        .frame(width: 620, height: 560)
     }
 }
 

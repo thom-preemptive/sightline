@@ -84,6 +84,7 @@ final class AppSettings {
         var hotKeys: [HotKeyAction: KeyCombo] = HotKeyAction.defaults
         var pedalKeysGlobal = false
         var speechLocale: String?
+        var ai = AISettings()
 
         init() {}
         // Tolerate older blobs missing newer keys.
@@ -104,6 +105,7 @@ final class AppSettings {
             hotKeys = (try? c.decode([HotKeyAction: KeyCombo].self, forKey: .hotKeys)) ?? d.hotKeys
             pedalKeysGlobal = (try? c.decode(Bool.self, forKey: .pedalKeysGlobal)) ?? d.pedalKeysGlobal
             speechLocale = try? c.decode(String.self, forKey: .speechLocale)
+            ai = (try? c.decode(AISettings.self, forKey: .ai)) ?? d.ai
         }
     }
 

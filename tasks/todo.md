@@ -62,11 +62,11 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Pedal keys while frontmost (not in text fields); optional global PageUp/PageDown
 - [ ] Test with a physical Bluetooth clicker
 
-## M8 — Telemetry (D30–D32) ✅ (needs Aptabase app key)
+## M8 — Telemetry (D30–D32) ✅
 - [x] `TelemetryBackend` protocol, no-op default, `SIGHTLINE_NO_TELEMETRY` compile flag
 - [x] Aptabase backend (key from build setting `SIGHTLINE_APTABASE_APP_KEY`); MetricKit crash/hang counts; opt-in sheet; sent-events log; resettable install ID
 - [x] Events: app_launched, session_started/ended (tracking share, sync losses, resync jumps, frame-drop share), mode_switched, diagnostics
-- [ ] Create Aptabase app, add key as CI secret / local xcconfig
+- [x] Create Aptabase app, add key as CI secret / local xcconfig (US region; events confirmed arriving)
 - [ ] Proxy check: zero requests before consent
 
 ## M9 — Release pipeline (D21, D23, D24)
@@ -96,8 +96,9 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] `PrismWindow` (prev/current/next per paragraph rules) + unit tests
 - [x] PRISM view: fixed ORP center, gray neighbours, 80 ms slide
 - [x] Mode drop-down; ⌃⌥M cycles three modes; remove RSVP corner look-ahead
-- [ ] AI providers: Apple Foundation Models, Anthropic, OpenAI-compatible; keys in Keychain
-- [ ] Prompt template library (10 built-ins, edit/duplicate/delete/add/reset) + tests
-- [ ] Settings → AI tab; one-time cloud notice; PRIVACY.md
-- [ ] Editor AI side panel: template, instruction, Improve Selection / Whole Script, before/after, Accept (undoable) / Reject
-- [ ] Verify: build, tests, screenshots of PRISM and the AI panel
+- [x] AI providers: Apple Foundation Models, Anthropic, OpenAI-compatible; keys in Keychain
+- [x] Prompt template library (10 built-ins, edit/duplicate/delete/add/reset) + tests
+- [x] Settings → AI tab; one-time cloud notice; PRIVACY.md
+- [x] Editor AI side panel: template, instruction, Improve Selection / Whole Script, before/after, Accept (undoable) / Reject
+- [x] Verify: build, 64 tests, offscreen renders of the AI panel and Settings → AI
+- [ ] Live check (needs the user's running instance closed): PRISM slide, ⌃⌥P cycle, a real AI rewrite + ⌘Z
