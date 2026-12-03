@@ -5,7 +5,7 @@
 set -euo pipefail
 
 DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM:-D438B49WZ6}"
-: "${NOTARY_PROFILE:?Set NOTARY_PROFILE (xcrun notarytool store-credentials profile name)}"
+NOTARY_PROFILE="${NOTARY_PROFILE:-sightline-notary}"  # created by scripts/setup-signing-secrets.sh
 
 VERSION=$(grep 'MARKETING_VERSION' project.yml | head -1 | sed -E 's/.*"(.*)".*/\1/')
 OUT=build/release
