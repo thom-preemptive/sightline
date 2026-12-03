@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Archive, sign (Developer ID), notarize, staple and package Sightline.
-# Disabled until DEVELOPMENT_TEAM is set in project.yml (DECISIONS D24). See tasks/todo.md M9.
+# Needs the Developer ID certificate in the keychain and a notarytool profile (DECISIONS D24).
 set -euo pipefail
 
-: "${DEVELOPMENT_TEAM:?Set DEVELOPMENT_TEAM (Apple Developer Team ID)}"
+DEVELOPMENT_TEAM="${DEVELOPMENT_TEAM:-D438B49WZ6}"
 : "${NOTARY_PROFILE:?Set NOTARY_PROFILE (xcrun notarytool store-credentials profile name)}"
 
 VERSION=$(grep 'MARKETING_VERSION' project.yml | head -1 | sed -E 's/.*"(.*)".*/\1/')

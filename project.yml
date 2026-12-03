@@ -25,11 +25,11 @@ settings:
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
-    # Signing: ad-hoc until the preEmptive Apple Developer Team ID is supplied (DECISIONS D24).
-    # To enable release signing set DEVELOPMENT_TEAM and CODE_SIGN_IDENTITY="Developer ID Application".
+    # Signing (DECISIONS D24): dev builds are ad-hoc signed; scripts/release.sh and the release
+    # workflow override CODE_SIGN_IDENTITY="Developer ID Application" for distribution.
     CODE_SIGN_STYLE: Manual
     CODE_SIGN_IDENTITY: "-"
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: D438B49WZ6
     ENABLE_HARDENED_RUNTIME: YES
 
 targets:

@@ -19,7 +19,7 @@ The `.xcodeproj` is generated and gitignored; `project.yml` is the source of tru
 - Telemetry is opt-in, behind the `Telemetry` protocol; nothing is sent before consent.
 - Speech recognition is on-device only (`SpeechAnalyzer`).
 - Keep code sandbox-friendly (security-scoped bookmarks for file access) even though v1 ships unsandboxed.
-- Signing is ad-hoc until the Apple Developer Team ID is set in `project.yml` (D24).
+- Team ID `D438B49WZ6` is in `project.yml`; dev builds are ad-hoc signed, releases use Developer ID (D24).
 - Every Swift file starts with `// SPDX-License-Identifier: GPL-3.0-or-later`.
 - Pure logic gets Swift Testing unit tests.
 - Plan in `tasks/todo.md`; record corrections in `tasks/lessons.md`.
