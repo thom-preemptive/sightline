@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-label="Animation: Sightline scroll mode with text gliding past a red reading line, then switching to RSVP mode flashing one phrase at a time pinned on a red letter.">
+  <title>Scroll mode, then RSVP mode</title>
+  <style>
+    .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; }
+    #scroll { animation: scrollvis 12s infinite; }
+    #scrolltext { animation: glide 12s infinite linear; }
+    #rsvp { animation: rsvpvis 12s infinite; opacity: 0; }
+    .orp { fill: #ff3b30; }
+    .label { font: 600 13px -apple-system, "SF Pro Text", Helvetica, Arial, sans-serif; letter-spacing: .12em; fill: #8e9099; }
+    @keyframes dim1 { 0%, 6% { fill: #f5f5f7 } 18%, 100% { fill: #5f616a } }
+    @keyframes dim2 { 0%, 18% { fill: #f5f5f7 } 32%, 100% { fill: #5f616a } }
+    .d1 { animation: dim1 12s infinite } .d2 { animation: dim2 12s infinite }
+    @keyframes scrollvis { 0%, 41% { opacity: 1 } 46%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes rsvpvis { 0%, 44% { opacity: 0 } 48%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @keyframes glide { 0% { transform: translateY(0) } 45% { transform: translateY(-120px) } 100% { transform: translateY(-120px) } }
+    @keyframes mlabel1 { 0%, 41% { opacity: 1 } 46%, 96% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes mlabel2 { 0%, 44% { opacity: 0 } 48%, 94% { opacity: 1 } 98%, 100% { opacity: 0 } }
+    @media (prefers-reduced-motion: reduce) { #scrolltext, #scroll, #rsvp { animation: none } #rsvp { opacity: 0 } }
+  </style>
+  <rect width="1200" height="300" rx="22" fill="#0b0c0f"/>
+  <rect x="60" y="40" width="1080" height="200" rx="12" fill="#000" stroke="#24262c"/>
+  <circle cx="600" cy="22" r="6" fill="#0a0a0a" stroke="#2c2f36" stroke-width="2"/>
+  <defs><clipPath id="strip"><rect x="60" y="40" width="1080" height="200" rx="12"/></clipPath></defs>
+  <g clip-path="url(#strip)">
+    <g id="scroll">
+      <g id="scrolltext" class="sans">
+        <text x="130" y="95" font-size="32" font-weight="600" fill="#f5f5f7" class="d1">Hi, I'm glad you're here. This strip sits right</text>
+        <text x="130" y="137" font-size="32" font-weight="600" fill="#f5f5f7" class="d2">under your camera, so when you read these</text>
+        <text x="130" y="179" font-size="32" font-weight="600" fill="#f5f5f7">words your eyes stay on the lens.</text>
+        <text x="600" y="235" text-anchor="middle" font-size="18" font-style="italic" fill="#6b6e78">⟨ smile, slow down ⟩</text>
+        <text x="130" y="291" font-size="32" font-weight="800" fill="#ffd98c">How it keeps pace</text>
+        <text x="130" y="333" font-size="32" font-weight="600" fill="#f5f5f7">Sightline listens to your voice on this Mac</text>
+      </g>
+      <path d="M66 103 l9 6 l-9 6z M1134 103 l-9 6 l9 6z" fill="#ff3b30"/>
+    </g>
+    <g id="rsvp">
+      <path d="M600 92 v14 M600 172 v14" stroke="#ff3b30" stroke-width="2" stroke-linecap="round" opacity=".7"/>
+      <style>@keyframes f0 { 0%, 49.17% { opacity: 0 } 49.18%, 54.03% { opacity: 1 } 54.04%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f0 12s infinite"><tspan x="586.8" text-anchor="end">H</tspan><tspan class="orp" x="600" text-anchor="middle">i</tspan><tspan x="613.2" text-anchor="start">,</tspan></text>
+      <style>@keyframes f1 { 0%, 54.33% { opacity: 0 } 54.34%, 59.20% { opacity: 1 } 59.21%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f1 12s infinite"><tspan x="586.8" text-anchor="end">I'm g</tspan><tspan class="orp" x="600" text-anchor="middle">l</tspan><tspan x="613.2" text-anchor="start">ad you're</tspan></text>
+      <style>@keyframes f2 { 0%, 59.50% { opacity: 0 } 59.51%, 64.37% { opacity: 1 } 64.38%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f2 12s infinite"><tspan x="586.8" text-anchor="end">h</tspan><tspan class="orp" x="600" text-anchor="middle">e</tspan><tspan x="613.2" text-anchor="start">re.</tspan></text>
+      <style>@keyframes f3 { 0%, 64.67% { opacity: 0 } 64.68%, 69.53% { opacity: 1 } 69.54%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f3 12s infinite"><tspan x="586.8" text-anchor="end">This </tspan><tspan class="orp" x="600" text-anchor="middle">s</tspan><tspan x="613.2" text-anchor="start">trip sits</tspan></text>
+      <style>@keyframes f4 { 0%, 69.83% { opacity: 0 } 69.84%, 74.70% { opacity: 1 } 74.71%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f4 12s infinite"><tspan x="586.8" text-anchor="end">righ</tspan><tspan class="orp" x="600" text-anchor="middle">t</tspan><tspan x="613.2" text-anchor="start"> under your</tspan></text>
+      <style>@keyframes f5 { 0%, 75.00% { opacity: 0 } 75.01%, 79.87% { opacity: 1 } 79.88%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f5 12s infinite"><tspan x="586.8" text-anchor="end">ca</tspan><tspan class="orp" x="600" text-anchor="middle">m</tspan><tspan x="613.2" text-anchor="start">era,</tspan></text>
+      <style>@keyframes f6 { 0%, 80.17% { opacity: 0 } 80.18%, 85.03% { opacity: 1 } 85.04%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f6 12s infinite"><tspan x="586.8" text-anchor="end">so </tspan><tspan class="orp" x="600" text-anchor="middle">w</tspan><tspan x="613.2" text-anchor="start">hen you</tspan></text>
+      <style>@keyframes f7 { 0%, 85.33% { opacity: 0 } 85.34%, 90.20% { opacity: 1 } 90.21%, 100% { opacity: 0 } }</style>
+      <text class="mono" font-size="44" font-weight="600" fill="#f5f5f7" y="155" style="opacity:0;animation:f7 12s infinite"><tspan x="586.8" text-anchor="end">read </tspan><tspan class="orp" x="600" text-anchor="middle">t</tspan><tspan x="613.2" text-anchor="start">hese words</tspan></text>
+    </g>
+  </g>
+  <text class="label" x="600" y="272" text-anchor="middle" style="animation: mlabel1 12s infinite">SCROLL · VOICE-PACED · READ WORDS DIM</text>
+  <text class="label" x="600" y="272" text-anchor="middle" style="opacity:0;animation: mlabel2 12s infinite">RSVP · ONE PHRASE AT A TIME · EYES NEVER MOVE</text>
+</svg>

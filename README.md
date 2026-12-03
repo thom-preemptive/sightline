@@ -32,6 +32,8 @@ Sightline pins a thin, black reading strip **directly beneath your camera** and 
 
 ## Two ways to read
 
+<p align="center"><img src="assets/modes.svg" alt="Animated: scroll mode gliding past the reading line, then RSVP flashing phrases pinned on a red letter" width="100%"></p>
+
 | **Scroll** | **RSVP** |
 |---|---|
 | Classic prompter. Text glides up past a reading line one-third of the way down the strip. | Rapid Serial Visual Presentation. One word or short phrase at a time, pinned in place, with the **Optimal Recognition Point** letter in red so your eyes never travel at all. |

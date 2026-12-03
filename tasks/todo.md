@@ -79,9 +79,10 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - Verified: Release config builds; ad-hoc signature has hardened runtime + audio-input entitlement.
 
 ## M10 — README showcase (D35)
-- [ ] Animated SVG of Scroll → RSVP morph rendered from the app's own renderer
-- [ ] "Eyes stay on the lens" diagram
-- [ ] Screenshots
+- [x] Animated SVG of Scroll → RSVP (`assets/modes.svg`, phrases/ORP from the app's chunking rules)
+- [x] "Eyes stay on the lens" diagram (`assets/gaze.svg`)
+- [x] Strip screenshots (Scroll, RSVP)
+- [ ] Control-window screenshot (blocked by a system permission dialog during capture)
 
 ## Pending inputs
 - Apple Developer Team ID (Thom)
