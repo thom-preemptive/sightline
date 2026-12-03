@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0A84FF"/><stop offset="1" stop-color="#3634A3"/></linearGradient>
+<linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient>
+<mask id="m"><rect x="0" y="150" width="1024" height="520" fill="url(#fade)"/></mask>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+<g mask="url(#m)" fill="#fff">
+<rect x="230" y="190" width="420" height="38" rx="19"/>
+<rect x="230" y="270" width="564" height="38" rx="19"/>
+<rect x="230" y="350" width="480" height="38" rx="19"/>
+<rect x="230" y="430" width="564" height="46" rx="23"/>
+<rect x="230" y="518" width="390" height="38" rx="19"/>
+<rect x="230" y="598" width="520" height="38" rx="19"/>
+</g>
+<circle cx="200" cy="453" r="16" fill="#FF3B30"/>
+<g stroke="#fff" stroke-width="22" stroke-linecap="round" opacity=".95">
+<path d="M302 800 v-20"/><path d="M362 820 v-60"/><path d="M422 840 v-100"/><path d="M482 810 v-40"/><path d="M542 850 v-120"/><path d="M602 825 v-70"/><path d="M662 805 v-30"/><path d="M722 815 v-50"/>
+</g>
+</svg>
