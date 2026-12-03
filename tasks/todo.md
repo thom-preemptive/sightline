@@ -70,7 +70,9 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [ ] Proxy check: zero requests before consent
 
 ## M9 — Release pipeline (D21, D23, D24)
-- [ ] Set DEVELOPMENT_TEAM once Team ID is provided; Developer ID signing
+- [x] Set DEVELOPMENT_TEAM (D438B49WZ6)
+- [x] Developer ID Application certificate created (login keychain, valid)
+- [ ] Run scripts/setup-signing-secrets.sh (export .p12 + notary .p8 → GitHub secrets) (Thom)
 - [x] `scripts/release.sh`: archive → notarize (`notarytool`) → staple → dmg (untested until signing identity exists)
 - [x] Sparkle 2.10 integrated; updater inactive until `SIGHTLINE_SPARKLE_PUBLIC_KEY` set
 - [ ] Generate Sparkle EdDSA keys (Thom: private key stays in his keychain / CI secret); appcast via `generate_appcast` on GitHub Pages
@@ -85,4 +87,3 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [ ] Control-window screenshot (blocked by a system permission dialog during capture)
 
 ## Pending inputs
-- Apple Developer Team ID (Thom)
