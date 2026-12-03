@@ -8,7 +8,7 @@
 #
 # Before running:
 #   - Keychain Access → login → My Certificates → right-click
-#     "Developer ID Application: preEmptive Technologies Corporation (D438B49WZ6)" → Export…
+#     "Developer ID Application: preEmptive Technologies Corporation (D438B49WZ6)" → Export...
 #     → save as ~/Downloads/DeveloperID.p12 with a strong password.
 #   - App Store Connect → Users and Access → Integrations → App Store Connect API → Team Keys → +
 #     (role: Developer) → download AuthKey_<KEYID>.p8 to ~/Downloads. Note the Issuer ID on that page.
@@ -46,17 +46,17 @@ security import "$P12" -k "$TMPKC" -P "$P12_PASSWORD" -T /usr/bin/codesign >/dev
 security find-identity -p codesigning "$TMPKC" | grep -q "Developer ID Application" \
   || die "the .p12 doesn't contain a Developer ID Application identity"
 
-echo "Uploading secrets to $REPO…"
-gh secret set APPLE_TEAM_ID             --repo "$REPO" --body "$TEAM_ID"
-base64 -i "$P12" | gh secret set DEVELOPER_ID_P12_BASE64 --repo "$REPO"
-printf '%s' "$P12_PASSWORD" | gh secret set DEVELOPER_ID_P12_PASSWORD --repo "$REPO"
-gh secret set NOTARY_KEY_ID             --repo "$REPO" --body "$KEY_ID"
-gh secret set NOTARY_ISSUER_ID          --repo "$REPO" --body "$ISSUER_ID"
-base64 -i "$P8" | gh secret set NOTARY_KEY_P8_BASE64 --repo "$REPO"
+echo "Uploading secrets to ${REPO}..."
+gh secret set APPLE_TEAM_ID             --repo "${REPO}" --body "$TEAM_ID"
+base64 -i "$P12" | gh secret set DEVELOPER_ID_P12_BASE64 --repo "${REPO}"
+printf '%s' "$P12_PASSWORD" | gh secret set DEVELOPER_ID_P12_PASSWORD --repo "${REPO}"
+gh secret set NOTARY_KEY_ID             --repo "${REPO}" --body "$KEY_ID"
+gh secret set NOTARY_ISSUER_ID          --repo "${REPO}" --body "$ISSUER_ID"
+base64 -i "$P8" | gh secret set NOTARY_KEY_P8_BASE64 --repo "${REPO}"
 unset P12_PASSWORD
 
-echo "Saving notarytool profile '$PROFILE' (Apple validates the key now)…"
-xcrun notarytool store-credentials "$PROFILE" --key "$P8" --key-id "$KEY_ID" --issuer "$ISSUER_ID"
+echo "Saving notarytool profile '${PROFILE}' (Apple validates the key now)..."
+xcrun notarytool store-credentials "${PROFILE}" --key "$P8" --key-id "$KEY_ID" --issuer "$ISSUER_ID"
 
 echo
 echo "Done. Secrets set: APPLE_TEAM_ID DEVELOPER_ID_P12_BASE64 DEVELOPER_ID_P12_PASSWORD NOTARY_KEY_ID NOTARY_ISSUER_ID NOTARY_KEY_P8_BASE64"
