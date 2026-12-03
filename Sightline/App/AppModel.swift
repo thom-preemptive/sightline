@@ -19,8 +19,8 @@ final class AppModel {
     @ObservationIgnored private var sessionStart: CFTimeInterval?
     @ObservationIgnored private var saveSessionTask: Task<Void, Never>?
 
-    /// Requested editor selection (jump-to-line, D9).
-    var editorSelection: TextSelection?
+    /// Requested editor line selection (jump-to-line, D9).
+    var editorJump: EditorJump?
     var showConsent = false
 
     init() {
@@ -188,15 +188,10 @@ final class AppModel {
     // MARK: Editor jump (D9)
 
     func jumpEditorToCurrentLine() {
-        guard let doc = store.active, !engine.isPlaying else { return }
+        guard store.active != nil, !engine.isPlaying else { return }
         let words = engine.script.words
         guard !words.isEmpty else { return }
-        let line = words[engine.wordIndex].line
-        let lines = doc.text.split(separator: "\n", omittingEmptySubsequences: false)
-        guard lines.indices.contains(line) else { return }
-        let start = lines[line].startIndex
-        let end = lines[line].endIndex
-        editorSelection = TextSelection(range: start..<end)
+        editorJump = EditorJump(line: words[engine.wordIndex].line)
         NSApp.activate()
         NSApp.windows.first { $0.identifier?.rawValue == "control" || $0.title == "Sightline" }?.makeKeyAndOrderFront(nil)
     }

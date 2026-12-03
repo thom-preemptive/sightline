@@ -38,8 +38,8 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Session restore; Shift at launch = fresh
 - [x] Double-click strip (paused) → select that line in the editor
 - Verified: atomic external save reloaded live during playback (113 → 120 words, position kept).
-- [ ] Markdown syntax highlighting in the editor
-- [ ] Unit tests for DocumentStore (temp dir)
+- [x] Markdown syntax highlighting in the editor (NSTextView wrapper; jump-to-line selects and flashes the line)
+- [x] Unit tests for DocumentStore (temp dir): save, external reload, conflict, own-save, remove, session round-trip
 
 ## M5 — RSVP mode (D13–D18) ✅
 - [x] Chunker (≤N words, never across punctuation); phrase ORP snapped to a letter

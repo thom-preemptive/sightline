@@ -99,10 +99,7 @@ private struct EditorPane: View {
                     .background(.yellow.opacity(0.12))
             }
             HSplitView {
-                TextEditor(text: $doc.text, selection: $app.editorSelection)
-                    .font(.system(.body, design: .monospaced))
-                    .scrollContentBackground(.hidden)
-                    .padding(6)
+                MarkdownEditor(text: $doc.text, jump: app.editorJump)
                     .frame(minWidth: 280)
                 ScriptPreview(script: app.engine.script, currentWord: app.engine.wordIndex) { app.seek(to: Double($0)) }
                     .frame(minWidth: 220)
