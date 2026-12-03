@@ -6,7 +6,8 @@ name: Release
 # Secrets (set once the Apple Developer team is available, DECISIONS D24):
 #   APPLE_TEAM_ID, DEVELOPER_ID_P12_BASE64, DEVELOPER_ID_P12_PASSWORD,
 #   NOTARY_KEY_ID, NOTARY_ISSUER_ID, NOTARY_KEY_P8_BASE64
-#   SPARKLE_PUBLIC_KEY (optional), APTABASE_APP_KEY (optional)
+#   SPARKLE_PRIVATE_KEY (signs the update feed entry; public key is in project.yml),
+#   APTABASE_APP_KEY (optional)
 
 on:
   push:
@@ -25,11 +26,13 @@ jobs:
       NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
       NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
       NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
-      SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
+      SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
       APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
       TAG: ${{ github.ref_name }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # build number = commit count; appcast needs gh-pages
       - run: brew install xcodegen && xcodegen generate
 
       - name: Import Developer ID certificate
@@ -51,7 +54,7 @@ jobs:
         if: env.P12 != ''
         run: |
           DEVELOPMENT_TEAM="$APPLE_TEAM_ID" NOTARY_PROFILE=sightline-notary \
-          SIGHTLINE_SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" SIGHTLINE_APTABASE_APP_KEY="$APTABASE_APP_KEY" \
+          SIGHTLINE_APTABASE_APP_KEY="$APTABASE_APP_KEY" \
             scripts/release.sh
           echo "ASSET=$(ls build/release/*.dmg)" >> "$GITHUB_ENV"
           echo "PRERELEASE=false" >> "$GITHUB_ENV"
@@ -76,3 +79,7 @@ jobs:
           else
             gh release create "$TAG" "$ASSET" --title "Sightline $TAG" --generate-notes
           fi
+
+      - name: Update Sparkle feed
+        if: env.PRERELEASE == 'false' && env.SPARKLE_PRIVATE_KEY != ''
+        run: scripts/appcast.sh "$TAG" "$ASSET"
