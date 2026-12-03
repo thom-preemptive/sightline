@@ -13,7 +13,9 @@ struct PrompterRootView: View {
                 if app.engine.script.wordCount == 0 {
                     EmptyPrompterView(fontSize: a.fontSize)
                 } else if app.engine.mode == .rsvp {
-                    RSVPView(fontSize: a.fontSize, lookAhead: app.settings.s.rsvpLookAhead)
+                    RSVPView(fontSize: a.fontSize)
+                } else if app.engine.mode == .prism {
+                    PrismView(fontSize: a.fontSize)
                 } else {
                     ScrollPrompterView(appearance: a, size: geo.size)
                 }
@@ -23,6 +25,8 @@ struct PrompterRootView: View {
             .overlay(alignment: .bottom) { ProgressHairline(progress: app.engine.progress) }
             .overlay { if !app.engine.isPlaying { ResizeHandles() } }
         }
+        .padding(.top, app.prompterTopInset)
+        .background(Color.black)
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { app.jumpEditorToCurrentLine() }
         .help("Double-click to jump to this line in the editor")
@@ -275,7 +279,6 @@ private struct Triangle: Shape {
 struct RSVPView: View {
     @Environment(AppModel.self) private var app
     var fontSize: Double
-    var lookAhead: Bool
 
     var body: some View {
         let chunk = app.engine.currentChunk
@@ -303,16 +306,103 @@ struct RSVPView: View {
                             .position(x: geo.size.width / 2, y: midY)
                     }
                 }
-
-                if lookAhead, let next = app.engine.nextChunk {
-                    Text(next.text)
-                        .font(.system(size: fontSize * 0.4, weight: .medium))
-                        .foregroundStyle(Color(white: 0.4))
-                        .lineLimit(1)
-                        .position(x: geo.size.width * 0.86, y: midY + fontSize * 1.1)
-                }
             }
         }
+    }
+}
+
+// MARK: - PRISM
+
+/// PRISM (D42): previous · current · next on one line. The current word's fixation letter is
+/// pinned to the same center point as RSVP; neighbours sit a space away in the same type, grayed.
+/// Words keep their identity as they move, so each advance slides the row left.
+struct PrismView: View {
+    @Environment(AppModel.self) private var app
+    var fontSize: Double
+
+    static let red = Color(red: 1, green: 0.23, blue: 0.19)
+
+    var body: some View {
+        let engine = app.engine
+        let chunk = engine.currentChunk
+        let window = PrismWindow.make(script: engine.script, chunk: chunk)
+        let words = engine.script.words
+        let nsFont = NSFont.systemFont(ofSize: fontSize, weight: .semibold)
+        GeometryReader { geo in
+            let midY = geo.size.height / 2
+            let cx = geo.size.width / 2
+            ZStack {
+                VStack(spacing: fontSize * 1.3) {
+                    Capsule().fill(.red.opacity(0.7)).frame(width: 2, height: fontSize * 0.35)
+                    Capsule().fill(.red.opacity(0.7)).frame(width: 2, height: fontSize * 0.35)
+                }
+                .position(x: cx, y: midY)
+
+                if let stage = chunk?.stageDirection {
+                    Text("⟨ \(stage) ⟩")
+                        .font(.system(size: fontSize * 0.55).italic())
+                        .foregroundStyle(Color(white: 0.45))
+                        .position(x: cx, y: midY)
+                } else if window.current != nil {
+                    let layout = Self.layout(window: window, words: words, font: nsFont, centerX: cx)
+                    ForEach(layout, id: \.index) { slot in
+                        slotText(words[slot.index].text, role: slot.role)
+                            .fixedSize()
+                            .position(x: slot.midX, y: midY)
+                            .transition(.opacity)
+                    }
+                }
+            }
+            .animation(.easeOut(duration: 0.08), value: window)
+        }
+    }
+
+    enum Role { case previous, current, next }
+    struct Slot { let index: Int; let role: Role; let midX: CGFloat }
+
+    private func slotText(_ word: String, role: Role) -> some View {
+        let font = Font.system(size: fontSize, weight: .semibold)
+        return Group {
+            switch role {
+            case .current:
+                let chars = Array(word)
+                let i = ORP.characterIndex(in: word) ?? 0
+                let before = String(chars.prefix(i))
+                let pivot = chars.indices.contains(i) ? String(chars[i]) : ""
+                let after = chars.count > i + 1 ? String(chars[(i + 1)...]) : ""
+                Text("\(before)\(Text(pivot).foregroundStyle(Self.red))\(after)").foregroundStyle(.white)
+            case .previous:
+                Text(word).foregroundStyle(Color(white: 0.38))
+            case .next:
+                Text(word).foregroundStyle(Color(white: 0.55))
+            }
+        }
+        .font(font)
+        .lineLimit(1)
+    }
+
+    /// Horizontal centers for each visible word, with the current word's fixation letter at `centerX`.
+    static func layout(window: PrismWindow, words: [ScriptWord], font: NSFont, centerX: CGFloat) -> [Slot] {
+        guard let current = window.current else { return [] }
+        func width(_ s: String) -> CGFloat { (s as NSString).size(withAttributes: [.font: font]).width }
+        let text = words[current].text
+        let chars = Array(text)
+        let i = ORP.characterIndex(in: text) ?? 0
+        let prefix = width(String(chars.prefix(i)))
+        let pivot = chars.indices.contains(i) ? width(String(chars[i])) : 0
+        let start = centerX - prefix - pivot / 2
+        let w = width(text)
+        let gap = width(" ")
+        var slots = [Slot(index: current, role: .current, midX: start + w / 2)]
+        if let p = window.previous {
+            let pw = width(words[p].text)
+            slots.append(Slot(index: p, role: .previous, midX: start - gap - pw / 2))
+        }
+        if let n = window.next {
+            let nw = width(words[n].text)
+            slots.append(Slot(index: n, role: .next, midX: start + w + gap + nw / 2))
+        }
+        return slots
     }
 }
 

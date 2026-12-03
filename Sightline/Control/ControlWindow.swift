@@ -77,6 +77,7 @@ private struct DocumentSidebar: View {
 private struct EditorPane: View {
     @Environment(AppModel.self) private var app
     @Bindable var doc: ScriptDocument
+    @AppStorage("aiPanelShown") private var showAI = false
 
     var body: some View {
         @Bindable var app = app
@@ -99,7 +100,7 @@ private struct EditorPane: View {
                     .background(.yellow.opacity(0.12))
             }
             HSplitView {
-                MarkdownEditor(text: $doc.text, jump: app.editorJump)
+                MarkdownEditor(text: $doc.text, jump: app.editorJump, bridge: app.ai.editor)
                     .frame(minWidth: 280)
                 ScriptPreview(script: app.engine.script, currentWord: app.engine.wordIndex) { app.seek(to: Double($0)) }
                     .frame(minWidth: 220)
@@ -108,6 +109,16 @@ private struct EditorPane: View {
         }
         .navigationTitle(doc.name)
         .navigationSubtitle(doc.isDirty ? "Edited" : "")
+        .inspector(isPresented: $showAI) {
+            AIPanel(documentID: doc.id)
+                .inspectorColumnWidth(min: 260, ideal: 310, max: 460)
+        }
+        .toolbar {
+            ToolbarItem {
+                Button { showAI.toggle() } label: { Label("AI Assist", systemImage: "sparkles") }
+                    .help("AI script assist")
+            }
+        }
     }
 }
 
@@ -183,7 +194,7 @@ private struct TransportToolbar: ToolbarContent {
             Picker("Mode", selection: Binding(get: { app.engine.mode }, set: { app.setMode($0) })) {
                 ForEach(DisplayMode.allCases) { Text($0.label).tag($0) }
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
             .help("Display mode (⌃⌥M)")
 
             Picker("Voice", selection: Binding(get: { app.settings.s.voiceMode }, set: { app.setVoiceMode($0) })) {

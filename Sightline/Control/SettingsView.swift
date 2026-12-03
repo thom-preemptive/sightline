@@ -5,12 +5,13 @@ struct SettingsView: View {
     var body: some View {
         TabView {
             Tab("Prompter", systemImage: "rectangle.topthird.inset.filled") { PrompterSettings() }
-            Tab("RSVP", systemImage: "eye") { RSVPSettings() }
+            Tab("RSVP & PRISM", systemImage: "eye") { RSVPSettings() }
             Tab("Voice", systemImage: "waveform") { VoiceSettings() }
             Tab("Hotkeys", systemImage: "keyboard") { HotKeySettings() }
+            Tab("AI", systemImage: "sparkles") { AISettingsView() }
             Tab("Privacy", systemImage: "hand.raised") { PrivacySettings() }
         }
-        .frame(width: 560, height: 480)
+        .frame(width: 620, height: 560)
     }
 }
 
@@ -86,9 +87,8 @@ private struct RSVPSettings: View {
                     Text("Up to 2").tag(2)
                     Text("Up to 3 (best for reading aloud)").tag(3)
                 }
-                Toggle("Show dimmed preview of the next phrase", isOn: $settings.s.rsvpLookAhead)
             } footer: {
-                Text("Phrases never cross punctuation. The red letter is the Optimal Recognition Point, pinned at a fixed spot so your eyes never move.")
+                Text("RSVP only; PRISM always centers one word with its neighbours either side. Phrases never cross punctuation. The red letter is the Optimal Recognition Point, pinned at a fixed spot so your eyes never move. Timing applies to both.")
             }
             Section("Timing (advanced)") {
                 Stepper(value: $settings.s.rsvpTiming.commaMultiplier, in: 1...3, step: 0.1) {

@@ -4,8 +4,28 @@ import Observation
 
 enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case scroll, rsvp
+    /// Preemptive Reading In Serial Motion (D42).
+    case prism
     var id: String { rawValue }
-    var label: String { self == .scroll ? "Scroll" : "RSVP" }
+    var label: String {
+        switch self {
+        case .scroll: "Scroll"
+        case .rsvp: "RSVP"
+        case .prism: "PRISM"
+        }
+    }
+    /// RSVP and PRISM advance chunk by chunk at a fixed point; Scroll moves continuously.
+    var isSerial: Bool { self != .scroll }
+    /// Next mode for ⌃⌥M.
+    var next: DisplayMode { let all = Self.allCases; return all[(all.firstIndex(of: self)! + 1) % all.count] }
+}
+
+/// Where the prompter strip sits when shown (D41). Hidden is a third, non-persisted step of the ⌃⌥P cycle.
+enum PrompterPlacement: String, Codable, CaseIterable, Sendable {
+    /// Below the menu bar (and notch).
+    case docked
+    /// Flush with the screen's top edge, covering the menu bar.
+    case top
 }
 
 enum VoiceMode: String, Codable, CaseIterable, Identifiable, Sendable {
@@ -55,15 +75,16 @@ final class AppSettings {
         var mode: DisplayMode = .scroll
         var voiceMode: VoiceMode = .follow
         var rsvpMaxWords = 3
-        var rsvpLookAhead = false
         var rsvpTiming = RSVPTiming()
         var excludeFromCapture = true
+        var placement: PrompterPlacement = .docked
         var displayID: UInt32?
         /// Strip frame per display ID (string key for JSON).
         var frames: [String: CodableRect] = [:]
         var hotKeys: [HotKeyAction: KeyCombo] = HotKeyAction.defaults
         var pedalKeysGlobal = false
         var speechLocale: String?
+        var ai = AISettings()
 
         init() {}
         // Tolerate older blobs missing newer keys.
@@ -76,14 +97,15 @@ final class AppSettings {
             mode = (try? c.decode(DisplayMode.self, forKey: .mode)) ?? d.mode
             voiceMode = (try? c.decode(VoiceMode.self, forKey: .voiceMode)) ?? d.voiceMode
             rsvpMaxWords = (try? c.decode(Int.self, forKey: .rsvpMaxWords)) ?? d.rsvpMaxWords
-            rsvpLookAhead = (try? c.decode(Bool.self, forKey: .rsvpLookAhead)) ?? d.rsvpLookAhead
             rsvpTiming = (try? c.decode(RSVPTiming.self, forKey: .rsvpTiming)) ?? d.rsvpTiming
             excludeFromCapture = (try? c.decode(Bool.self, forKey: .excludeFromCapture)) ?? d.excludeFromCapture
+            placement = (try? c.decode(PrompterPlacement.self, forKey: .placement)) ?? d.placement
             displayID = try? c.decode(UInt32.self, forKey: .displayID)
             frames = (try? c.decode([String: CodableRect].self, forKey: .frames)) ?? d.frames
             hotKeys = (try? c.decode([HotKeyAction: KeyCombo].self, forKey: .hotKeys)) ?? d.hotKeys
             pedalKeysGlobal = (try? c.decode(Bool.self, forKey: .pedalKeysGlobal)) ?? d.pedalKeysGlobal
             speechLocale = try? c.decode(String.self, forKey: .speechLocale)
+            ai = (try? c.decode(AISettings.self, forKey: .ai)) ?? d.ai
         }
     }
 

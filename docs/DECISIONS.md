@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.4 · 2026-12-03
+Version 0.6 · 2026-12-03
 
 ## Requirements (from kickoff)
 
@@ -81,6 +81,18 @@ Version 0.4 · 2026-12-03
 | D38 | Phrase ORP | In phrase mode the fixation letter is the ORP rule applied to the whole phrase, snapped to the nearest letter. |
 | D39 | Pedal keys | PageUp/PageDown/arrows step paragraph (Scroll) or phrase (RSVP) while Sightline is frontmost and no text field has focus; global capture of PageUp/PageDown is opt-in. |
 | D40 | Telemetry key | Aptabase app key is a build setting (`SIGHTLINE_APTABASE_APP_KEY`), empty by default; builds without it cannot send anything. |
+
+### Round 5: PRISM, placement cycle, AI assist (2026-12-03)
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D41 | Prompter placement | ⌃⌥P cycles **Docked** (below the menu bar, default) → **Top edge** (flush with the screen top, covering the menu bar) → **Hidden** → Docked. Docked/Top is remembered across launches; each placement keeps its own saved frame per display. On notch displays Top covers the menu bar with a black band and the text starts below the notch, so nothing sits behind the camera housing. |
+| D42 | PRISM mode | Third display mode, **PRISM** (*Preemptive Reading In Serial Motion*): one word at a time with the RSVP fixation letter in red at the fixed center point, the previous word dimmed gray to the left and the next word gray to the right, same typeface and size, punctuation attached. Each advance slides the row left (~80 ms). Previous slot is empty at a paragraph start; next slot is empty on a paragraph's last word and during the paragraph beat. Always one word in the center; RSVP's words-per-chunk setting does not apply. Timing and voice pacing as RSVP (D15–D17). |
+| D43 | Mode picker | Display mode is a drop-down (Scroll / RSVP / PRISM), not a segmented control. ⌃⌥M cycles the three. RSVP's small corner look-ahead preview is removed (superseded by PRISM). |
+| D44 | AI providers | Optional AI script assist with three provider kinds: Apple Intelligence on-device (default, offline, nothing leaves the Mac), Anthropic API key, and any OpenAI-compatible endpoint (OpenAI, OpenRouter, local Ollama/LM Studio). API keys live in the macOS Keychain only. Chat subscriptions cannot be connected; only API keys. |
+| D45 | AI privacy | Script text goes to a cloud provider only when the user presses an AI action, only to the provider they configured, after a one-time per-provider notice. Apple Intelligence and local endpoints stay on the machine. Telemetry never includes AI prompts, script text or responses. Amends the D31 "script text never leaves the device" rule for this explicit, user-initiated case. |
+| D46 | AI workflow | Provider, keys and prompt templates are configured in **Settings → AI**. The editor has an **AI side panel**: pick a template, add an optional one-off instruction, then **Improve Selection** or **Improve Whole Script**. Results show as before/after with **Accept / Reject**; Accept is undoable (⌘Z). Nothing is overwritten automatically. |
+| D47 | Prompt templates | Ten built-ins: Teleprompter readability (default), Business presentation, Sales call, Keynote / conference talk, Investor pitch, Video / YouTube, Webinar / training, Internal all-hands / announcement, Press statement / crisis communication, Tighten to time. All preserve Markdown and stage directions and optimize for speaking aloud. Templates can be edited, duplicated, deleted and added; built-ins can be reset. The selected template is the instruction sent to the model. |
 
 ### Pending inputs
 
