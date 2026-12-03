@@ -13,10 +13,10 @@ enum HotKeyAction: String, Codable, CaseIterable, Identifiable, Sendable, Coding
         case .slower: "Slower"
         case .biggerText: "Bigger Text"
         case .smallerText: "Smaller Text"
-        case .toggleMode: "Switch Scroll / RSVP"
+        case .toggleMode: "Switch Scroll / RSVP / PRISM"
         case .stepForward: "Next Paragraph"
         case .stepBack: "Previous Paragraph"
-        case .togglePrompter: "Show / Hide Prompter"
+        case .togglePrompter: "Prompter: Docked / Top / Hidden"
         }
     }
 

@@ -28,11 +28,12 @@ final class PrompterPanel: NSPanel {
 
     override var canBecomeKey: Bool { true }
 
-    /// Centers the strip horizontally, flush below the menu bar and notch (camera housing) on `screen`.
-    func dock(on screen: NSScreen, widthFraction: CGFloat = 0.5, height: CGFloat = 180) {
+    /// Centers the strip horizontally on `screen`: below the menu bar and notch when docked,
+    /// flush with the screen's top edge for `.top` (D41).
+    func dock(on screen: NSScreen, placement: PrompterPlacement = .docked, widthFraction: CGFloat = 0.5, height: CGFloat = 180) {
         let full = screen.frame
         let width = (full.width * widthFraction).rounded()
-        let top = Self.topLimit(on: screen)
+        let top = Self.top(for: placement, on: screen)
         setFrame(NSRect(x: full.midX - width / 2, y: top - height, width: width, height: height), display: true)
     }
 
@@ -41,4 +42,11 @@ final class PrompterPanel: NSPanel {
     static func topLimit(on screen: NSScreen) -> CGFloat {
         min(screen.frame.maxY - screen.safeAreaInsets.top, screen.visibleFrame.maxY)
     }
+
+    static func top(for placement: PrompterPlacement, on screen: NSScreen) -> CGFloat {
+        placement == .top ? screen.frame.maxY : topLimit(on: screen)
+    }
+
+    /// Height of the camera housing on notch displays, 0 elsewhere.
+    static func notchHeight(on screen: NSScreen) -> CGFloat { screen.safeAreaInsets.top }
 }

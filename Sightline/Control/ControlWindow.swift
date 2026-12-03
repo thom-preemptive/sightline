@@ -183,7 +183,7 @@ private struct TransportToolbar: ToolbarContent {
             Picker("Mode", selection: Binding(get: { app.engine.mode }, set: { app.setMode($0) })) {
                 ForEach(DisplayMode.allCases) { Text($0.label).tag($0) }
             }
-            .pickerStyle(.segmented)
+            .pickerStyle(.menu)
             .help("Display mode (⌃⌥M)")
 
             Picker("Voice", selection: Binding(get: { app.settings.s.voiceMode }, set: { app.setVoiceMode($0) })) {
