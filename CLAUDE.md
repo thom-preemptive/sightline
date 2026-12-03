@@ -1,0 +1,25 @@
+# Sightline
+
+Native macOS (26+) teleprompter docked under the webcam, with Scroll and RSVP modes and on-device voice pacing. Public repo `thom-preemptive/sightline`, GPL-3.0 with CLA.
+
+`docs/DECISIONS.md` is the authoritative record of product decisions (D1–D35). Read it before changing behavior; record new decisions there with a version/date bump.
+
+## Build & test
+
+```bash
+xcodegen generate   # after adding/removing files or editing project.yml
+xcodebuild -project Sightline.xcodeproj -scheme Sightline -destination 'platform=macOS' -derivedDataPath build test
+```
+
+The `.xcodeproj` is generated and gitignored; `project.yml` is the source of truth.
+
+## Rules
+
+- Privacy is a product feature: never send audio, transcripts, script text, or file names/paths off device. New telemetry events must be listed in `PRIVACY.md`.
+- Telemetry is opt-in, behind the `Telemetry` protocol; nothing is sent before consent.
+- Speech recognition is on-device only (`SpeechAnalyzer`).
+- Keep code sandbox-friendly (security-scoped bookmarks for file access) even though v1 ships unsandboxed.
+- Signing is ad-hoc until the Apple Developer Team ID is set in `project.yml` (D24).
+- Every Swift file starts with `// SPDX-License-Identifier: GPL-3.0-or-later`.
+- Pure logic gets Swift Testing unit tests.
+- Plan in `tasks/todo.md`; record corrections in `tasks/lessons.md`.

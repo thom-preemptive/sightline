@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-label="Sightline: a webcam dot with a teleprompter strip beneath it flashing one word at a time, the optimal recognition letter in red.">
+  <title>Sightline — look them in the eye, read every word</title>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3ddc97" stop-opacity="0.9"/>
+      <stop offset="45%" stop-color="#3ddc97" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#3ddc97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bezel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b1d22"/>
+      <stop offset="100%" stop-color="#0b0c0f"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff3b30" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#ff3b30" stop-opacity="0"/>
+    </linearGradient>
+    <style>
+      .w { font: 600 64px ui-monospace, "SF Mono", Menlo, Consolas, monospace; fill: #f5f5f7; opacity: 0;
+           animation: flash 6.3s infinite; }
+      .orp { fill: #ff3b30; }
+      .tag { font: 500 22px -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; fill: #8e9099; letter-spacing: 0.08em; }
+      .pulse { animation: pulse 2.1s ease-in-out infinite; transform-origin: 600px 34px; }
+      @keyframes flash { 0%, 13.9% { opacity: 1 } 14.3%, 100% { opacity: 0 } }
+      @keyframes pulse { 0%, 100% { opacity: 0.55; transform: scale(1) } 50% { opacity: 1; transform: scale(1.25) } }
+      @media (prefers-reduced-motion: reduce) { .w { animation: none } .w.last { opacity: 1 } .pulse { animation: none } }
+    </style>
+  </defs>
+
+  <rect width="1200" height="420" rx="28" fill="url(#bezel)"/>
+
+  <!-- camera -->
+  <circle class="pulse" cx="600" cy="34" r="26" fill="url(#glow)"/>
+  <circle cx="600" cy="34" r="7" fill="#0a0a0a" stroke="#2c2f36" stroke-width="2"/>
+  <circle cx="602" cy="32" r="2" fill="#5a6070"/>
+
+  <!-- sightline: camera to the fixation point -->
+  <path d="M600 48 L600 150" stroke="url(#beam)" stroke-width="2" stroke-dasharray="3 6"/>
+
+  <!-- prompter strip -->
+  <rect x="190" y="72" width="820" height="190" rx="14" fill="#000" stroke="#24262c"/>
+  <path d="M600 92 v14 M600 228 v14" stroke="#ff3b30" stroke-width="2" stroke-linecap="round" opacity="0.7"/>
+
+  <!-- RSVP words: each pinned so its ORP letter sits at x=600 (monospace advance ≈ 38.4px at 64px) -->
+  <g transform="translate(0 189)">
+    <text class="w" style="animation-delay:0s"><tspan x="580.8" text-anchor="end">L</tspan><tspan class="orp" x="600" text-anchor="middle">o</tspan><tspan x="619.2" text-anchor="start">ok</tspan></text>
+    <text class="w" style="animation-delay:0.7s"><tspan x="580.8" text-anchor="end">t</tspan><tspan class="orp" x="600" text-anchor="middle">h</tspan><tspan x="619.2" text-anchor="start">em</tspan></text>
+    <text class="w" style="animation-delay:1.4s"><tspan x="580.8" text-anchor="end">i</tspan><tspan class="orp" x="600" text-anchor="middle">n</tspan></text>
+    <text class="w" style="animation-delay:2.1s"><tspan x="580.8" text-anchor="end">t</tspan><tspan class="orp" x="600" text-anchor="middle">h</tspan><tspan x="619.2" text-anchor="start">e</tspan></text>
+    <text class="w" style="animation-delay:2.8s"><tspan x="580.8" text-anchor="end">e</tspan><tspan class="orp" x="600" text-anchor="middle">y</tspan><tspan x="619.2" text-anchor="start">e.</tspan></text>
+    <text class="w" style="animation-delay:3.5s"><tspan x="580.8" text-anchor="end">R</tspan><tspan class="orp" x="600" text-anchor="middle">e</tspan><tspan x="619.2" text-anchor="start">ad</tspan></text>
+    <text class="w" style="animation-delay:4.2s"><tspan x="580.8" text-anchor="end">e</tspan><tspan class="orp" x="600" text-anchor="middle">v</tspan><tspan x="619.2" text-anchor="start">ery</tspan></text>
+    <text class="w" style="animation-delay:4.9s"><tspan x="580.8" text-anchor="end">w</tspan><tspan class="orp" x="600" text-anchor="middle">o</tspan><tspan x="619.2" text-anchor="start">rd.</tspan></text>
+    <text class="w last" style="animation-delay:5.6s"><tspan x="580.8" text-anchor="end">Si</tspan><tspan class="orp" x="600" text-anchor="middle">g</tspan><tspan x="619.2" text-anchor="start">htline</tspan></text>
+  </g>
+
+  <text class="tag" x="600" y="322" text-anchor="middle">LOOK THEM IN THE EYE. READ EVERY WORD.</text>
+  <text class="tag" x="600" y="360" text-anchor="middle" style="font-size:16px;fill:#5d606b">a voice-paced teleprompter that lives right under your camera · macOS</text>
+</svg>

@@ -1,0 +1,51 @@
+name: Sightline
+options:
+  bundleIdPrefix: tech.preemptive
+  deploymentTarget:
+    macOS: "26.0"
+  createIntermediateGroups: true
+
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    # Signing: ad-hoc until the preEmptive Apple Developer Team ID is supplied (DECISIONS D24).
+    # To enable release signing set DEVELOPMENT_TEAM and CODE_SIGN_IDENTITY="Developer ID Application".
+    CODE_SIGN_STYLE: Manual
+    CODE_SIGN_IDENTITY: "-"
+    DEVELOPMENT_TEAM: ""
+    ENABLE_HARDENED_RUNTIME: YES
+
+targets:
+  Sightline:
+    type: application
+    platform: macOS
+    sources: [Sightline]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.preemptive.sightline
+        PRODUCT_NAME: Sightline
+        CODE_SIGN_ENTITLEMENTS: Sightline/Resources/Sightline.entitlements
+        INFOPLIST_FILE: Sightline/Resources/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+  SightlineTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources: [SightlineTests]
+    dependencies:
+      - target: Sightline
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Sightline.app/Contents/MacOS/Sightline"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
+schemes:
+  Sightline:
+    build:
+      targets:
+        Sightline: all
+        SightlineTests: [test]
+    test:
+      targets: [SightlineTests]
