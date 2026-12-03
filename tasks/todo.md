@@ -10,7 +10,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - Verified: build + 3 tests pass locally; strip renders at layer 25, 1720×180 top-center, window sharing state 0 (excluded from capture).
 
 ## M1 — Prompter window (D2–D4) ✅ (2026-12-02)
-- [x] Resizable borderless panel; frame persisted per display ID
+- [x] Resizable borderless panel (edge handles while paused); frame persisted per display ID
 - [x] Display picker (Settings › Prompter); default built-in, else main; re-place on display changes
 - [x] Notch safe area respected in default dock
 - [x] Capture-exclusion toggle

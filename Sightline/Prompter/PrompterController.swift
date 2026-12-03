@@ -80,6 +80,8 @@ final class PrompterController: NSObject, NSWindowDelegate {
         panel.dock(on: screen)
     }
 
+    func persistCurrentFrame() { persistFrame() }
+
     private func persistFrame() {
         guard !restoring, let panel, let screen = panel.screen ?? chosenScreen, let id = Self.id(of: screen) else { return }
         settings.s.frames[String(id)] = CodableRect(panel.frame)

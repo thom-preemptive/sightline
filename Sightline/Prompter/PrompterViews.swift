@@ -21,6 +21,7 @@ struct PrompterRootView: View {
             .scaleEffect(x: a.mirror ? -1 : 1, y: 1)
             .overlay(alignment: .topTrailing) { StatusBadge().padding(8) }
             .overlay(alignment: .bottom) { ProgressHairline(progress: app.engine.progress) }
+            .overlay { if !app.engine.isPlaying { ResizeHandles() } }
         }
         .contentShape(Rectangle())
         .onTapGesture(count: 2) { app.jumpEditorToCurrentLine() }
@@ -72,9 +73,9 @@ struct ScrollPrompterView: View {
     }
 }
 
-/// Hosts the laid-out script once and moves it with a layer transform each frame.
+/// Hosts the laid-out script once and moves the hosting view each frame.
 /// Driving a SwiftUI `.offset` at 120 Hz rebuilt the whole column's display list
-/// (~70% CPU on a 5,000-word script); moving a layer is nearly free.
+/// (~70% CPU on a 5,000-word script); moving an already-rendered view is nearly free.
 private struct ScrollStrip: NSViewRepresentable {
     let engine: PlaybackEngine
     let column: ScriptColumn
@@ -129,7 +130,7 @@ private struct ScrollStrip: NSViewRepresentable {
             }
             host.rootView = c
             let size = host.fittingSize
-            host.frame = CGRect(x: ((bounds.width - column.width) / 2).rounded(), y: 0, width: column.width, height: size.height)
+            host.frame = CGRect(x: ((bounds.width - column.width) / 2).rounded(), y: host.frame.origin.y, width: column.width, height: size.height)
             place(engine?.position ?? 0)
         }
 
@@ -140,11 +141,10 @@ private struct ScrollStrip: NSViewRepresentable {
         }
 
         private func place(_ position: Double) {
-            let y = readY - yOffset(for: position)
-            CATransaction.begin()
-            CATransaction.setDisableActions(true)
-            host.layer?.setAffineTransform(CGAffineTransform(translationX: 0, y: y))
-            CATransaction.commit()
+            // Move the subview, not its layer transform: AppKit owns the hosting view's
+            // layer and resets the transform on redisplay. Origin-only moves don't relayout.
+            let y = (readY - yOffset(for: position)).rounded(.toNearestOrEven)
+            if host.frame.origin.y != y { host.setFrameOrigin(NSPoint(x: host.frame.origin.x, y: y)) }
         }
 
         /// Y of a fractional word position: interpolated through its block's height.
@@ -342,6 +342,57 @@ struct ORPWord: View {
 }
 
 // MARK: - Chrome
+
+/// Borderless panels get no resize edges, so draw our own while paused (D2).
+/// Width changes symmetrically so the strip stays centered under the camera; the top edge stays put.
+private struct ResizeHandles: View {
+    @Environment(AppModel.self) private var app
+    @State private var start: CGRect?
+    @State private var hovering = false
+
+    var body: some View {
+        ZStack(alignment: .bottom) {
+            Color.clear
+            HStack(alignment: .bottom) {
+                grip(widthSign: -1)
+                Spacer()
+                Capsule().fill(.white.opacity(hovering ? 0.5 : 0.18)).frame(width: 44, height: 4).padding(.bottom, 4)
+                    .gesture(drag(widthSign: 0))
+                    .onHover { hovering = $0; ($0 ? NSCursor.resizeUpDown : NSCursor.arrow).set() }
+                Spacer()
+                grip(widthSign: 1)
+            }
+        }
+    }
+
+    private func grip(widthSign: CGFloat) -> some View {
+        Image(systemName: "arrow.up.left.and.arrow.down.right")
+            .font(.system(size: 10, weight: .semibold))
+            .foregroundStyle(.white.opacity(0.35))
+            .rotationEffect(.degrees(widthSign < 0 ? 90 : 0))
+            .frame(width: 22, height: 22)
+            .contentShape(Rectangle())
+            .gesture(drag(widthSign: widthSign))
+            .help("Drag to resize the strip")
+    }
+
+    private func drag(widthSign: CGFloat) -> some Gesture {
+        DragGesture(coordinateSpace: .global)
+            .onChanged { v in
+                guard let panel = app.prompter.panel else { return }
+                if start == nil { start = panel.frame }
+                guard let s = start else { return }
+                let dw = widthSign * v.translation.width * 2
+                let width = max(panel.minSize.width, s.width + dw)
+                let height = max(panel.minSize.height, s.height + v.translation.height)
+                panel.setFrame(NSRect(x: s.midX - width / 2, y: s.maxY - height, width: width, height: height), display: true)
+            }
+            .onEnded { _ in
+                start = nil
+                app.prompter.persistCurrentFrame()
+            }
+    }
+}
 
 private struct StatusBadge: View {
     @Environment(AppModel.self) private var app
