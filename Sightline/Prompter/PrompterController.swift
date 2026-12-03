@@ -66,7 +66,9 @@ final class PrompterController: NSObject, NSWindowDelegate {
         guard let panel, let screen = chosenScreen, let id = Self.id(of: screen) else { return }
         restoring = true
         defer { restoring = false }
-        if let saved = settings.s.frames[String(id)]?.rect, screen.frame.intersects(saved) {
+        if var saved = settings.s.frames[String(id)]?.rect, screen.frame.intersects(saved) {
+            // Frames saved by earlier builds could cover the menu bar; slide them down.
+            saved.origin.y = min(saved.origin.y, PrompterPanel.topLimit(on: screen) - saved.height)
             panel.setFrame(saved, display: true)
         } else {
             panel.dock(on: screen)
