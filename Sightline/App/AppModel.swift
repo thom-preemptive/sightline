@@ -12,6 +12,7 @@ final class AppModel {
     let engine: PlaybackEngine
     let voice = VoiceEngine()
     let telemetry = TelemetryCenter()
+    @ObservationIgnored let updater = Updater()
     @ObservationIgnored let prompter: PrompterController
     @ObservationIgnored private let hotKeys = HotKeyCenter()
     @ObservationIgnored private var reparseTask: Task<Void, Never>?

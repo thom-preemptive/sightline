@@ -59,6 +59,11 @@ struct SightlineCommands: Commands {
     let app: AppModel
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) {
+            if app.updater.isConfigured {
+                Button("Check for Updates…") { app.updater.checkForUpdates() }
+            }
+        }
         CommandGroup(replacing: .newItem) {
             Button("New Script…") { app.store.createNew() }.keyboardShortcut("n")
             Button("Open…") { app.store.presentOpenPanel() }.keyboardShortcut("o")

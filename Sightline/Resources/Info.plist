@@ -30,6 +30,10 @@
 	<string>$(SIGHTLINE_APTABASE_APP_KEY)</string>
 	<key>SightlineAptabaseHost</key>
 	<string>$(SIGHTLINE_APTABASE_HOST)</string>
+	<key>SUPublicEDKey</key>
+	<string>$(SIGHTLINE_SPARKLE_PUBLIC_KEY)</string>
+	<key>SUFeedURL</key>
+	<string>$(SIGHTLINE_SPARKLE_FEED_URL)</string>
 	<key>CFBundleDocumentTypes</key>
 	<array>
 		<dict>

@@ -71,10 +71,12 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 
 ## M9 — Release pipeline (D21, D23, D24)
 - [ ] Set DEVELOPMENT_TEAM once Team ID is provided; Developer ID signing
-- [ ] `scripts/release.sh`: archive → notarize (`notarytool`) → staple → dmg
-- [ ] Sparkle (EdDSA keys, appcast on GitHub Pages/Releases)
-- [ ] GitHub Actions release workflow on tags (secrets: cert, notary API key)
-- [ ] Homebrew cask
+- [x] `scripts/release.sh`: archive → notarize (`notarytool`) → staple → dmg (untested until signing identity exists)
+- [x] Sparkle 2.10 integrated; updater inactive until `SIGHTLINE_SPARKLE_PUBLIC_KEY` set
+- [ ] Generate Sparkle EdDSA keys (Thom: private key stays in his keychain / CI secret); appcast via `generate_appcast` on GitHub Pages
+- [x] `.github/workflows/release.yml` on `v*` tags: signed+notarized dmg with secrets, unsigned zip prerelease without
+- [x] Homebrew cask template `packaging/sightline.rb`
+- Verified: Release config builds; ad-hoc signature has hardened runtime + audio-input entitlement.
 
 ## M10 — README showcase (D35)
 - [ ] Animated SVG of Scroll → RSVP morph rendered from the app's own renderer

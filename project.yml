@@ -6,6 +6,9 @@ options:
   createIntermediateGroups: true
 
 packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: 2.10.1
   Aptabase:
     url: https://github.com/aptabase/aptabase-swift.git
     from: 0.4.0
@@ -16,6 +19,9 @@ settings:
     # Set SIGHTLINE_APTABASE_APP_KEY in a local xcconfig or CI secret; never hard-code in forks' PRs.
     SIGHTLINE_APTABASE_APP_KEY: ""
     SIGHTLINE_APTABASE_HOST: ""
+    # Sparkle (D23). Empty key = updater disabled. Generate with Sparkle's generate_keys.
+    SIGHTLINE_SPARKLE_PUBLIC_KEY: ""
+    SIGHTLINE_SPARKLE_FEED_URL: "https://thom-preemptive.github.io/sightline/appcast.xml"
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
@@ -33,6 +39,7 @@ targets:
     sources: [Sightline]
     dependencies:
       - package: Aptabase
+      - package: Sparkle
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: tech.preemptive.sightline
