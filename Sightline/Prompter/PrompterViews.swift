@@ -46,28 +46,23 @@ struct ScrollPrompterView: View {
     @Environment(AppModel.self) private var app
     var appearance: Appearance
     var size: CGSize
-    @State private var blockFrames: [Int: CGRect] = [:]
 
     var body: some View {
         let engine = app.engine
         let readY = size.height * appearance.readingLine
-        let y = yOffset(for: engine.position)
-        let readUpTo = appearance.dimReadText ? Int(engine.position) : -1
-
         ZStack(alignment: .top) {
-            VStack(alignment: .leading, spacing: appearance.fontSize * 0.55) {
-                ForEach(engine.script.blocks) { block in
-                    BlockView(block: block, fontSize: appearance.fontSize,
-                              readUpTo: clamp(readUpTo, to: block))
-                        .equatable()
-                        .onGeometryChange(for: CGRect.self) { $0.frame(in: .named("script")) } action: { blockFrames[block.id] = $0 }
-                }
-            }
-            .frame(width: max(100, size.width * appearance.lineWidth), alignment: .leading)
-            .fixedSize(horizontal: false, vertical: true)
-            .coordinateSpace(.named("script"))
-            .offset(y: readY - y)
-
+            ScrollStrip(
+                engine: engine,
+                column: ScriptColumn(
+                    script: engine.script,
+                    fontSize: appearance.fontSize,
+                    readUpTo: appearance.dimReadText ? engine.currentWord : -1,
+                    width: max(100, size.width * appearance.lineWidth),
+                    onFrames: { _ in }
+                ),
+                readY: readY,
+                fontSize: appearance.fontSize
+            )
             if appearance.showReadingLine {
                 ReadingLineMarker().offset(y: readY - 1)
             }
@@ -75,24 +70,139 @@ struct ScrollPrompterView: View {
         .frame(width: size.width, height: size.height, alignment: .top)
         .clipped()
     }
+}
 
-    /// Y of a fractional word position: interpolated through its block's height.
-    private func yOffset(for position: Double) -> CGFloat {
-        let script = app.engine.script
-        guard let bi = script.blockIndex(containing: Int(position)) else {
-            return blockFrames.values.map(\.maxY).max() ?? 0
+/// Hosts the laid-out script once and moves it with a layer transform each frame.
+/// Driving a SwiftUI `.offset` at 120 Hz rebuilt the whole column's display list
+/// (~70% CPU on a 5,000-word script); moving a layer is nearly free.
+private struct ScrollStrip: NSViewRepresentable {
+    let engine: PlaybackEngine
+    let column: ScriptColumn
+    let readY: CGFloat
+    let fontSize: Double
+
+    func makeNSView(context: Context) -> StripView {
+        let v = StripView(column: column)
+        v.engine = engine
+        return v
+    }
+
+    func updateNSView(_ v: StripView, context: Context) {
+        v.engine = engine
+        v.readY = readY
+        v.fontSize = fontSize
+        v.update(column: column)
+    }
+
+    @MainActor
+    final class StripView: NSView {
+        private let host: NSHostingView<ScriptColumn>
+        private var blockFrames: [Int: CGRect] = [:]
+        var readY: CGFloat = 0
+        var fontSize: Double = 34
+        weak var engine: PlaybackEngine? {
+            didSet {
+                guard engine !== oldValue else { return }
+                engine?.onPositionChange = { [weak self] p in self?.place(p) }
+            }
         }
-        let block = script.blocks[bi]
-        guard let frame = blockFrames[block.id], let range = block.wordRange else { return 0 }
-        let frac = min(1, max(0, (position - Double(range.lowerBound)) / Double(range.count)))
-        // Keep the first line of the block on the reading line, not its top edge.
-        let lineHeight = appearance.fontSize * 1.25
-        return frame.minY + lineHeight / 2 + CGFloat(frac) * max(0, frame.height - lineHeight)
+
+        override var isFlipped: Bool { true }
+
+        init(column: ScriptColumn) {
+            host = NSHostingView(rootView: column)
+            super.init(frame: .zero)
+            wantsLayer = true
+            layer?.masksToBounds = true
+            host.wantsLayer = true
+            addSubview(host)
+            update(column: column)
+        }
+
+        required init?(coder: NSCoder) { fatalError() }
+
+        func update(column: ScriptColumn) {
+            var c = column
+            c.onFrames = { [weak self] frames in
+                self?.blockFrames = frames
+                self?.place(self?.engine?.position ?? 0)
+            }
+            host.rootView = c
+            let size = host.fittingSize
+            host.frame = CGRect(x: ((bounds.width - column.width) / 2).rounded(), y: 0, width: column.width, height: size.height)
+            place(engine?.position ?? 0)
+        }
+
+        override func layout() {
+            super.layout()
+            host.frame.origin.x = ((bounds.width - host.frame.width) / 2).rounded()
+            place(engine?.position ?? 0)
+        }
+
+        private func place(_ position: Double) {
+            let y = readY - yOffset(for: position)
+            CATransaction.begin()
+            CATransaction.setDisableActions(true)
+            host.layer?.setAffineTransform(CGAffineTransform(translationX: 0, y: y))
+            CATransaction.commit()
+        }
+
+        /// Y of a fractional word position: interpolated through its block's height.
+        private func yOffset(for position: Double) -> CGFloat {
+            guard let engine else { return 0 }
+            let script = engine.script
+            guard let bi = script.blockIndex(containing: Int(position)) else {
+                return blockFrames.values.map(\.maxY).max() ?? 0
+            }
+            let block = script.blocks[bi]
+            guard let frame = blockFrames[block.id], let range = block.wordRange else { return 0 }
+            let frac = min(1, max(0, (position - Double(range.lowerBound)) / Double(range.count)))
+            let lineHeight = fontSize * 1.25
+            return frame.minY + lineHeight / 2 + CGFloat(frac) * max(0, frame.height - lineHeight)
+        }
+    }
+}
+
+/// The laid-out script. Re-renders only when the script, size or current word changes.
+struct ScriptColumn: View, Equatable {
+    let script: Script
+    let fontSize: Double
+    let readUpTo: Int
+    let width: CGFloat
+    var onFrames: ([Int: CGRect]) -> Void
+
+    nonisolated static func == (a: Self, b: Self) -> Bool {
+        a.readUpTo == b.readUpTo && a.fontSize == b.fontSize && a.width == b.width && a.script == b.script
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: fontSize * 0.55) {
+            ForEach(script.blocks) { block in
+                BlockView(block: block, fontSize: fontSize, readUpTo: clamp(readUpTo, to: block))
+                    .equatable()
+                    .anchorPreference(key: BlockFramesKey.self, value: .bounds) { [block.id: $0] }
+            }
+        }
+        .frame(width: width, alignment: .leading)
+        .fixedSize(horizontal: false, vertical: true)
+        .overlayPreferenceValue(BlockFramesKey.self) { anchors in
+            GeometryReader { geo in
+                let frames = anchors.mapValues { geo[$0] }
+                Color.clear.onChange(of: frames, initial: true) { onFrames(frames) }
+            }
+        }
     }
 
     private func clamp(_ i: Int, to block: ScriptBlock) -> Int {
         guard let r = block.wordRange else { return i < 0 ? -1 : 0 }
         return min(max(i, r.lowerBound - 1), r.upperBound)
+    }
+}
+
+private struct BlockFramesKey: PreferenceKey {
+    static let defaultValue: [Int: Anchor<CGRect>] = [:]
+    static func reduce(value: inout [Int: Anchor<CGRect>], nextValue: () -> [Int: Anchor<CGRect>]) {
+        value.merge(nextValue()) { $1 }
     }
 }
 

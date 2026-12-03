@@ -28,7 +28,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] 120 Hz timer-driven scroll at WPM; reading line (default 1/3); dims read words
 - [x] Font size, line width, reading line, mirror, presets
 - [x] Frame-drop counter (telemetry)
-- Verified: screenshots of live scroll. [ ] Profile on a 5,000-word script.
+- Verified: screenshots of live scroll. Profiled a 5,000-word script: SwiftUI `.offset` at 120 Hz cost ~68% CPU (Debug); moving a hosted layer with a transform brought it to ~12% (short script 35% → 6%).
 
 ## M4 — Documents & editor (D7–D9, D19, D20) ✅
 - [x] Session list (reorder, select), security-scoped bookmarks with plain fallback

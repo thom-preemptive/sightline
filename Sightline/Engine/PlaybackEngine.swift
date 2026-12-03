@@ -9,23 +9,35 @@ final class PlaybackEngine {
     private(set) var script: Script = .empty
     private(set) var chunks: [RSVPChunk] = []
     /// Word index (fractional while scrolling). Shared by both modes (D13).
-    var position: Double = 0
+    /// Changes every frame: only the scroll offset should read it.
+    @ObservationIgnored var position: Double = 0 {
+        didSet {
+            let i = Int(position)
+            if i != currentWord { currentWord = i }
+            onPositionChange?(position)
+        }
+    }
+    /// Per-frame position callback for the scroll layer (bypasses SwiftUI, see ScrollStrip).
+    @ObservationIgnored var onPositionChange: ((Double) -> Void)?
+    /// Whole-word position; changes only when a new word is reached. Views other than
+    /// the scroll offset read this so they don't re-render at frame rate.
+    private(set) var currentWord = 0
     private(set) var chunkIndex = 0
-    private(set) var chunkElapsed: Double = 0
+    @ObservationIgnored private(set) var chunkElapsed: Double = 0
     private(set) var isPlaying = false
     private(set) var pacingState: Pacer.State = .manual
-    private(set) var currentFactor: Double = 1
+    @ObservationIgnored private(set) var currentFactor: Double = 1
 
     // Stats for telemetry (D31).
-    private(set) var frameDrops = 0
-    private(set) var frames = 0
-    private(set) var syncLosses = 0
-    private(set) var resyncJumps = 0
-    private(set) var trackedSeconds: Double = 0
-    private(set) var playedSeconds: Double = 0
+    @ObservationIgnored private(set) var frameDrops = 0
+    @ObservationIgnored private(set) var frames = 0
+    @ObservationIgnored private(set) var syncLosses = 0
+    @ObservationIgnored private(set) var resyncJumps = 0
+    @ObservationIgnored private(set) var trackedSeconds: Double = 0
+    @ObservationIgnored private(set) var playedSeconds: Double = 0
 
     let settings: AppSettings
-    var voice: VoiceSignal = VoiceSignal()
+    @ObservationIgnored var voice: VoiceSignal = VoiceSignal()
     var pacer = Pacer()
     /// If the speaker is this many words ahead (they skipped ahead), jump to them.
     var resyncJumpWords = 20
@@ -40,8 +52,8 @@ final class PlaybackEngine {
     var nextChunk: RSVPChunk? {
         chunks[min(chunks.count, chunkIndex + 1)...].first { !$0.isBeat }
     }
-    var wordIndex: Int { min(max(0, Int(position)), max(0, script.wordCount - 1)) }
-    var progress: Double { script.wordCount == 0 ? 0 : position / Double(script.wordCount) }
+    var wordIndex: Int { min(max(0, currentWord), max(0, script.wordCount - 1)) }
+    var progress: Double { script.wordCount == 0 ? 0 : Double(currentWord) / Double(script.wordCount) }
 
     // MARK: Script
 
@@ -143,7 +155,7 @@ final class PlaybackEngine {
         let (f, state) = pacer.factor(input)
         if pacingState == .tracking, state == .gate { syncLosses += 1 }
         if state == .tracking { trackedSeconds += dt }
-        pacingState = state
+        if pacingState != state { pacingState = state }
         currentFactor = f
 
         // Speaker jumped ahead (skipped a section): follow them.
