@@ -18,7 +18,7 @@
 
 ---
 
-> **Status: pre-alpha.** The window shell and RSVP core exist; the scroll engine, editor and speech-follow are being built in the open. Watch the repo to follow along.
+> **Status: alpha.** Scroll and RSVP modes, the live editor, speech-follow and hotkeys all work from source. Signed downloads come with the first public release. Watch the repo to follow along.
 
 ## The problem
 
@@ -28,22 +28,25 @@ Every teleprompter app makes the same trade: read your notes, or look at your au
 
 Sightline pins a thin, black reading strip **directly beneath your camera** and keeps the words you are reading as close to the lens as the glass allows.
 
-```
-            ●  ← your webcam
-   ┌───────────────────────────────┐
-   │      the words you're         │  ← Sightline, ~1 cm below the lens
-   │ ───── reading right now ───── │     (your gaze barely moves)
-   └───────────────────────────────┘
-
-           your video call, slides, whatever
-```
+<p align="center"><img src="assets/gaze.svg" alt="Gaze angle: about 15 degrees below the lens with a script window, about 2 degrees with Sightline" width="90%"></p>
 
 ## Two ways to read
+
+<p align="center"><img src="assets/modes.svg" alt="Animated: scroll mode gliding past the reading line, then RSVP flashing phrases pinned on a red letter" width="100%"></p>
 
 | **Scroll** | **RSVP** |
 |---|---|
 | Classic prompter. Text glides up past a reading line one-third of the way down the strip. | Rapid Serial Visual Presentation. One word or short phrase at a time, pinned in place, with the **Optimal Recognition Point** letter in red so your eyes never travel at all. |
 | Best for: long-form delivery, natural phrasing. | Best for: short takes, rehearsal, absolute eye contact. |
+
+<p align="center">
+  <img src="assets/screenshots/scroll.png" alt="Scroll mode: words already read are dimmed above the reading line" width="100%"><br>
+  <sub><b>Scroll.</b> Words you've read dim; the red markers show the reading line.</sub>
+</p>
+<p align="center">
+  <img src="assets/screenshots/rsvp.png" alt="RSVP mode: one phrase pinned on its red recognition letter, the next phrase previewed" width="100%"><br>
+  <sub><b>RSVP.</b> The red letter never moves; an optional preview shows what's next.</sub>
+</p>
 
 Switch modes mid-take. Your place carries over.
 
@@ -87,6 +90,28 @@ brew install xcodegen
 xcodegen generate
 open Sightline.xcodeproj
 ```
+
+Run the tests, and check speech-follow end to end without a microphone (synthesized speech through Apple's on-device recognizer):
+
+```bash
+xcodebuild -project Sightline.xcodeproj -scheme Sightline -destination 'platform=macOS' test
+scripts/speech-check.sh
+```
+
+New to it? Open [`examples/welcome.md`](examples/welcome.md) and press ⌘↩.
+
+## Keyboard
+
+| Action | Global hotkey | Menu |
+|---|---|---|
+| Play / Pause | ⌃⌥Space | ⌘↩ |
+| Faster / Slower | ⌃⌥↑ / ⌃⌥↓ | ⌘] / ⌘[ |
+| Bigger / Smaller text | ⌃⌥= / ⌃⌥- | ⌘+ / ⌘- |
+| Scroll ↔ RSVP | ⌃⌥M | ⌘1 / ⌘2 |
+| Next / Previous paragraph | ⌃⌥→ / ⌃⌥← | PageDown / PageUp, arrows, clicker |
+| Show / Hide prompter | ⌃⌥P | ⇧⌘P |
+
+Global hotkeys are rebindable in Settings › Hotkeys and work in any app, no Accessibility permission required. Double-click the strip while paused to jump to that line in the editor.
 
 ## Privacy, in plain words
 

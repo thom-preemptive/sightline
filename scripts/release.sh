@@ -13,6 +13,7 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 
 xcodegen generate
 xcodebuild -project Sightline.xcodeproj -scheme Sightline -configuration Release \
+  SIGHTLINE_SPARKLE_PUBLIC_KEY="${SIGHTLINE_SPARKLE_PUBLIC_KEY:-}" SIGHTLINE_APTABASE_APP_KEY="${SIGHTLINE_APTABASE_APP_KEY:-}" \
   -archivePath "$OUT/Sightline.xcarchive" archive \
   DEVELOPMENT_TEAM="$DEVELOPMENT_TEAM" CODE_SIGN_IDENTITY="Developer ID Application"
 

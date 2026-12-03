@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-label="Diagram: with a normal teleprompter your gaze drops about 15 degrees below the lens; with Sightline it drops about 2 degrees, which reads as eye contact.">
+  <title>Why Sightline keeps eye contact</title>
+  <style>
+    .t { font: 600 18px -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; fill: #e6e6ea; }
+    .s { font: 400 14px -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif; fill: #8e9099; }
+    .n { font: 700 28px -apple-system, "SF Pro Display", "Segoe UI", Helvetica, Arial, sans-serif; }
+  </style>
+  <rect width="1000" height="360" rx="24" fill="#0f1014"/>
+
+  <!-- Left: typical -->
+  <g transform="translate(40 40)">
+    <text class="t" x="0" y="0">Script in a window</text>
+    <rect x="200" y="30" width="200" height="240" rx="10" fill="#17181d" stroke="#2a2c33"/>
+    <circle cx="300" cy="44" r="5" fill="#3ddc97"/>
+    <rect x="225" y="170" width="150" height="70" rx="6" fill="#26282f"/>
+    <text class="s" x="300" y="210" text-anchor="middle">your script</text>
+    <circle cx="40" cy="120" r="22" fill="none" stroke="#8e9099" stroke-width="2"/>
+    <circle cx="52" cy="120" r="4" fill="#e6e6ea"/>
+    <path d="M56 120 L300 44" stroke="#3ddc97" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M56 120 L300 205" stroke="#ff9f0a" stroke-width="2"/>
+    <text class="n" x="110" y="250" fill="#ff9f0a">≈15°</text>
+    <text class="s" x="110" y="272">gaze below the lens:</text>
+    <text class="s" x="110" y="290">viewers see you look away</text>
+  </g>
+
+  <!-- Right: Sightline -->
+  <g transform="translate(540 40)">
+    <text class="t" x="0" y="0">Sightline</text>
+    <rect x="200" y="30" width="200" height="240" rx="10" fill="#17181d" stroke="#2a2c33"/>
+    <circle cx="300" cy="44" r="5" fill="#3ddc97"/>
+    <rect x="215" y="54" width="170" height="28" rx="4" fill="#000" stroke="#ff3b30" stroke-opacity="0.5"/>
+    <text class="s" x="300" y="73" text-anchor="middle" style="fill:#f5f5f7">the words you read</text>
+    <circle cx="40" cy="120" r="22" fill="none" stroke="#8e9099" stroke-width="2"/>
+    <circle cx="52" cy="118" r="4" fill="#e6e6ea"/>
+    <path d="M56 118 L300 44" stroke="#3ddc97" stroke-width="1.5" stroke-dasharray="4 5"/>
+    <path d="M56 118 L300 68" stroke="#ff3b30" stroke-width="2"/>
+    <text class="n" x="110" y="250" fill="#3ddc97">≈2°</text>
+    <text class="s" x="110" y="272">below the lens: reads as</text>
+    <text class="s" x="110" y="290">eye contact on camera</text>
+  </g>
+</svg>

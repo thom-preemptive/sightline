@@ -22,6 +22,7 @@ final class PrompterPanel: NSPanel {
         isOpaque = true
         hasShadow = false
         isMovableByWindowBackground = true
+        minSize = NSSize(width: 240, height: 60)
         contentView = NSHostingView(rootView: rootView)
     }
 

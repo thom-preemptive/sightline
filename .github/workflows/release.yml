@@ -1,0 +1,78 @@
+name: Release
+
+# Push a tag like v0.2.0. With signing secrets configured this produces a Developer ID
+# signed, notarized, stapled .dmg; without them, an unsigned .zip prerelease for testers.
+#
+# Secrets (set once the Apple Developer team is available, DECISIONS D24):
+#   APPLE_TEAM_ID, DEVELOPER_ID_P12_BASE64, DEVELOPER_ID_P12_PASSWORD,
+#   NOTARY_KEY_ID, NOTARY_ISSUER_ID, NOTARY_KEY_P8_BASE64
+#   SPARKLE_PUBLIC_KEY (optional), APTABASE_APP_KEY (optional)
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-26
+    env:
+      APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      P12: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
+      P12_PASSWORD: ${{ secrets.DEVELOPER_ID_P12_PASSWORD }}
+      NOTARY_KEY_ID: ${{ secrets.NOTARY_KEY_ID }}
+      NOTARY_ISSUER_ID: ${{ secrets.NOTARY_ISSUER_ID }}
+      NOTARY_KEY_P8: ${{ secrets.NOTARY_KEY_P8_BASE64 }}
+      SPARKLE_PUBLIC_KEY: ${{ secrets.SPARKLE_PUBLIC_KEY }}
+      APTABASE_APP_KEY: ${{ secrets.APTABASE_APP_KEY }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: brew install xcodegen && xcodegen generate
+
+      - name: Import Developer ID certificate
+        if: env.P12 != ''
+        run: |
+          KEYCHAIN=$RUNNER_TEMP/build.keychain
+          security create-keychain -p ci "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p ci "$KEYCHAIN"
+          echo "$P12" | base64 --decode > "$RUNNER_TEMP/cert.p12"
+          security import "$RUNNER_TEMP/cert.p12" -k "$KEYCHAIN" -P "$P12_PASSWORD" -T /usr/bin/codesign
+          security set-key-partition-list -S apple-tool:,apple: -s -k ci "$KEYCHAIN"
+          security list-keychains -d user -s "$KEYCHAIN" login.keychain
+          echo "$NOTARY_KEY_P8" | base64 --decode > "$RUNNER_TEMP/notary.p8"
+          xcrun notarytool store-credentials sightline-notary --key "$RUNNER_TEMP/notary.p8" \
+            --key-id "$NOTARY_KEY_ID" --issuer "$NOTARY_ISSUER_ID"
+
+      - name: Signed + notarized build
+        if: env.P12 != ''
+        run: |
+          DEVELOPMENT_TEAM="$APPLE_TEAM_ID" NOTARY_PROFILE=sightline-notary \
+          SIGHTLINE_SPARKLE_PUBLIC_KEY="$SPARKLE_PUBLIC_KEY" SIGHTLINE_APTABASE_APP_KEY="$APTABASE_APP_KEY" \
+            scripts/release.sh
+          echo "ASSET=$(ls build/release/*.dmg)" >> "$GITHUB_ENV"
+          echo "PRERELEASE=false" >> "$GITHUB_ENV"
+
+      - name: Unsigned tester build
+        if: env.P12 == ''
+        run: |
+          xcodebuild -project Sightline.xcodeproj -scheme Sightline -configuration Release \
+            -derivedDataPath build CODE_SIGN_IDENTITY=- \
+            SIGHTLINE_APTABASE_APP_KEY="$APTABASE_APP_KEY" build
+          ditto -c -k --keepParent build/Build/Products/Release/Sightline.app "build/Sightline-$TAG-unsigned.zip"
+          echo "ASSET=build/Sightline-$TAG-unsigned.zip" >> "$GITHUB_ENV"
+          echo "PRERELEASE=true" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then
+            gh release create "$TAG" "$ASSET" --title "Sightline $TAG (unsigned preview)" --prerelease \
+              --notes "Unsigned tester build. The first time, right-click Sightline.app and choose Open."
+          else
+            gh release create "$TAG" "$ASSET" --title "Sightline $TAG" --generate-notes
+          fi
