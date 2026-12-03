@@ -5,8 +5,17 @@ options:
     macOS: "26.0"
   createIntermediateGroups: true
 
+packages:
+  Aptabase:
+    url: https://github.com/aptabase/aptabase-swift.git
+    from: 0.4.0
+
 settings:
   base:
+    # Telemetry destination (D32). Empty = telemetry unavailable in this build.
+    # Set SIGHTLINE_APTABASE_APP_KEY in a local xcconfig or CI secret; never hard-code in forks' PRs.
+    SIGHTLINE_APTABASE_APP_KEY: ""
+    SIGHTLINE_APTABASE_HOST: ""
     MARKETING_VERSION: "0.1.0"
     CURRENT_PROJECT_VERSION: "1"
     SWIFT_VERSION: "6.0"
@@ -22,6 +31,8 @@ targets:
     type: application
     platform: macOS
     sources: [Sightline]
+    dependencies:
+      - package: Aptabase
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: tech.preemptive.sightline
