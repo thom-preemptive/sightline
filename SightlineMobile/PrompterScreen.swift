@@ -84,6 +84,7 @@ private struct StatusDot: View {
 private struct PrompterControls: View {
     @Environment(MobileModel.self) private var model
     var onDone: () -> Void
+    @State private var showSettings = false
 
     var body: some View {
         @Bindable var settings = model.settings
@@ -94,6 +95,10 @@ private struct PrompterControls: View {
                     .padding(.horizontal, 14).padding(.vertical, 8)
                     .glassEffect(.regular.interactive(), in: .capsule)
                 Spacer()
+                Button("Settings", systemImage: "gearshape") { showSettings = true }
+                    .labelStyle(.iconOnly)
+                    .padding(9)
+                    .glassEffect(.regular.interactive(), in: .circle)
                 HStack(spacing: 6) {
                     Circle().fill(indicator.color).frame(width: 8, height: 8)
                     Text(indicator.label).font(.footnote.weight(.medium))
@@ -132,6 +137,7 @@ private struct PrompterControls: View {
             .frame(maxWidth: 520)
         }
         .padding()
+        .sheet(isPresented: $showSettings) { SettingsSheet().environment(model).preferredColorScheme(nil) }
         .tint(.white)
         .foregroundStyle(.white)
     }

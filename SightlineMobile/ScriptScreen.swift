@@ -9,6 +9,7 @@ struct ScriptScreen: View {
     @State private var prompting = false
     @State private var selection: TextSelection?
     @State private var showAI = false
+    @State private var showSettings = false
 
     var body: some View {
         TextEditor(text: $document.text, selection: $selection)
@@ -27,6 +28,9 @@ struct ScriptScreen: View {
                 ToolbarItem(placement: .secondaryAction) {
                     Button("AI Assist", systemImage: "sparkles") { showAI = true }
                 }
+                ToolbarItem(placement: .secondaryAction) {
+                    Button("Settings", systemImage: "gearshape") { showSettings = true }
+                }
                 ToolbarItem(placement: .status) {
                     Text(summary).font(.footnote).foregroundStyle(.secondary)
                 }
@@ -34,6 +38,7 @@ struct ScriptScreen: View {
             .sheet(isPresented: $showAI) {
                 AISheet(text: $document.text, selection: selectedRange).environment(model)
             }
+            .sheet(isPresented: $showSettings) { SettingsSheet().environment(model) }
             .fullScreenCover(isPresented: $prompting) {
                 PrompterScreen().environment(model)
             }

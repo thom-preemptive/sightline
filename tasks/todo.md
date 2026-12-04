@@ -111,6 +111,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Step 3: `SightlineMobile` iOS target: document list (Files/iCloud), editor, full-screen prompter with mirror, voice pacing (AVAudioSession), Bluetooth remote keys
 - [ ] Verify live in the simulator and on a device (simulator access not yet granted)
 - [x] iOS AI assist (sheet; runner + settings form shared in core)
-- [ ] iOS follow-ups: telemetry consent, app icon (after #7), presets
+- [x] iOS Settings sheet (text, presets, voice, RSVP, AI); sections shared with Mac
+- [ ] iOS follow-ups: telemetry consent, app icon (after #7)
 - [x] Step 4: iOS CI: core tests on iOS Simulator + app build
 - [ ] Step 5: App Store provisioning, TestFlight
