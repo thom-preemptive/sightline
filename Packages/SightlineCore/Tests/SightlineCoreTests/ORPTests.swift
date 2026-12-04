@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Testing
-@testable import Sightline
+@testable import SightlineCore
 
 struct ORPTests {
     @Test(arguments: [(1, 0), (2, 1), (5, 1), (6, 2), (9, 2), (10, 3), (13, 3), (14, 4), (30, 4)])

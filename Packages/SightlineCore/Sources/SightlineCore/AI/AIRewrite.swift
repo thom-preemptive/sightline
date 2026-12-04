@@ -2,9 +2,9 @@
 import Foundation
 
 /// Builds the request text for a rewrite and cleans up what comes back (D46, D47). Pure functions.
-enum AIRewrite {
+public enum AIRewrite {
     /// Fixed rules sent with every template so Markdown and stage directions survive.
-    static let systemRules = """
+    public static let systemRules = """
     You edit scripts that a person will read aloud from a teleprompter.
     Rules:
     - Return only the revised script text. No preamble, no explanation, no notes, no code fences.
@@ -15,7 +15,7 @@ enum AIRewrite {
     - If you are given an excerpt, return only the revised excerpt.
     """
 
-    static func system(template: PromptTemplate?, extra: String) -> String {
+    public static func system(template: PromptTemplate?, extra: String) -> String {
         var parts = [systemRules]
         if let t = template, !t.instruction.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             parts.append("Task:\n" + t.instruction)
@@ -25,14 +25,14 @@ enum AIRewrite {
         return parts.joined(separator: "\n\n")
     }
 
-    static func user(text: String, isExcerpt: Bool) -> String {
+    public static func user(text: String, isExcerpt: Bool) -> String {
         let label = isExcerpt ? "Excerpt to revise" : "Script to revise"
         return "\(label):\n\n\(text)"
     }
 
     /// Strips a wrapping code fence or a leading "Here is…:" line that models sometimes add, and
     /// keeps the original's leading/trailing whitespace so a selection splices back cleanly.
-    static func clean(_ output: String, matching original: String) -> String {
+    public static func clean(_ output: String, matching original: String) -> String {
         var s = output.trimmingCharacters(in: .whitespacesAndNewlines)
         if s.hasPrefix("```") {
             var lines = s.components(separatedBy: "\n")
@@ -51,7 +51,7 @@ enum AIRewrite {
 
     /// Splits text at blank lines into pieces of at most `maxWords` words, for models with a small
     /// context (Apple's on-device model). Never splits inside a paragraph or an HTML comment.
-    static func chunks(_ text: String, maxWords: Int) -> [String] {
+    public static func chunks(_ text: String, maxWords: Int) -> [String] {
         let paragraphs = splitParagraphs(text)
         var out: [String] = []
         var current: [String] = []
@@ -102,7 +102,7 @@ enum AIRewrite {
     /// Where to apply an accepted rewrite. The user may have kept typing while the model worked, so
     /// the original range is used only if it still holds the original text; otherwise the original
     /// text is searched for. Nil means it no longer exists and the proposal can't be applied.
-    static func resolveRange(in text: String, original: String, hint: NSRange) -> NSRange? {
+    public static func resolveRange(in text: String, original: String, hint: NSRange) -> NSRange? {
         let ns = text as NSString
         if NSMaxRange(hint) <= ns.length, ns.substring(with: hint) == original { return hint }
         let r = ns.range(of: original)

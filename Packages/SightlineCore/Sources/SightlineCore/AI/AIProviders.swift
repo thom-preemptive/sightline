@@ -4,17 +4,17 @@ import FoundationModels
 import Security
 
 /// Which model the script assist talks to (D44).
-enum AIProviderKind: String, Codable, CaseIterable, Identifiable, Sendable {
+public enum AIProviderKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case apple, anthropic, openAI
-    var id: String { rawValue }
-    var label: String {
+    public var id: String { rawValue }
+    public var label: String {
         switch self {
         case .apple: "Apple Intelligence (on this Mac)"
         case .anthropic: "Anthropic (Claude)"
         case .openAI: "OpenAI-compatible endpoint"
         }
     }
-    var shortLabel: String {
+    public var shortLabel: String {
         switch self {
         case .apple: "Apple Intelligence"
         case .anthropic: "Claude"
@@ -24,20 +24,20 @@ enum AIProviderKind: String, Codable, CaseIterable, Identifiable, Sendable {
 }
 
 /// AI preferences, stored inside `AppSettings` (no secrets: keys live in the Keychain).
-struct AISettings: Codable, Hashable, Sendable {
-    static let defaultAnthropicModel = "claude-opus-5-5"
-    static let defaultOpenAIBaseURL = "https://api.openai.com/v1"
+public struct AISettings: Codable, Hashable, Sendable {
+    public static let defaultAnthropicModel = "claude-opus-5-5"
+    public static let defaultOpenAIBaseURL = "https://api.openai.com/v1"
 
-    var provider: AIProviderKind = .apple
-    var anthropicModel = Self.defaultAnthropicModel
-    var openAIBaseURL = Self.defaultOpenAIBaseURL
-    var openAIModel = ""
+    public var provider: AIProviderKind = .apple
+    public var anthropicModel = Self.defaultAnthropicModel
+    public var openAIBaseURL = Self.defaultOpenAIBaseURL
+    public var openAIModel = ""
     /// Cloud destinations the user has seen the one-time notice for (D45).
-    var acknowledgedCloud: Set<String> = []
-    var library = TemplateLibrary()
+    public var acknowledgedCloud: Set<String> = []
+    public var library = TemplateLibrary()
 
-    init() {}
-    init(from decoder: Decoder) throws {
+    public init() {}
+    public init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
         let d = AISettings()
         provider = (try? c.decode(AIProviderKind.self, forKey: .provider)) ?? d.provider
@@ -49,7 +49,7 @@ struct AISettings: Codable, Hashable, Sendable {
     }
 
     /// Identifies where script text would go, or nil when it stays on this Mac.
-    var cloudDestination: String? {
+    public var cloudDestination: String? {
         switch provider {
         case .apple: return nil
         case .anthropic: return "api.anthropic.com"
@@ -59,12 +59,12 @@ struct AISettings: Codable, Hashable, Sendable {
         }
     }
 
-    static func isLocal(_ host: String) -> Bool {
+    public static func isLocal(_ host: String) -> Bool {
         host == "localhost" || host == "127.0.0.1" || host == "::1" || host == "[::1]" || host.hasSuffix(".local")
     }
 }
 
-enum AIError: LocalizedError {
+public enum AIError: LocalizedError {
     case notConfigured(String)
     case http(Int, String)
     case refused
@@ -72,7 +72,7 @@ enum AIError: LocalizedError {
     case empty
     case unavailable(String)
 
-    var errorDescription: String? {
+    public var errorDescription: String? {
         switch self {
         case .notConfigured(let m): m
         case .http(let code, let m): "The AI service returned an error (\(code)): \(m)"
@@ -85,7 +85,7 @@ enum AIError: LocalizedError {
 }
 
 /// One rewrite call. `progress` reports words received so far, where the provider streams.
-protocol AIClient: Sendable {
+public protocol AIClient: Sendable {
     /// Largest excerpt one request should carry; nil = whole script at once.
     var maxWordsPerRequest: Int? { get }
     func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String
@@ -93,11 +93,11 @@ protocol AIClient: Sendable {
 
 // MARK: Apple Intelligence
 
-struct AppleIntelligenceClient: AIClient {
+public struct AppleIntelligenceClient: AIClient {
     /// The on-device model has a small context window shared by instructions, input and output.
-    var maxWordsPerRequest: Int? { 450 }
+    public var maxWordsPerRequest: Int? { 450 }
 
-    static var availabilityMessage: String? {
+    public static var availabilityMessage: String? {
         switch SystemLanguageModel.default.availability {
         case .available: return nil
         case .unavailable(.deviceNotEligible): return "This Mac doesn't support Apple Intelligence."
@@ -107,7 +107,7 @@ struct AppleIntelligenceClient: AIClient {
         }
     }
 
-    func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
+    public func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
         if let msg = Self.availabilityMessage { throw AIError.unavailable(msg) }
         let session = LanguageModelSession(instructions: system)
         let response = try await session.respond(to: user)
@@ -117,17 +117,17 @@ struct AppleIntelligenceClient: AIClient {
 
 // MARK: Anthropic Messages API
 
-struct AnthropicClient: AIClient {
-    let apiKey: String
-    let model: String
-    var maxWordsPerRequest: Int? { nil }
+public struct AnthropicClient: AIClient {
+    public let apiKey: String
+    public let model: String
+    public var maxWordsPerRequest: Int? { nil }
 
     /// Models that accept server-side refusal fallbacks; others would reject the field.
     private static let fallbackModels: Set<String> = [
         "claude-opus-5-5", "claude-opus-5", "claude-sonnet-5-5", "claude-fable-5-1", "claude-fable-5-2",
     ]
 
-    func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
+    public func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
         var req = URLRequest(url: URL(string: "https://api.anthropic.com/v1/messages")!)
         req.httpMethod = "POST"
         req.timeoutInterval = 600
@@ -187,7 +187,7 @@ struct AnthropicClient: AIClient {
         return text
     }
 
-    static func errorMessage(_ data: Data) -> String? {
+    public static func errorMessage(_ data: Data) -> String? {
         guard let obj = try? JSONSerialization.jsonObject(with: data) as? [String: Any] else { return nil }
         return (obj["error"] as? [String: Any])?["message"] as? String
     }
@@ -195,13 +195,13 @@ struct AnthropicClient: AIClient {
 
 // MARK: OpenAI-compatible chat completions (OpenAI, OpenRouter, Ollama, LM Studio)
 
-struct OpenAICompatibleClient: AIClient {
-    let baseURL: URL
-    let model: String
-    let apiKey: String?
-    var maxWordsPerRequest: Int? { nil }
+public struct OpenAICompatibleClient: AIClient {
+    public let baseURL: URL
+    public let model: String
+    public let apiKey: String?
+    public var maxWordsPerRequest: Int? { nil }
 
-    func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
+    public func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
         var req = URLRequest(url: baseURL.appending(path: "chat/completions"))
         req.httpMethod = "POST"
         req.timeoutInterval = 600
@@ -229,10 +229,10 @@ struct OpenAICompatibleClient: AIClient {
 // MARK: Keychain
 
 /// API keys for cloud providers. Stored only in the login Keychain (D44).
-enum AIKeychain {
+public enum AIKeychain {
     private static let service = "tech.preemptive.sightline.ai"
 
-    static func key(for provider: AIProviderKind) -> String? {
+    public static func key(for provider: AIProviderKind) -> String? {
         let q: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -245,7 +245,7 @@ enum AIKeychain {
         return String(data: data, encoding: .utf8)
     }
 
-    static func setKey(_ value: String, for provider: AIProviderKind) throws {
+    public static func setKey(_ value: String, for provider: AIProviderKind) throws {
         removeKey(for: provider)
         let q: [String: Any] = [
             kSecClass as String: kSecClassGenericPassword,
@@ -260,7 +260,7 @@ enum AIKeychain {
         }
     }
 
-    static func removeKey(for provider: AIProviderKind) {
+    public static func removeKey(for provider: AIProviderKind) {
         SecItemDelete([
             kSecClass as String: kSecClassGenericPassword,
             kSecAttrService as String: service,
@@ -271,7 +271,7 @@ enum AIKeychain {
 
 extension AISettings {
     /// A client for the configured provider, or an error that says what to set up.
-    func makeClient() throws -> any AIClient {
+    public func makeClient() throws -> any AIClient {
         switch provider {
         case .apple:
             return AppleIntelligenceClient()

@@ -2,25 +2,26 @@
 import Foundation
 
 /// Inline emphasis carried by a word (D11).
-struct WordStyle: OptionSet, Hashable, Sendable {
-    let rawValue: Int
-    static let bold = WordStyle(rawValue: 1 << 0)
-    static let italic = WordStyle(rawValue: 1 << 1)
+public struct WordStyle: OptionSet, Hashable, Sendable {
+    public let rawValue: Int
+    public init(rawValue: Int) { self.rawValue = rawValue }
+    public static let bold = WordStyle(rawValue: 1 << 0)
+    public static let italic = WordStyle(rawValue: 1 << 1)
 }
 
-struct ScriptWord: Hashable, Sendable {
+public struct ScriptWord: Hashable, Sendable {
     /// Display text, punctuation attached ("eye.").
-    let text: String
+    public let text: String
     /// Global word index: the shared position for Scroll and RSVP (D13).
-    let index: Int
-    let style: WordStyle
+    public let index: Int
+    public let style: WordStyle
     /// 0-based line in the Markdown source, for jump-to-editor (D9).
-    let line: Int
+    public let line: Int
     /// Lowercased letters/digits only, used for speech alignment.
-    var normalized: String { Script.normalize(text) }
+    public var normalized: String { Script.normalize(text) }
 }
 
-enum BlockKind: Hashable, Sendable {
+public enum BlockKind: Hashable, Sendable {
     case heading(level: Int)
     case paragraph
     case listItem
@@ -28,42 +29,42 @@ enum BlockKind: Hashable, Sendable {
     case stageDirection(String)
 }
 
-struct ScriptBlock: Identifiable, Hashable, Sendable {
-    let id: Int
-    let kind: BlockKind
-    let words: [ScriptWord]
-    let line: Int
+public struct ScriptBlock: Identifiable, Hashable, Sendable {
+    public let id: Int
+    public let kind: BlockKind
+    public let words: [ScriptWord]
+    public let line: Int
 
-    var wordRange: Range<Int>? {
+    public var wordRange: Range<Int>? {
         guard let first = words.first, let last = words.last else { return nil }
         return first.index..<(last.index + 1)
     }
 }
 
 /// A Markdown document reduced to what a presenter reads (D11).
-struct Script: Hashable, Sendable {
-    let blocks: [ScriptBlock]
-    let words: [ScriptWord]
+public struct Script: Hashable, Sendable {
+    public let blocks: [ScriptBlock]
+    public let words: [ScriptWord]
 
-    static let empty = Script(blocks: [], words: [])
+    public static let empty = Script(blocks: [], words: [])
 
-    var wordCount: Int { words.count }
+    public var wordCount: Int { words.count }
 
     /// Index of the block containing `wordIndex`, else the next block with words.
-    func blockIndex(containing wordIndex: Int) -> Int? {
+    public func blockIndex(containing wordIndex: Int) -> Int? {
         blocks.firstIndex { block in
             guard let r = block.wordRange else { return false }
             return r.contains(wordIndex) || r.lowerBound > wordIndex
         }
     }
 
-    static func normalize(_ s: String) -> String {
+    public static func normalize(_ s: String) -> String {
         String(s.lowercased().unicodeScalars.filter { CharacterSet.alphanumerics.contains($0) }.map(Character.init))
     }
 
     // MARK: - Parsing
 
-    static func parse(_ markdown: String) -> Script {
+    public static func parse(_ markdown: String) -> Script {
         var parser = Parser()
         parser.run(markdown)
         return Script(blocks: parser.blocks, words: parser.blocks.flatMap(\.words))

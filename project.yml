@@ -9,9 +9,9 @@ packages:
   Sparkle:
     url: https://github.com/sparkle-project/Sparkle
     from: 2.10.1
-  Aptabase:
-    url: https://github.com/aptabase/aptabase-swift.git
-    from: 0.4.0
+  # Platform-neutral core shared with the planned iOS app (brings Aptabase with it).
+  SightlineCore:
+    path: Packages/SightlineCore
 
 settings:
   base:
@@ -42,7 +42,7 @@ targets:
     platform: macOS
     sources: [Sightline]
     dependencies:
-      - package: Aptabase
+      - package: SightlineCore
       - package: Sparkle
     settings:
       base:
@@ -70,4 +70,6 @@ schemes:
         Sightline: all
         SightlineTests: [test]
     test:
-      targets: [SightlineTests]
+      targets:
+        - SightlineTests
+        - package: SightlineCore/SightlineCoreTests

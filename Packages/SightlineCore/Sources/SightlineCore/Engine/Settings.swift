@@ -2,12 +2,12 @@
 import Foundation
 import Observation
 
-enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
+public enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case scroll, rsvp
     /// Preemptive Reading In Serial Motion (D42).
     case prism
-    var id: String { rawValue }
-    var label: String {
+    public var id: String { rawValue }
+    public var label: String {
         switch self {
         case .scroll: "Scroll"
         case .rsvp: "RSVP"
@@ -15,28 +15,28 @@ enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
         }
     }
     /// RSVP and PRISM advance chunk by chunk at a fixed point; Scroll moves continuously.
-    var isSerial: Bool { self != .scroll }
+    public var isSerial: Bool { self != .scroll }
     /// Next mode for ⌃⌥M.
-    var next: DisplayMode { let all = Self.allCases; return all[(all.firstIndex(of: self)! + 1) % all.count] }
+    public var next: DisplayMode { let all = Self.allCases; return all[(all.firstIndex(of: self)! + 1) % all.count] }
 }
 
 /// Where the prompter strip sits when shown (D41). Hidden is a third, non-persisted step of the ⌃⌥P cycle.
-enum PrompterPlacement: String, Codable, CaseIterable, Sendable {
+public enum PrompterPlacement: String, Codable, CaseIterable, Sendable {
     /// Below the menu bar (and notch).
     case docked
     /// Flush with the screen's top edge, covering the menu bar.
     case top
 }
 
-enum VoiceMode: String, Codable, CaseIterable, Identifiable, Sendable {
+public enum VoiceMode: String, Codable, CaseIterable, Identifiable, Sendable {
     /// Mic off, fixed speed.
     case manual
     /// Scroll only while speaking (voice-activity gate).
     case activity
     /// On-device speech recognition follows the script (D5).
     case follow
-    var id: String { rawValue }
-    var label: String {
+    public var id: String { rawValue }
+    public var label: String {
         switch self {
         case .manual: "Manual"
         case .activity: "Voice Activity"
@@ -46,49 +46,57 @@ enum VoiceMode: String, Codable, CaseIterable, Identifiable, Sendable {
 }
 
 /// Look of the prompter text (D12). Saved as named presets.
-struct Appearance: Codable, Hashable, Sendable {
-    var fontSize: Double = 34
+public struct Appearance: Codable, Hashable, Sendable {
+    public var fontSize: Double = 34
     /// Text column width as a share of the strip width.
-    var lineWidth: Double = 0.85
+    public var lineWidth: Double = 0.85
     /// Reading line position from the top of the strip, 0…1.
-    var readingLine: Double = 1.0 / 3.0
-    var mirror = false
-    var dimReadText = true
-    var showReadingLine = true
+    public var readingLine: Double = 1.0 / 3.0
+    public var mirror = false
+    public var dimReadText = true
+    public var showReadingLine = true
 
-    static let fontRange = 14.0...140.0
+    public static let fontRange = 14.0...140.0
+
+    public init() {}
 }
 
-struct Preset: Codable, Hashable, Identifiable, Sendable {
-    var id = UUID()
-    var name: String
-    var appearance: Appearance
+public struct Preset: Codable, Hashable, Identifiable, Sendable {
+    public var id = UUID()
+    public var name: String
+    public var appearance: Appearance
+
+    public init(id: UUID = UUID(), name: String, appearance: Appearance) {
+        self.id = id
+        self.name = name
+        self.appearance = appearance
+    }
 }
 
 /// User preferences, persisted to UserDefaults as one JSON blob.
 @MainActor @Observable
-final class AppSettings {
-    struct Stored: Codable {
-        var appearance = Appearance()
-        var presets: [Preset] = []
-        var wpm: Double = 150
-        var mode: DisplayMode = .scroll
-        var voiceMode: VoiceMode = .follow
-        var rsvpMaxWords = 3
-        var rsvpTiming = RSVPTiming()
-        var excludeFromCapture = true
-        var placement: PrompterPlacement = .docked
-        var displayID: UInt32?
+public final class AppSettings {
+    public struct Stored: Codable {
+        public var appearance = Appearance()
+        public var presets: [Preset] = []
+        public var wpm: Double = 150
+        public var mode: DisplayMode = .scroll
+        public var voiceMode: VoiceMode = .follow
+        public var rsvpMaxWords = 3
+        public var rsvpTiming = RSVPTiming()
+        public var excludeFromCapture = true
+        public var placement: PrompterPlacement = .docked
+        public var displayID: UInt32?
         /// Strip frame per display ID (string key for JSON).
-        var frames: [String: CodableRect] = [:]
-        var hotKeys: [HotKeyAction: KeyCombo] = HotKeyAction.defaults
-        var pedalKeysGlobal = false
-        var speechLocale: String?
-        var ai = AISettings()
+        public var frames: [String: CodableRect] = [:]
+        public var hotKeys: [HotKeyAction: KeyCombo] = HotKeyAction.defaults
+        public var pedalKeysGlobal = false
+        public var speechLocale: String?
+        public var ai = AISettings()
 
-        init() {}
+        public init() {}
         // Tolerate older blobs missing newer keys.
-        init(from decoder: Decoder) throws {
+        public init(from decoder: Decoder) throws {
             let c = try decoder.container(keyedBy: CodingKeys.self)
             let d = Stored()
             appearance = (try? c.decode(Appearance.self, forKey: .appearance)) ?? d.appearance
@@ -109,13 +117,13 @@ final class AppSettings {
         }
     }
 
-    var s: Stored { didSet { save() } }
+    public var s: Stored { didSet { save() } }
 
-    static let wpmRange = 60.0...400.0
+    public static let wpmRange = 60.0...400.0
     private let defaults: UserDefaults
     private static let key = "settings.v1"
 
-    init(defaults: UserDefaults = .standard) {
+    public init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
         if let data = defaults.data(forKey: Self.key), let stored = try? JSONDecoder().decode(Stored.self, from: data) {
             s = stored
@@ -128,14 +136,14 @@ final class AppSettings {
         if let data = try? JSONEncoder().encode(s) { defaults.set(data, forKey: Self.key) }
     }
 
-    func nudgeWPM(_ delta: Double) { s.wpm = min(Self.wpmRange.upperBound, max(Self.wpmRange.lowerBound, s.wpm + delta)) }
-    func nudgeFont(_ delta: Double) {
+    public func nudgeWPM(_ delta: Double) { s.wpm = min(Self.wpmRange.upperBound, max(Self.wpmRange.lowerBound, s.wpm + delta)) }
+    public func nudgeFont(_ delta: Double) {
         s.appearance.fontSize = min(Appearance.fontRange.upperBound, max(Appearance.fontRange.lowerBound, s.appearance.fontSize + delta))
     }
 }
 
-struct CodableRect: Codable, Hashable, Sendable {
-    var x, y, width, height: Double
-    init(_ r: CGRect) { x = r.origin.x; y = r.origin.y; width = r.width; height = r.height }
-    var rect: CGRect { CGRect(x: x, y: y, width: width, height: height) }
+public struct CodableRect: Codable, Hashable, Sendable {
+    public var x, y, width, height: Double
+    public init(_ r: CGRect) { x = r.origin.x; y = r.origin.y; width = r.width; height = r.height }
+    public var rect: CGRect { CGRect(x: x, y: y, width: width, height: height) }
 }

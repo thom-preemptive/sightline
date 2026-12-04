@@ -1,77 +1,29 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import SightlineCore
 import AppKit
 import Carbon.HIToolbox
 
-enum HotKeyAction: String, Codable, CaseIterable, Identifiable, Sendable, CodingKeyRepresentable {
-    case playPause, faster, slower, biggerText, smallerText, toggleMode, stepForward, stepBack, togglePrompter
-
-    var id: String { rawValue }
-    var label: String {
-        switch self {
-        case .playPause: "Play / Pause"
-        case .faster: "Faster"
-        case .slower: "Slower"
-        case .biggerText: "Bigger Text"
-        case .smallerText: "Smaller Text"
-        case .toggleMode: "Switch Scroll / RSVP / PRISM"
-        case .stepForward: "Next Paragraph"
-        case .stepBack: "Previous Paragraph"
-        case .togglePrompter: "Prompter: Docked / Top / Hidden"
-        }
+extension KeyCombo.Mods {
+    init(_ flags: NSEvent.ModifierFlags) {
+        var m: Self = []
+        if flags.contains(.command) { m.insert(.command) }
+        if flags.contains(.option) { m.insert(.option) }
+        if flags.contains(.control) { m.insert(.control) }
+        if flags.contains(.shift) { m.insert(.shift) }
+        self = m
     }
 
-    /// ⌃⌥ + key: rarely claimed by other apps.
-    static let defaults: [HotKeyAction: KeyCombo] = [
-        .playPause: KeyCombo(keyCode: UInt32(kVK_Space), modifiers: [.control, .option], display: "Space"),
-        .faster: KeyCombo(keyCode: UInt32(kVK_UpArrow), modifiers: [.control, .option], display: "↑"),
-        .slower: KeyCombo(keyCode: UInt32(kVK_DownArrow), modifiers: [.control, .option], display: "↓"),
-        .biggerText: KeyCombo(keyCode: UInt32(kVK_ANSI_Equal), modifiers: [.control, .option], display: "="),
-        .smallerText: KeyCombo(keyCode: UInt32(kVK_ANSI_Minus), modifiers: [.control, .option], display: "-"),
-        .toggleMode: KeyCombo(keyCode: UInt32(kVK_ANSI_M), modifiers: [.control, .option], display: "M"),
-        .stepForward: KeyCombo(keyCode: UInt32(kVK_RightArrow), modifiers: [.control, .option], display: "→"),
-        .stepBack: KeyCombo(keyCode: UInt32(kVK_LeftArrow), modifiers: [.control, .option], display: "←"),
-        .togglePrompter: KeyCombo(keyCode: UInt32(kVK_ANSI_P), modifiers: [.control, .option], display: "P"),
-    ]
+    var carbon: UInt32 {
+        var c = 0
+        if contains(.command) { c |= cmdKey }
+        if contains(.option) { c |= optionKey }
+        if contains(.control) { c |= controlKey }
+        if contains(.shift) { c |= shiftKey }
+        return UInt32(c)
+    }
 }
 
-struct KeyCombo: Codable, Hashable, Sendable {
-    struct Mods: OptionSet, Codable, Hashable, Sendable {
-        let rawValue: Int
-        static let command = Mods(rawValue: 1 << 0)
-        static let option = Mods(rawValue: 1 << 1)
-        static let control = Mods(rawValue: 1 << 2)
-        static let shift = Mods(rawValue: 1 << 3)
-
-        init(rawValue: Int) { self.rawValue = rawValue }
-        init(_ flags: NSEvent.ModifierFlags) {
-            var m: Mods = []
-            if flags.contains(.command) { m.insert(.command) }
-            if flags.contains(.option) { m.insert(.option) }
-            if flags.contains(.control) { m.insert(.control) }
-            if flags.contains(.shift) { m.insert(.shift) }
-            self = m
-        }
-
-        var carbon: UInt32 {
-            var c = 0
-            if contains(.command) { c |= cmdKey }
-            if contains(.option) { c |= optionKey }
-            if contains(.control) { c |= controlKey }
-            if contains(.shift) { c |= shiftKey }
-            return UInt32(c)
-        }
-
-        var symbols: String {
-            (contains(.control) ? "⌃" : "") + (contains(.option) ? "⌥" : "") + (contains(.shift) ? "⇧" : "") + (contains(.command) ? "⌘" : "")
-        }
-    }
-
-    var keyCode: UInt32
-    var modifiers: Mods
-    var display: String
-
-    var label: String { modifiers.symbols + display }
-
+extension KeyCombo {
     static func from(_ event: NSEvent) -> KeyCombo {
         let special: [Int: String] = [
             kVK_Space: "Space", kVK_UpArrow: "↑", kVK_DownArrow: "↓", kVK_LeftArrow: "←", kVK_RightArrow: "→",

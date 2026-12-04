@@ -3,32 +3,32 @@ import Foundation
 
 /// Decides how much of the manual speed to use right now (D6, D17).
 /// The manual WPM is always the ceiling: the factor is 0…1.
-struct Pacer: Sendable {
-    struct Input: Sendable {
-        var voiceMode: VoiceMode
-        var displayMode: DisplayMode
+public struct Pacer: Sendable {
+    public struct Input: Sendable {
+        public var voiceMode: VoiceMode
+        public var displayMode: DisplayMode
         /// Current display position (word index, fractional in Scroll).
-        var position: Double
+        public var position: Double
         /// Next word the speaker will say, from speech-follow, if tracking.
-        var spokenIndex: Int?
+        public var spokenIndex: Int?
         /// Seconds since the last successful alignment.
-        var sinceAlignment: Double
+        public var sinceAlignment: Double
         /// Seconds since voice activity was last detected.
-        var sinceSpeech: Double
+        public var sinceSpeech: Double
         /// Words in the RSVP/PRISM chunk on screen (for hold-until-caught-up).
-        var chunkWords: Int = 1
+        public var chunkWords: Int = 1
     }
 
-    enum State: Equatable, Sendable { case manual, tracking, gate, waiting }
+    public enum State: Equatable, Sendable { case manual, tracking, gate, waiting }
 
     /// How far the display may run ahead of the speaker, in words.
-    var scrollLead = 5.0
+    public var scrollLead = 5.0
     /// Alignment older than this counts as lost; fall back to the activity gate (D5).
-    var trackingTimeout = 3.0
+    public var trackingTimeout = 3.0
     /// Keep moving this long after speech stops (natural micro-pauses).
-    var speechHangover = 0.6
+    public var speechHangover = 0.6
 
-    func factor(_ i: Input) -> (factor: Double, state: State) {
+    public func factor(_ i: Input) -> (factor: Double, state: State) {
         switch i.voiceMode {
         case .manual:
             return (1, .manual)
