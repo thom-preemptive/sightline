@@ -11,6 +11,7 @@ final class MobileModel {
     let settings = AppSettings()
     let engine: PlaybackEngine
     let voice = VoiceEngine()
+    let ai = MobileAI()
 
     init() {
         engine = PlaybackEngine(settings: settings)

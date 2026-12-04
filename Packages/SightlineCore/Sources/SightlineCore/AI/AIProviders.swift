@@ -100,8 +100,13 @@ public struct AppleIntelligenceClient: AIClient {
     public static var availabilityMessage: String? {
         switch SystemLanguageModel.default.availability {
         case .available: return nil
+        #if os(iOS)
+        case .unavailable(.deviceNotEligible): return "This device doesn't support Apple Intelligence."
+        case .unavailable(.appleIntelligenceNotEnabled): return "Turn on Apple Intelligence in Settings to use it here."
+        #else
         case .unavailable(.deviceNotEligible): return "This Mac doesn't support Apple Intelligence."
         case .unavailable(.appleIntelligenceNotEnabled): return "Turn on Apple Intelligence in System Settings to use it here."
+        #endif
         case .unavailable(.modelNotReady): return "Apple Intelligence is still downloading. Try again later."
         case .unavailable: return "Apple Intelligence isn't available right now."
         }

@@ -7,9 +7,11 @@ struct ScriptScreen: View {
     @Binding var document: MarkdownScript
     @Environment(MobileModel.self) private var model
     @State private var prompting = false
+    @State private var selection: TextSelection?
+    @State private var showAI = false
 
     var body: some View {
-        TextEditor(text: $document.text)
+        TextEditor(text: $document.text, selection: $selection)
             .font(.system(.body, design: .monospaced))
             .autocorrectionDisabled()
             .scrollDismissesKeyboard(.interactively)
@@ -22,13 +24,26 @@ struct ScriptScreen: View {
                     }
                     .disabled(Script.parse(document.text).wordCount == 0)
                 }
+                ToolbarItem(placement: .secondaryAction) {
+                    Button("AI Assist", systemImage: "sparkles") { showAI = true }
+                }
                 ToolbarItem(placement: .status) {
                     Text(summary).font(.footnote).foregroundStyle(.secondary)
                 }
             }
+            .sheet(isPresented: $showAI) {
+                AISheet(text: $document.text, selection: selectedRange).environment(model)
+            }
             .fullScreenCover(isPresented: $prompting) {
                 PrompterScreen().environment(model)
             }
+    }
+
+    /// The editor's single selection as an NSRange, or nil when nothing is selected.
+    private var selectedRange: NSRange? {
+        guard case .selection(let r) = selection?.indices, !r.isEmpty,
+              r.upperBound <= document.text.endIndex else { return nil }
+        return NSRange(r, in: document.text)
     }
 
     /// "412 words · about 2:45 at 150 wpm"

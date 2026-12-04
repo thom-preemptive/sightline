@@ -24,6 +24,13 @@
 	<true/>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSAppTransportSecurity</key>
+	<dict>
+		<key>NSAllowsLocalNetworking</key>
+		<true/>
+	</dict>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Sightline can use an AI model server on your local network, such as Ollama or LM Studio, when you choose one in AI Settings.</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Sightline listens to your voice to pace the script. Audio stays on this device.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>

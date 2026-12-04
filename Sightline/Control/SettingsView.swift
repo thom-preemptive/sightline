@@ -3,13 +3,15 @@ import SightlineCore
 import SwiftUI
 
 struct SettingsView: View {
+    @Environment(AppModel.self) private var app
+
     var body: some View {
         TabView {
             Tab("Prompter", systemImage: "rectangle.topthird.inset.filled") { PrompterSettings() }
             Tab("RSVP & PRISM", systemImage: "eye") { RSVPSettings() }
             Tab("Voice", systemImage: "waveform") { VoiceSettings() }
             Tab("Hotkeys", systemImage: "keyboard") { HotKeySettings() }
-            Tab("AI", systemImage: "sparkles") { AISettingsView() }
+            Tab("AI", systemImage: "sparkles") { AISettingsForm(settings: app.settings) }
             Tab("Privacy", systemImage: "hand.raised") { PrivacySettings() }
         }
         .frame(width: 620, height: 560)
