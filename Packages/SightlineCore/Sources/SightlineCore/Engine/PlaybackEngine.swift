@@ -5,12 +5,12 @@ import QuartzCore
 
 /// Owns the reading position and advances it in Scroll, RSVP or PRISM mode.
 @MainActor @Observable
-final class PlaybackEngine {
-    private(set) var script: Script = .empty
-    private(set) var chunks: [RSVPChunk] = []
+public final class PlaybackEngine {
+    public private(set) var script: Script = .empty
+    public private(set) var chunks: [RSVPChunk] = []
     /// Word index (fractional while scrolling). Shared by both modes (D13).
     /// Changes every frame: only the scroll offset should read it.
-    @ObservationIgnored var position: Double = 0 {
+    @ObservationIgnored public var position: Double = 0 {
         didSet {
             let i = Int(position)
             if i != currentWord { currentWord = i }
@@ -18,51 +18,51 @@ final class PlaybackEngine {
         }
     }
     /// Per-frame position callback for the scroll layer (bypasses SwiftUI, see ScrollStrip).
-    @ObservationIgnored var onPositionChange: ((Double) -> Void)?
+    @ObservationIgnored public var onPositionChange: ((Double) -> Void)?
     /// Whole-word position; changes only when a new word is reached. Views other than
     /// the scroll offset read this so they don't re-render at frame rate.
-    private(set) var currentWord = 0
-    private(set) var chunkIndex = 0
-    @ObservationIgnored private(set) var chunkElapsed: Double = 0
-    private(set) var isPlaying = false
-    private(set) var pacingState: Pacer.State = .manual
-    @ObservationIgnored private(set) var currentFactor: Double = 1
+    public private(set) var currentWord = 0
+    public private(set) var chunkIndex = 0
+    @ObservationIgnored public private(set) var chunkElapsed: Double = 0
+    public private(set) var isPlaying = false
+    public private(set) var pacingState: Pacer.State = .manual
+    @ObservationIgnored public private(set) var currentFactor: Double = 1
 
     // Stats for telemetry (D31).
-    @ObservationIgnored private(set) var frameDrops = 0
-    @ObservationIgnored private(set) var frames = 0
-    @ObservationIgnored private(set) var syncLosses = 0
-    @ObservationIgnored private(set) var resyncJumps = 0
-    @ObservationIgnored private(set) var trackedSeconds: Double = 0
-    @ObservationIgnored private(set) var playedSeconds: Double = 0
+    @ObservationIgnored public private(set) var frameDrops = 0
+    @ObservationIgnored public private(set) var frames = 0
+    @ObservationIgnored public private(set) var syncLosses = 0
+    @ObservationIgnored public private(set) var resyncJumps = 0
+    @ObservationIgnored public private(set) var trackedSeconds: Double = 0
+    @ObservationIgnored public private(set) var playedSeconds: Double = 0
 
-    let settings: AppSettings
-    @ObservationIgnored var voice: VoiceSignal = VoiceSignal()
-    var pacer = Pacer()
+    public let settings: AppSettings
+    @ObservationIgnored public var voice: VoiceSignal = VoiceSignal()
+    public var pacer = Pacer()
     /// If the speaker is this many words ahead (they skipped ahead), jump to them.
-    var resyncJumpWords = 20
+    public var resyncJumpWords = 20
 
     private var timer: Timer?
     private var lastTick: CFTimeInterval = 0
 
-    init(settings: AppSettings) { self.settings = settings }
+    public init(settings: AppSettings) { self.settings = settings }
 
-    var mode: DisplayMode { settings.s.mode }
-    var currentChunk: RSVPChunk? { chunks.indices.contains(chunkIndex) ? chunks[chunkIndex] : nil }
-    var wordIndex: Int { min(max(0, currentWord), max(0, script.wordCount - 1)) }
-    var progress: Double { script.wordCount == 0 ? 0 : Double(currentWord) / Double(script.wordCount) }
+    public var mode: DisplayMode { settings.s.mode }
+    public var currentChunk: RSVPChunk? { chunks.indices.contains(chunkIndex) ? chunks[chunkIndex] : nil }
+    public var wordIndex: Int { min(max(0, currentWord), max(0, script.wordCount - 1)) }
+    public var progress: Double { script.wordCount == 0 ? 0 : Double(currentWord) / Double(script.wordCount) }
 
     // MARK: Script
 
     /// Replace the script (new doc or live edit), keeping the position (D9).
-    func load(_ newScript: Script, position newPosition: Double? = nil) {
+    public func load(_ newScript: Script, position newPosition: Double? = nil) {
         script = newScript
         rebuildChunks()
         position = min(newPosition ?? position, Double(newScript.wordCount))
         syncChunkToPosition()
     }
 
-    func rebuildChunks() {
+    public func rebuildChunks() {
         // PRISM always centers one word (D42).
         let maxWords = mode == .prism ? 1 : settings.s.rsvpMaxWords
         chunks = RSVPChunker.chunks(for: script, maxWords: maxWords, timing: settings.s.rsvpTiming)
@@ -71,9 +71,9 @@ final class PlaybackEngine {
 
     // MARK: Transport
 
-    func togglePlay() { isPlaying ? pause() : play() }
+    public func togglePlay() { isPlaying ? pause() : play() }
 
-    func play() {
+    public func play() {
         guard script.wordCount > 0 else { return }
         if position >= Double(script.wordCount) { seek(to: 0) }
         isPlaying = true
@@ -86,18 +86,18 @@ final class PlaybackEngine {
         timer = t
     }
 
-    func pause() {
+    public func pause() {
         isPlaying = false
         timer?.invalidate()
         timer = nil
     }
 
-    func seek(to wordIndex: Double) {
+    public func seek(to wordIndex: Double) {
         position = min(max(0, wordIndex), Double(script.wordCount))
         syncChunkToPosition()
     }
 
-    func setMode(_ m: DisplayMode) {
+    public func setMode(_ m: DisplayMode) {
         guard m != settings.s.mode else { return }
         // Shared word index (D13): leave serial modes at the start of the chunk on screen.
         let anchor = mode.isSerial ? (currentChunk?.wordRange.lowerBound ?? Int(position)) : Int(position)
@@ -107,7 +107,7 @@ final class PlaybackEngine {
     }
 
     /// Pedal / hotkey step: next or previous block (Scroll) or chunk (RSVP, PRISM).
-    func step(_ direction: Int) {
+    public func step(_ direction: Int) {
         if mode.isSerial {
             var i = chunkIndex + direction
             while chunks.indices.contains(i), chunks[i].isBeat { i += direction }
@@ -190,14 +190,20 @@ final class PlaybackEngine {
         }
     }
 
-    func resetStats() {
+    public func resetStats() {
         frameDrops = 0; frames = 0; syncLosses = 0; resyncJumps = 0; trackedSeconds = 0; playedSeconds = 0
     }
 }
 
 /// Latest voice information the engine reads each tick (written by VoiceEngine).
-struct VoiceSignal: Sendable {
-    var spokenIndex: Int?
-    var lastAlignment: CFTimeInterval?
-    var lastSpeech: CFTimeInterval?
+public struct VoiceSignal: Sendable {
+    public var spokenIndex: Int?
+    public var lastAlignment: CFTimeInterval?
+    public var lastSpeech: CFTimeInterval?
+
+    public init(spokenIndex: Int? = nil, lastAlignment: CFTimeInterval? = nil, lastSpeech: CFTimeInterval? = nil) {
+        self.spokenIndex = spokenIndex
+        self.lastAlignment = lastAlignment
+        self.lastSpeech = lastSpeech
+    }
 }

@@ -1,35 +1,37 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
 
-struct RSVPTiming: Codable, Hashable, Sendable {
-    var commaMultiplier = 1.5
-    var sentenceMultiplier = 2.0
+public struct RSVPTiming: Codable, Hashable, Sendable {
+    public var commaMultiplier = 1.5
+    public var sentenceMultiplier = 2.0
     /// Extra word-units per character beyond `longWordThreshold`, capped at `longWordMaxBonus`.
-    var longWordThreshold = 8
-    var longWordPerChar = 0.08
-    var longWordMaxBonus = 0.6
+    public var longWordThreshold = 8
+    public var longWordPerChar = 0.08
+    public var longWordMaxBonus = 0.6
     /// Word-units for a paragraph break or stage-direction beat.
-    var beatUnits = 1.5
+    public var beatUnits = 1.5
+
+    public init() {}
 }
 
 /// One RSVP flash: a word or short phrase, or a blank/stage-direction beat (D15, D16).
-struct RSVPChunk: Hashable, Sendable {
-    let text: String
+public struct RSVPChunk: Hashable, Sendable {
+    public let text: String
     /// Words shown; empty for beats.
-    let wordRange: Range<Int>
+    public let wordRange: Range<Int>
     /// Duration in word-units; seconds = units × 60 / wpm.
-    let units: Double
+    public let units: Double
     /// Character offset of the fixation letter in `text`, nil for beats.
-    let orp: Int?
-    let stageDirection: String?
+    public let orp: Int?
+    public let stageDirection: String?
 
-    var isBeat: Bool { wordRange.isEmpty }
+    public var isBeat: Bool { wordRange.isEmpty }
 
-    func seconds(wpm: Double) -> Double { units * 60 / max(wpm, 1) }
+    public func seconds(wpm: Double) -> Double { units * 60 / max(wpm, 1) }
 }
 
-enum RSVPChunker {
-    static func chunks(for script: Script, maxWords: Int, timing: RSVPTiming = .init()) -> [RSVPChunk] {
+public enum RSVPChunker {
+    public static func chunks(for script: Script, maxWords: Int, timing: RSVPTiming = .init()) -> [RSVPChunk] {
         var out: [RSVPChunk] = []
         let maxWords = max(1, maxWords)
 
@@ -66,7 +68,7 @@ enum RSVPChunker {
 
     /// Fixation offset for a chunk: the ORP rule applied to the whole phrase,
     /// snapped to the nearest letter so it never lands on a space.
-    static func orpOffset(in text: String) -> Int? {
+    public static func orpOffset(in text: String) -> Int? {
         let chars = Array(text)
         guard !chars.isEmpty else { return nil }
         if !text.contains(" ") { return ORP.characterIndex(in: text) }
@@ -78,7 +80,7 @@ enum RSVPChunker {
         return letters.min { abs($0 - goal) < abs($1 - goal) }
     }
 
-    static func chunkIndex(containing wordIndex: Int, in chunks: [RSVPChunk]) -> Int {
+    public static func chunkIndex(containing wordIndex: Int, in chunks: [RSVPChunk]) -> Int {
         chunks.firstIndex { !$0.isBeat && ($0.wordRange.contains(wordIndex) || $0.wordRange.lowerBound > wordIndex) }
             ?? max(0, chunks.count - 1)
     }
@@ -87,12 +89,12 @@ enum RSVPChunker {
         RSVPChunk(text: stage ?? "", wordRange: index..<index, units: t.beatUnits, orp: nil, stageDirection: stage)
     }
 
-    static func endsSentence(_ w: String) -> Bool {
+    public static func endsSentence(_ w: String) -> Bool {
         let core = w.trimmingCharacters(in: CharacterSet(charactersIn: "\"')]”’»"))
         return core.hasSuffix(".") || core.hasSuffix("!") || core.hasSuffix("?") || core.hasSuffix("…")
     }
 
-    static func endsClause(_ w: String) -> Bool {
+    public static func endsClause(_ w: String) -> Bool {
         let core = w.trimmingCharacters(in: CharacterSet(charactersIn: "\"')]”’»"))
         return core.hasSuffix(",") || core.hasSuffix(";") || core.hasSuffix(":") || core.hasSuffix("—") || core.hasSuffix("–")
     }

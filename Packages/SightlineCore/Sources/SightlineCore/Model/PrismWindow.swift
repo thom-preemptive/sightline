@@ -3,12 +3,18 @@ import Foundation
 
 /// The three word slots PRISM shows (D42): previous (dim, left), current (fixation, center),
 /// next (gray, right). Neighbours never cross a paragraph boundary.
-struct PrismWindow: Equatable, Sendable {
-    var previous: Int?
-    var current: Int?
-    var next: Int?
+public struct PrismWindow: Equatable, Sendable {
+    public var previous: Int?
+    public var current: Int?
+    public var next: Int?
 
-    static func make(script: Script, chunk: RSVPChunk?) -> PrismWindow {
+    public init(previous: Int? = nil, current: Int? = nil, next: Int? = nil) {
+        self.previous = previous
+        self.current = current
+        self.next = next
+    }
+
+    public static func make(script: Script, chunk: RSVPChunk?) -> PrismWindow {
         guard let chunk else { return PrismWindow() }
         if chunk.isBeat {
             // Paragraph beat: hold the paragraph's last word with the right slot empty.
@@ -20,7 +26,7 @@ struct PrismWindow: Equatable, Sendable {
         return make(script: script, current: chunk.wordRange.lowerBound, showNext: true)
     }
 
-    static func make(script: Script, current: Int, showNext: Bool) -> PrismWindow {
+    public static func make(script: Script, current: Int, showNext: Bool) -> PrismWindow {
         guard script.words.indices.contains(current) else { return PrismWindow() }
         let block = script.blockIndex(containing: current)
         func sameBlock(_ i: Int) -> Bool {

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import SightlineCore
 import SwiftUI
 
 /// Editor side panel for AI script assist (D46): template, one-off instruction, improve

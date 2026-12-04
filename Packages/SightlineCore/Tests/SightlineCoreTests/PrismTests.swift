@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
 import Testing
-@testable import Sightline
+@testable import SightlineCore
 
 struct PrismWindowTests {
     let script = Script.parse("One two three.\n\nFour five.")
