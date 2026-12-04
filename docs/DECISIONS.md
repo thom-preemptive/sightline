@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.7 · 2026-12-03
+Version 0.8 · 2026-12-04
 
 ## Requirements (from kickoff)
 
@@ -94,6 +94,7 @@ Version 0.7 · 2026-12-03
 | D46 | AI workflow | Provider, keys and prompt templates are configured in **Settings → AI**. The editor has an **AI side panel**: pick a template, add an optional one-off instruction, then **Improve Selection** or **Improve Whole Script**. Results show as before/after with **Accept / Reject**; Accept is undoable (⌘Z). Nothing is overwritten automatically. |
 | D47 | Prompt templates | Ten built-ins: Teleprompter readability (default), Business presentation, Sales call, Keynote / conference talk, Investor pitch, Video / YouTube, Webinar / training, Internal all-hands / announcement, Press statement / crisis communication, Tighten to time. All preserve Markdown and stage directions and optimize for speaking aloud. Templates can be edited, duplicated, deleted and added; built-ins can be reset. The selected template is the instruction sent to the model. |
 | D48 | Shared core for iOS | One repo, no fork. Platform-neutral code (script model, RSVP/PRISM chunking, playback engine, pacer, settings, hotkey binding data, voice pacing, AI assist, telemetry) lives in the local Swift package `Packages/SightlineCore`, which builds for macOS and iOS and imports no AppKit or UIKit. Each app target keeps its own UI, windowing, input and update mechanism. CI builds the core for iOS to keep it that way. |
+| D49 | iOS app shape | `SightlineMobile` is a SwiftUI `DocumentGroup` over a plain-text Markdown `FileDocument`, so the system document browser provides Files, iCloud Drive and other providers with no storage code of our own; the planned shared storage protocol is dropped (the Mac keeps its `DocumentStore`). Editor is a plain `TextEditor`; the prompter is a full-screen cover: tap toggles play, controls (mode, pacing, mirror, speed, size) show only while paused, hardware keys (Space/Return, arrows, Page Up/Down, as sent by Bluetooth page turners) step and toggle. The screen stays awake while prompting; leaving it pauses and releases the mic. Voice pacing uses a `playAndRecord`/`measurement` audio session that mixes with other apps so a camera app can record at the same time. The pacing indicator and scroll geometry are shared in core. Not yet on iOS: AI assist, telemetry, presets UI. |
 
 ### Pending inputs
 
