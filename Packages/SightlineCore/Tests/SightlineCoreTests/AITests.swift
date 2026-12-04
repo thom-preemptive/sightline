@@ -131,3 +131,38 @@ struct AIRewriteTests {
         #expect(ai.cloudDestination == "openrouter.ai")
     }
 }
+
+/// Echoes the excerpt back in upper case, wrapped in a code fence the runner must strip.
+private struct ShoutingClient: AIClient {
+    let maxWordsPerRequest: Int?
+    func complete(system: String, user: String, progress: @escaping @Sendable (Int) -> Void) async throws -> String {
+        // AIRewrite.user is "<label>:\n\n<text>".
+        let body = user.split(separator: "\n\n", maxSplits: 1).last.map(String.init) ?? user
+        progress(3)
+        return "```\n\(body.trimmingCharacters(in: .whitespacesAndNewlines).uppercased())\n```"
+    }
+}
+
+@MainActor
+struct AIRewriteRunnerTests {
+    @Test func singleRequestIsCleaned() async throws {
+        let out = try await AIRewriteRunner.run("hello there\n", isSelection: true, ai: AISettings(), instruction: "",
+                                                client: ShoutingClient(maxWordsPerRequest: nil)) { _ in }
+        #expect(out == "HELLO THERE\n")
+    }
+
+    @Test func longTextIsSplitAndRejoined() async throws {
+        let text = "one two three\n\nfour five six\n\nseven eight nine"
+        var parts: Set<Int> = []
+        let out = try await AIRewriteRunner.run(text, isSelection: false, ai: AISettings(), instruction: "",
+                                                client: ShoutingClient(maxWordsPerRequest: 3)) { p in parts.insert(p.of) }
+        #expect(out == "ONE TWO THREE\n\nFOUR FIVE SIX\n\nSEVEN EIGHT NINE")
+        #expect(parts == [3])
+    }
+
+    @Test func cancellationIsRecognized() {
+        #expect(AIRewriteRunner.isCancellation(CancellationError()))
+        #expect(AIRewriteRunner.isCancellation(URLError(.cancelled)))
+        #expect(!AIRewriteRunner.isCancellation(URLError(.timedOut)))
+    }
+}

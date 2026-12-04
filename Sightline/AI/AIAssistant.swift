@@ -100,32 +100,21 @@ final class AIAssistant {
         }
         let ai = settings.s.ai
         let client: any AIClient
-        do { client = try ai.makeClient() } catch { phase = .failed(error.localizedDescription); return }
-
-        let system = AIRewrite.system(template: ai.library.selected, extra: instruction)
-        let pieces = client.maxWordsPerRequest.map { AIRewrite.chunks(target.text, maxWords: $0) } ?? [target.text]
-        let isExcerpt = scope == .selection || pieces.count > 1
+        do { client = try AIRewriteRunner.client(for: ai) } catch { phase = .failed(error.localizedDescription); return }
         let provider = ai.provider
-        phase = .running(wordsReceived: 0, part: 1, of: pieces.count)
+        let instruction = instruction
+        phase = .running(wordsReceived: 0, part: 1, of: 1)
 
         task = Task { [weak self] in
-            var revised: [String] = []
             do {
-                for (i, piece) in pieces.enumerated() {
-                    try Task.checkCancellation()
-                    self?.phase = .running(wordsReceived: 0, part: i + 1, of: pieces.count)
-                    let out = try await client.complete(system: system, user: AIRewrite.user(text: piece, isExcerpt: isExcerpt)) { n in
-                        Task { @MainActor in
-                            if case .running(_, let p, let of) = self?.phase { self?.phase = .running(wordsReceived: n, part: p, of: of) }
-                        }
-                    }
-                    revised.append(AIRewrite.clean(out, matching: piece))
+                let revised = try await AIRewriteRunner.run(
+                    target.text, isSelection: scope == .selection, ai: ai, instruction: instruction, client: client
+                ) { p in
+                    guard let self, self.isRunning else { return }
+                    self.phase = .running(wordsReceived: p.wordsReceived, part: p.part, of: p.of)
                 }
-                let joined = pieces.count == 1 ? revised[0] : AIRewrite.clean(revised.joined(separator: "\n\n"), matching: target.text)
-                self?.phase = .review(Proposal(scope: scope, range: target.range, original: target.text, revised: joined, documentID: documentID))
-            } catch is CancellationError {
-                self?.phase = .idle
-            } catch let e as URLError where e.code == .cancelled {
+                self?.phase = .review(Proposal(scope: scope, range: target.range, original: target.text, revised: revised, documentID: documentID))
+            } catch where AIRewriteRunner.isCancellation(error) {
                 self?.phase = .idle
             } catch {
                 self?.phase = .failed(error.localizedDescription)

@@ -214,21 +214,7 @@ final class AppModel {
     // MARK: Status
 
     var pacingIndicator: (Color, String) {
-        switch voice.status {
-        case .failed: return (.orange, "Voice error")
-        case .starting: return (.yellow, "Starting mic…")
-        default: break
-        }
-        switch settings.s.voiceMode {
-        case .manual: return (.gray, "Manual")
-        case .activity: return (voice.isSpeaking ? .green : .gray, "Voice activity")
-        case .follow:
-            switch engine.pacingState {
-            case .tracking: return (.green, "Following")
-            case .waiting: return (.blue, "Waiting for you")
-            case .gate: return (voice.isSpeaking ? .yellow : .gray, engine.voice.spokenIndex == nil ? "Listening" : "Re-finding place")
-            case .manual: return (.gray, "Manual")
-            }
-        }
+        let i = PacingIndicator.make(voice: voice, voiceMode: settings.s.voiceMode, engine: engine)
+        return (i.color, i.label)
     }
 }

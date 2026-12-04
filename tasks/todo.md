@@ -106,8 +106,12 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 ## M12 — iOS app (D48)
 - [x] Step 1: extract `SightlineCore` local package (model, engine, settings, voice, AI, telemetry); Mac app unchanged; 65 tests pass; core builds for iOS Simulator; CI builds core for iOS
 - [x] Step 2: shared SwiftUI prompter views in core (script column, block view, RSVP, PRISM, ORP word, reading-line marker, progress hairline); PRISM measures with Core Text (matches NSFont within 0.5 pt, tested)
-- [ ] Document storage behind a protocol: do with step 3, shaped by what the iOS Files/iCloud picker needs
-- [ ] iOS scroll host (UIKit counterpart of the macOS `ScrollStrip`): step 3
-- [ ] Step 3: `SightlineMobile` iOS target: document list (Files/iCloud), editor, full-screen prompter with mirror, voice pacing (AVAudioSession), Bluetooth remote keys
-- [ ] Step 4: iOS CI job building and testing the app target
+- [x] Document storage protocol: not needed; iOS uses `DocumentGroup` (D49)
+- [x] iOS scroll host `ScrollStripIOS`; scroll geometry shared in core
+- [x] Step 3: `SightlineMobile` iOS target: document list (Files/iCloud), editor, full-screen prompter with mirror, voice pacing (AVAudioSession), Bluetooth remote keys
+- [ ] Verify live in the simulator and on a device (simulator access not yet granted)
+- [x] iOS AI assist (sheet; runner + settings form shared in core)
+- [x] iOS Settings sheet (text, presets, voice, RSVP, AI); sections shared with Mac
+- [ ] iOS follow-ups: telemetry consent, app icon (after #7)
+- [x] Step 4: iOS CI: core tests on iOS Simulator + app build
 - [ ] Step 5: App Store provisioning, TestFlight
