@@ -1,6 +1,6 @@
-# **Sightline Markup Specification v0.6 (draft)**
+# **Sightline Markup Specification v0.7 (draft)**
 
-**Version: 0.6,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets and the rise and fall glyphs are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R21] and listed in Appendix B.
+**Version: 0.7,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets and the rise and fall glyphs are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R25] and listed in Appendix B.
 
 This is the specification for Sightline markup, the native way to mark delivery directions in a script. The product requirements are in the latest `Sightline-Requirements-v*.md` in this folder and the decision record is `DECISIONS.md` (D49). Tracking issue: #74.
 
@@ -57,7 +57,7 @@ A review on 2026-12-05 checked each candidate against Markdown readers and other
 
 **Defined (D53).** Rise is ↗ (U+2197) and fall is ↘ (U+2198), the diagonal arrows the IPA uses for global rise and fall [R7]. They are drawn as text, not emoji (text-style variation selector U+FE0E). How a writer types them is open (section 6).
 
-**Stress (D54).** Stress is written as Markdown bold or ALL CAPS (with the acronym guards in the requirements). Underline is not a stress form, because standard Markdown has no underline syntax [R21, not verified]. Italics is undecided (section 6). There is one stress mark for now; levels are reserved below.
+**Stress (D54).** Stress is written as Markdown bold or ALL CAPS (with the acronym guards in the requirements). Underline is not a stress form, because standard Markdown has no underline syntax [R21, not verified]. Italics is reserved (D55, below). There is one stress mark for now; levels are reserved below.
 
 **Reserved.** These glyphs are reserved for future use and must not be given any other meaning by a parser, profile or tool:
 
@@ -65,16 +65,21 @@ A review on 2026-12-05 checked each candidate against Markdown readers and other
 | --- | --- |
 | ↑ (U+2191) | A marked upward pitch jump on one word (post-v1) |
 | ↓ (U+2193) | A marked downward pitch jump on one word (post-v1) |
+| Italics (`*text*`, `_text_`) | One of the distinct forms of emphasis described under "Forms of emphasis" below (to be defined). Until then it carries no delivery meaning; the text is shown in italics as written (D55). |
 | Stress levels | Degrees of stress, for example caps versus bold caps, or more underlines for more stress as in [R10] (future expansion). Until then, every stress form means one level. |
 
 The straight arrows mark a jump at a single word, as in conversation-analysis transcripts [R8]. The diagonal arrows mark the movement of a phrase.
+
+**Forms of emphasis (why italics is reserved).** Emphasis is not one thing. Public-speaking and voice-coaching texts describe it as built from pitch, loudness, pauses and pace [R22] [R23]. Linguistics separates default phrasal or nuclear stress, usually on the last stressed word of a phrase, from contrastive or emphatic stress, which changes the meaning: "I didn't take the test yesterday" means something different with each word stressed [R24]. Studies of prosodic focus find that focus is realized through several phonetic cues at once, with pitch the strongest, duration a moderate cue and intensity mainly marking the accent [R25]. In print, stress is usually shown in italics [R24]. Sightline therefore holds italics back for one of these forms rather than treating it as another spelling of plain stress. Which form it carries is open (section 6). Until it is defined, other effects are written with cues, pauses and the rise and fall arrows (D54).
+
+There is no rich-text import on the roadmap, so formats that can carry underline (word-processor paste, HTML) are out of scope for now (D55).
 
 ## **6. Open items**
 
 - [ ] Inner grammar: cue names and vocabulary (#14), close markers, pauses and tone or stress marks (#16), multi-sentence scope (#24).
 - [ ] How a writer types rise and fall (the glyphs themselves are defined in section 5A).
 - [ ] Glyphs for stress and long pause (#16).
-- [ ] Italics: whether it marks light stress or stays visual only (only bold and ALL CAPS are stress, D54).
+- [ ] Which form of emphasis italics carries (reserved, D55; see "Forms of emphasis" in section 5A).
 - [ ] Escape syntax, including how to write a literal `{@` or `@}` (#36).
 - [x] Bare square brackets in a Sightline-markup file: plain text; cues only through a bracket profile (D50).
 - [ ] Final name of the format (working name: Sightline markup).
@@ -99,6 +104,8 @@ How the established notations map to Sightline. "Adopted" means Sightline uses i
 | Speed up, slow down | `>` and `<` | NPR [R9], Jefferson [R8] | Not adopted; pace is a cue for now |
 | Tone or attitude | Parenthetical notes; emoji; a letter in a circle | NPR [R9], Drew [R10] | Parentheses count as a cue only when the content matches the cue vocabulary (D45) |
 | Intonation labels | ToBI tones H and L, boundary tones H% and L% | [R7] | Not adopted |
+| Emphatic or contrastive stress | Stress on a different word changes the meaning; shown in italics in print | Linguistics [R24] | Italics reserved (D55) |
+| Ways to build emphasis | Pitch, loudness, pauses, pace; duration | Public speaking [R22] [R23], prosody research [R25] | Cues, pauses, arrows (D54) |
 | Vendor expressive tags, square brackets | `[short pause]`, `[laughs]`, `[whispers]` | Google [R1] [R3], ElevenLabs [R5] | Read by profiles (D50) |
 | Vendor expressive tags, angle brackets | `<short pause>`, `<sigh>` | Google Gemini 3.8 [R2] [R4] | Read by the Google profile (D48) |
 | Speech markup | `<break>`, `<prosody>`, `<sub>` | SSML [R6] | Read by the SSML profile |
@@ -129,12 +136,17 @@ Verification: "Read" means the page was retrieved and the cited claim checked on
 | R18 | Roam Markdown Cheatsheet (third party). https://unpkg.com/roam-research-mcp@5.0.0/build/Roam_Markdown_Cheatsheet.md | `((block-uid))` block references | Read; stored copy 2026-11-29; third party |
 | R19 | Obsidian Help, Internal links. https://obsidian.md/help/links | Block links use `[[Note#^id]]`, not `(( ))` | Read; stored copy 2026-12-05 |
 | R20 | MediaWiki, Help:Tables. https://www.mediawiki.org/wiki/Help:Tables | `{|` and `|}` table markers | Not verified: the page could not be read |
+| R22 | Misti Wills with Lumen Learning, Emphasis, Volume, and Pauses, Public Speaking, Module 8 (CC BY). https://courses.lumenlearning.com/wm-publicspeaking/chapter/emphasis-volume-and-pauses/ | Emphasis through pitch, loudness and pauses | Read |
+| R23 | Jeremy Rose, Communication in Practice, section 14.5 Vocal Delivery (CC BY 4.0). https://open.lib.umn.edu/commpractice/chapter/vocal-delivery/ | Pitch, volume, rate and pauses as the means of emphasis | Read; stored copy |
+| R24 | Wikipedia, Stress (linguistics). https://en.wikipedia.org/wiki/Stress_(linguistics) | Phrasal, nuclear and contrastive stress; acoustic cues; stress shown in italics in print | Read; stored copy 2026-10-26 |
+| R25 | Roessig, Winter and Mücke, Tracing the Phonetic Space of Prosodic Focus Marking, 2022-05-19. https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9160369/ | Focus realized through several phonetic cues: pitch, duration, intensity | Read; the journal name was not confirmed from the page text; stored copy |
 | R21 | CommonMark. https://commonmark.org/ | Markdown links, references and raw HTML | Not verified: not retrieved |
 
 ## **Revision history**
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.7 | 2026-12-05 | Italics reserved for a future form of emphasis, with the research behind the different forms (section 5A, R22 to R25). Rich-text import noted as not on the roadmap (D55). |
 | 0.6 | 2026-12-05 | Stress is bold or ALL CAPS; underline removed (D54). |
 | 0.5 | 2026-12-05 | Reserved stress levels (caps versus bold caps) for future expansion. Removed the speed-mark reservation added in v0.4 by mistake. Italics listed as an open item. |
 | 0.4 | 2026-12-05 | Reserved inline speed-up and slow-down marks for future expansion (section 5A). Added citations [R1] to [R21], Appendix A (reference notations) and Appendix B (references). Corrected the `(( ))` entry: Obsidian does not use double parentheses for block references; Roam does. |
