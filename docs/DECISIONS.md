@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.11 · 2026-12-05
+Version 0.12 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -87,13 +87,14 @@ Version 0.11 · 2026-12-05
 | # | Topic | Decision |
 |---|-------|----------|
 | D41 | Voice-following | Shipped in the macOS build (D5, D6, D17, D36). The requirements record it as shipped, no longer an open control. |
-| D42 | Stage directions | Bracket cues are the canonical delivery-direction syntax. HTML-comment stage directions (D11) stay valid input: the parser reads any stage direction already in a script and normalizes it to a cue or director note, and never speaks or drops one (#67). Exact HTML-comment mapping is open. |
+| D42 | Stage directions | Bracket cues are the canonical delivery-direction syntax (canonical form superseded by D49; bracket cues stay readable). HTML-comment stage directions (D11) stay valid input: the parser reads any stage direction already in a script and normalizes it to a cue or director note, and never speaks or drops one (#67). Exact HTML-comment mapping is open. |
 | D43 | Import picker | On import the writer picks how a script is read: Auto-detect (default), Broadcast conventions, SSML, Audio tags (ElevenLabs) or Audio tags (Google). A chosen profile skips detection; Auto-detect shows its guess for one-tap correction (#44, #45). |
 | D44 | HTML-comment stage directions | Confirmed mapping for D42: a comment whose content matches the cue vocabulary becomes a cue; any other comment becomes a director note (hidden by default). Never spoken or dropped (#67). Whether comments stay valid for authors long term is open. |
-| D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue. Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
+| D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue (whether bare brackets are cues in a Sightline-markup file is open, D49). Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
 | D46 | HTML comments long term | HTML-comment stage directions are a supported authoring form long term, not only a compatibility path (D42, D44, #67). |
 | D47 | Source of truth | The requirements and decisions in this repo (`docs/`) are canonical, and changes go through pull requests. The Google Doc copies are superseded (last v0.61) and are not updated. |
 | D48 | Google tag forms | The Audio tags (Google) profile reads both square-bracket (Gemini 3.1, 2.5) and angle-bracket (Gemini 3.8) tags on import and maps either to the same cues. No per-model split: Sightline never drives a speech engine (#43, #48). |
+| D49 | Sightline markup | Sightline owns a first-class, documented markup format with its own specification in `docs/` (`Sightline-Markup-Spec`), open to community input through pull requests. The native cue delimiter is `{@ ... @}`. It does not collide with Markdown readers; the known overlap is Javadoc-style inline tags `{@link}`, accepted because scripts do not live in code comments. Considered and set aside: `[ ]`, `< >`, `*`, `{#`, `~~`, `(( ))`, `\|\|`, `{:` (kramdown), `{\|` (MediaWiki), `\|:`, `{!`. Replaces bracket cues as the canonical form (D42); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. The conflict review was informal (#74). |
 
 ### Pending inputs
 

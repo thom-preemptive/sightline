@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.68**
+# **Sightline Requirements v0.69**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.68,** the Google audio-tags profile reads both square-bracket and angle-bracket tags. Status: desktop and mobile prototypes exist.
+  - **Version: 0.69,** Sightline markup is a first-class documented format with its own specification; the native cue delimiter is `{@ @}`. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.69 | 2026-12-05 | Sightline markup is a first-class, documented format with its own specification (`Sightline-Markup-Spec-v0.1.md`, #74). Native cue delimiter is `{@ @}` (D49); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. Updated sections 3 and 10; examples elsewhere still show square brackets until the markup spec settles. |
 | 0.68 | 2026-12-05 | Google audio-tags profile accepts both square-bracket and angle-bracket tags on import and maps either to the same cues; no per-model split (D48). Updated sections 3A and 10. |
 | 0.67 | 2026-12-05 | Source of truth: this repository copy is canonical. The earlier Google Doc copies (last v0.61) are superseded and are not updated. Updated section 1. |
 | 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
@@ -68,13 +69,15 @@ Sightline ships three modes that all read from the same parsed script; the user 
 
 ## **3. Markup syntax**
 
-Scripts stay plain Markdown. Square brackets are the native cue syntax, and the parser also accepts common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
+Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in its own specification (`Sightline-Markup-Spec-v0.1.md`). The parser also reads square-bracket cues and common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
 
 |  |  |  |
 | :-: | :-: | :-: |
 | Input form | Meaning | Source |
-| \\\[warm\\\], \\\[slower\\\], \\\[smile\\\] | Tone or delivery cue, scoped per section 5 | Native (convention) |
-| \\\[x\\\], \\\[end\\\], \\\[natural\\\] | Close current cue; return to natural voice | Native |
+| `{@warm@}`, `{@slower@}`, `{@smile@}` | Tone or delivery cue, scoped per section 5 | Native (Sightline markup, D49) |
+| \\\[warm\\\], \\\[slower\\\], \\\[smile\\\] | The same cue in square brackets, as in broadcast and audio-tag scripts | Profile input |
+| `{@x@}`, `{@end@}`, `{@natural@}` | Close current cue; return to natural voice | Native (Sightline markup, D49) |
+| \\\[x\\\], \\\[end\\\], \\\[natural\\\] | The same close markers in square brackets | Profile input |
 | (smile), (slow) | Same as bracket cue, only when the word is a recognized cue term | Convention |
 | ... | Short pause | Convention |
 | \\- or -- between words | Beat | Convention |
@@ -86,16 +89,16 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
 | ? . , | Intonation carried by punctuation; no extra mark added | Convention |
 | SOT, VO, NAT, TAKE | Director notes: parsed, never spoken | Newsroom convention |
 | `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Supported form (shipped macOS build) |
-| {warm} | Alias for bracket cue; post-v1 house-style preset | Optional alias |
 
 **Rules**
 
+  - **Sightline markup.** Native cues are written `{@ ... @}`. Square-bracket cues are read through profiles and in existing scripts. The inner grammar, escaping and the status of bare square brackets are open (section 10, #74). Examples in the rest of this document still show square brackets and are converted as the markup specification settles.
   - **Link guard.** A bracket is a cue unless it is a Markdown link: \[text\](url) or \[text\]\[ref\]. Links render as plain text.
   - **Task-list guard.** \[x\] and \[ \] at the start of a list item are Markdown task items, not close markers.
   - **Parentheses.** Treated as cues only when the content matches the cue vocabulary. Otherwise it is spoken text, e.g. a parenthetical aside.
   - **Stray close.** A close marker with no cue open is ignored, not an error. A close where the cue would end anyway is also ignored.
   - **Director notes** are hidden from the presenter by default, with a setting to show them.
-  - **Existing stage directions.** Bracket cues are the canonical syntax. A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note. HTML comments remain a supported way to write stage directions long term, not only a compatibility path.
+  - **Existing stage directions.** `{@ @}` cues are the canonical syntax (D49). A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note. HTML comments remain a supported way to write stage directions long term, not only a compatibility path.
   - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Brackets are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
   - **Draft core list** (starting set, to be finalized with parser tests). Tone: warm, friendly, upbeat, calm, gentle, serious, firm, urgent, sincere, sarcastic, playful, excited, somber, curious. Expression: smile, sigh, laugh. Pace: slow, faster, steady. Volume: softer, louder, whisper. Pause: pause, beat, short pause, long pause, breath.
   - **Native tone and stress glyphs** (rise, fall, stress, long pause) are defined in the marker vocabulary, still open (section 10).
@@ -371,6 +374,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Confirm v1 scope: four built-in profiles, profile file import and the duplicate-and-edit editor (v0.1 had broadcast conventions only).
   - ☐ SSML dialect: which elements and vendor extensions the SSML profile supports.
   - ☐ Vendor tag lists for the ElevenLabs and Google profiles, and how profiles stay current as vendor vocabularies change.
+  - ☐ Sightline markup specification: inner grammar, escaping, whether bare square brackets are cues in a Sightline-markup file, format name and versioning (#74).
   - ☐ Which bracket form the Google profile writes (the sample and the AI delivery-marks pass), and whether square-bracket speaker labels in multi-speaker Gemini scripts are told apart from cues on import.
 
 <!-- end list -->
