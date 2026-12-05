@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.66**
+# **Sightline Requirements v0.67**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,10 +6,11 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.66,** HTML-comment stage directions are a supported form long term. Status: desktop and mobile prototypes exist.
+  - **Version: 0.67,** this repository copy is the source of truth; HTML-comment stage directions are a supported form long term. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
+  - **Source of truth:** this file in the repository (`docs/`). Changes go through pull requests. The Google Doc copies, last v0.61, are superseded and are not updated.
 
 **Design principles**
 
@@ -24,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.67 | 2026-12-05 | Source of truth: this repository copy is canonical. The earlier Google Doc copies (last v0.61) are superseded and are not updated. Updated section 1. |
 | 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
 | 0.65 | 2026-12-05 | Section 3: cue vocabulary defined. Layered lookup (writer terms, active profile, Sightline core list), strict matching in parentheses and HTML comments, any word in brackets, matches counted in the load notice with a one-tap override. Draft core list added. Updated sections 1, 3, 10. |
 | 0.64 | 2026-12-05 | Section 3: an HTML-comment stage direction becomes a cue when its content matches the cue vocabulary, and a director note otherwise (confirmed). Updated sections 1, 3, 10. |
