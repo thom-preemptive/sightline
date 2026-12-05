@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.8 · 2026-12-05
+Version 0.9 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -91,6 +91,7 @@ Version 0.8 · 2026-12-05
 | D43 | Import picker | On import the writer picks how a script is read: Auto-detect (default), Broadcast conventions, SSML, Audio tags (ElevenLabs) or Audio tags (Google). A chosen profile skips detection; Auto-detect shows its guess for one-tap correction (#44, #45). |
 | D44 | HTML-comment stage directions | Confirmed mapping for D42: a comment whose content matches the cue vocabulary becomes a cue; any other comment becomes a director note (hidden by default). Never spoken or dropped (#67). Whether comments stay valid for authors long term is open. |
 | D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue. Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
+| D46 | HTML comments long term | HTML-comment stage directions are a supported authoring form long term, not only a compatibility path (D42, D44, #67). |
 
 ### Pending inputs
 

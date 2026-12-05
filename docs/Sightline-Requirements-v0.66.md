@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.65**
+# **Sightline Requirements v0.66**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.65,** defines how cue terms are recognized (the cue vocabulary). Status: desktop and mobile prototypes exist.
+  - **Version: 0.66,** HTML-comment stage directions are a supported form long term. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -24,6 +24,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
 | 0.65 | 2026-12-05 | Section 3: cue vocabulary defined. Layered lookup (writer terms, active profile, Sightline core list), strict matching in parentheses and HTML comments, any word in brackets, matches counted in the load notice with a one-tap override. Draft core list added. Updated sections 1, 3, 10. |
 | 0.64 | 2026-12-05 | Section 3: an HTML-comment stage direction becomes a cue when its content matches the cue vocabulary, and a director note otherwise (confirmed). Updated sections 1, 3, 10. |
 | 0.63 | 2026-12-05 | Section 3A: import picker with five options, Auto-detect (the default) plus the four built-in profiles; choosing a profile skips detection. Updated sections 1, 3A, 10. |
@@ -81,7 +82,7 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
 | Markdown bold or underline | Stress | Convention |
 | ? . , | Intonation carried by punctuation; no extra mark added | Convention |
 | SOT, VO, NAT, TAKE | Director notes: parsed, never spoken | Newsroom convention |
-| `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Existing scripts (shipped macOS build) |
+| `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Supported form (shipped macOS build) |
 | {warm} | Alias for bracket cue; post-v1 house-style preset | Optional alias |
 
 **Rules**
@@ -91,7 +92,7 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
   - **Parentheses.** Treated as cues only when the content matches the cue vocabulary. Otherwise it is spoken text, e.g. a parenthetical aside.
   - **Stray close.** A close marker with no cue open is ignored, not an error. A close where the cue would end anyway is also ignored.
   - **Director notes** are hidden from the presenter by default, with a setting to show them.
-  - **Existing stage directions.** Bracket cues are the canonical syntax. A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note.
+  - **Existing stage directions.** Bracket cues are the canonical syntax. A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note. HTML comments remain a supported way to write stage directions long term, not only a compatibility path.
   - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Brackets are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
   - **Draft core list** (starting set, to be finalized with parser tests). Tone: warm, friendly, upbeat, calm, gentle, serious, firm, urgent, sincere, sarcastic, playful, excited, somber, curious. Expression: smile, sigh, laugh. Pace: slow, faster, steady. Volume: softer, louder, whisper. Pause: pause, beat, short pause, long pause, breath.
   - **Native tone and stress glyphs** (rise, fall, stress, long pause) are defined in the marker vocabulary, still open (section 10).
@@ -356,7 +357,6 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Inline escape syntax to force a word to stress or not-stress.
   - ☐ Final cue term list and synonym map. The basis is settled (section 3) and the draft core list is the starting set.
   - ☐ Controls not yet decided: flip (vertical) for glass rigs, and how the shipped scroll and RSVP speed, mirror and voice-following controls carry to iOS. Voice-following is shipped in the macOS build (section 6).
-  - ☐ Whether HTML-comment stage directions stay valid for authors long term, or are read for compatibility only. The mapping itself is settled (section 3).
   - ☐ RSVP behavior for marks when enabled: hide, flash, or minimal glyph.
   - ☐ Density scale definition (light, medium, heavy) for the AI pass.
 
