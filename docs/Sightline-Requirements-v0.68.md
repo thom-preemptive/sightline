@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.67**
+# **Sightline Requirements v0.68**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.67,** this repository copy is the source of truth; HTML-comment stage directions are a supported form long term. Status: desktop and mobile prototypes exist.
+  - **Version: 0.68,** the Google audio-tags profile reads both square-bracket and angle-bracket tags. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.68 | 2026-12-05 | Google audio-tags profile accepts both square-bracket and angle-bracket tags on import and maps either to the same cues; no per-model split (D48). Updated sections 3A and 10. |
 | 0.67 | 2026-12-05 | Source of truth: this repository copy is canonical. The earlier Google Doc copies (last v0.61) are superseded and are not updated. Updated section 1. |
 | 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
 | 0.65 | 2026-12-05 | Section 3: cue vocabulary defined. Layered lookup (writer terms, active profile, Sightline core list), strict matching in parentheses and HTML comments, any word in brackets, matches counted in the load notice with a one-tap override. Draft core list added. Updated sections 1, 3, 10. |
@@ -114,7 +115,7 @@ Sightline reads and writes three markup style families, each defined by a profil
 | SSML | W3C structured XML markup for speech synthesis: breaks, emphasis, speaking rate, pitch, phonemes | \\\<break time="1s"/\\\> | Used by engines such as Amazon Polly and Azure Speech, each with its own extensions. |
 | Audio tags | Inline natural-language cues in square brackets that direct emotion, pace and delivery in expressive voice models | \\\[whispers\\\], \\\[excited\\\] | Closest thing to an established name; no formal standard. Tag vocabularies differ per vendor (for example Eleven v3 and v4, Gemini 3.1 Flash TTS). |
 
-**Built-in profiles.** One profile per style, four to start: Broadcast conventions, SSML, Audio tags (ElevenLabs), Audio tags (Google). Audio tags are one syntax family with a profile per vendor, because the tag dictionaries differ. A new vendor is a new profile file, with no parser changes.
+**Built-in profiles.** One profile per style, four to start: Broadcast conventions, SSML, Audio tags (ElevenLabs), Audio tags (Google). Audio tags are one syntax family with a profile per vendor, because the tag dictionaries differ. A new vendor is a new profile file, with no parser changes. **Audio tags (Google) reads both bracket forms.** Google's published docs show square-bracket tags for Gemini 3.1 and 2.5 Flash TTS and angle-bracket tags for Gemini 3.8 Flash TTS (checked 2026-12-05). Sightline reads these tags only on import and never sends text to a speech engine, so the profile accepts either form and maps it to the same cues, with no per-model split.
 
 **What a profile contains**
 
@@ -370,6 +371,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Confirm v1 scope: four built-in profiles, profile file import and the duplicate-and-edit editor (v0.1 had broadcast conventions only).
   - ☐ SSML dialect: which elements and vendor extensions the SSML profile supports.
   - ☐ Vendor tag lists for the ElevenLabs and Google profiles, and how profiles stay current as vendor vocabularies change.
+  - ☐ Which bracket form the Google profile writes (the sample and the AI delivery-marks pass), and whether square-bracket speaker labels in multi-speaker Gemini scripts are told apart from cues on import.
 
 <!-- end list -->
 

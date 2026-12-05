@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.10 · 2026-12-05
+Version 0.11 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -93,6 +93,7 @@ Version 0.10 · 2026-12-05
 | D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue. Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
 | D46 | HTML comments long term | HTML-comment stage directions are a supported authoring form long term, not only a compatibility path (D42, D44, #67). |
 | D47 | Source of truth | The requirements and decisions in this repo (`docs/`) are canonical, and changes go through pull requests. The Google Doc copies are superseded (last v0.61) and are not updated. |
+| D48 | Google tag forms | The Audio tags (Google) profile reads both square-bracket (Gemini 3.1, 2.5) and angle-bracket (Gemini 3.8) tags on import and maps either to the same cues. No per-model split: Sightline never drives a speech engine (#43, #48). |
 
 ### Pending inputs
 
