@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.14 · 2026-12-05
+Version 0.15 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -97,6 +97,7 @@ Version 0.14 · 2026-12-05
 | D49 | Sightline markup | Sightline owns a first-class, documented markup format with its own specification in `docs/` (`Sightline-Markup-Spec`), open to community input through pull requests. The native cue delimiter is `{@ ... @}`. It does not collide with Markdown readers; the known overlap is Javadoc-style inline tags `{@link}`, accepted because scripts do not live in code comments. Considered and set aside: `[ ]`, `< >`, `*`, `{#`, `~~`, `(( ))`, `\|\|`, `{:` (kramdown), `{\|` (MediaWiki), `\|:`, `{!`. Replaces bracket cues as the canonical form (D42); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. The conflict review was informal (#74). |
 | D50 | Square brackets | Square brackets are cues only when the active profile reads them (Broadcast conventions, ElevenLabs and Google audio tags). In a native Sightline-markup file a bracketed word is plain text. Settles the Gemini 3.8 speaker-label case (D45, D48, D49, #74). |
 | D51 | Cue and mark placement | Scroll draws cues and marks inline with the script text, as existing prompters do. RSVP and PRISM draw them in a layer above the text, never as words in the stream. Exact glyphs and the RSVP on/off default stay open (#16, #26). |
+| D52 | Cue and mark styling | Cue and mark notation is set in a smaller typeface than the script text, in every mode, so it is not mistaken for words to be read. It also has a distinct color, but color is never the only signal (size, weight or style, and position carry it too), and the palette is checked for color-vision deficiencies (#16). |
 
 ### Pending inputs
 
