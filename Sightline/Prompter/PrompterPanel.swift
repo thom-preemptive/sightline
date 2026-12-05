@@ -28,11 +28,17 @@ final class PrompterPanel: NSPanel {
 
     override var canBecomeKey: Bool { true }
 
-    /// Centers the strip horizontally, flush below the notch (camera housing) on `screen`.
+    /// Centers the strip horizontally, flush below the menu bar and notch (camera housing) on `screen`.
     func dock(on screen: NSScreen, widthFraction: CGFloat = 0.5, height: CGFloat = 180) {
         let full = screen.frame
         let width = (full.width * widthFraction).rounded()
-        let top = full.maxY - screen.safeAreaInsets.top
+        let top = Self.topLimit(on: screen)
         setFrame(NSRect(x: full.midX - width / 2, y: top - height, width: width, height: height), display: true)
+    }
+
+    /// Highest y the strip may reach: below the menu bar (and the notch, which sits inside it),
+    /// so the menu bar stays usable while the prompter is up.
+    static func topLimit(on screen: NSScreen) -> CGFloat {
+        min(screen.frame.maxY - screen.safeAreaInsets.top, screen.visibleFrame.maxY)
     }
 }
