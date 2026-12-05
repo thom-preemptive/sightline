@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.73**
+# **Sightline Requirements v0.74**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.73,** rise and fall are marked with the diagonal arrows ↗ and ↘. Status: desktop and mobile prototypes exist.
+  - **Version: 0.74,** the markup specification lists ↑ and ↓ as reserved glyphs. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,11 +25,12 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.74 | 2026-12-05 | The markup specification (now v0.3) lists the straight arrows ↑ and ↓ as reserved. Reference updated. |
 | 0.73 | 2026-12-05 | Rise and fall glyphs: diagonal arrows ↗ and ↘ (D53); straight arrows ↑ and ↓ reserved post-v1 for a pitch jump on one word. Updated sections 3 and 10. |
 | 0.72 | 2026-12-05 | Cue and mark styling: smaller typeface than the script text, distinct color, and color is never the only signal (D52). Updated section 5. |
 | 0.71 | 2026-12-05 | Placement of cues and marks: inline in Scroll; above the text in RSVP and PRISM (D51). Updated section 5 and the open items. |
 | 0.70 | 2026-12-05 | Square brackets are cues only where the active profile reads them; in native Sightline markup a bracketed word is plain text (D50). Updated section 3 and the open items. |
-| 0.69 | 2026-12-05 | Sightline markup is a first-class, documented format with its own specification (`Sightline-Markup-Spec-v0.2.md`, #74). Native cue delimiter is `{@ @}` (D49); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. Updated sections 3 and 10; examples elsewhere still show square brackets until the markup spec settles. |
+| 0.69 | 2026-12-05 | Sightline markup is a first-class, documented format with its own specification (`Sightline-Markup-Spec-v0.3.md`, #74). Native cue delimiter is `{@ @}` (D49); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. Updated sections 3 and 10; examples elsewhere still show square brackets until the markup spec settles. |
 | 0.68 | 2026-12-05 | Google audio-tags profile accepts both square-bracket and angle-bracket tags on import and maps either to the same cues; no per-model split (D48). Updated sections 3A and 10. |
 | 0.67 | 2026-12-05 | Source of truth: this repository copy is canonical. The earlier Google Doc copies (last v0.61) are superseded and are not updated. Updated section 1. |
 | 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
@@ -73,7 +74,7 @@ Sightline ships three modes that all read from the same parsed script; the user 
 
 ## **3. Markup syntax**
 
-Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in its own specification (`Sightline-Markup-Spec-v0.2.md`). The parser also reads square-bracket cues and common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
+Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in its own specification (`Sightline-Markup-Spec-v0.3.md`). The parser also reads square-bracket cues and common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
 
 |  |  |  |
 | :-: | :-: | :-: |
