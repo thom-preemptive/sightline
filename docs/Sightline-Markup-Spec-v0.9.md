@@ -1,6 +1,6 @@
-# **Sightline Markup Specification v0.8 (draft)**
+# **Sightline Markup Specification v0.9 (draft)**
 
-**Version: 0.8,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets, the rise and fall glyphs and how they are typed are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R25] and listed in Appendix B.
+**Version: 0.9,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets, the rise and fall glyphs, how they are typed and which word they apply to are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R25] and listed in Appendix B.
 
 This is the specification for Sightline markup, the native way to mark delivery directions in a script. The product requirements are in the latest `Sightline-Requirements-v*.md` in this folder and the decision record is `DECISIONS.md` (D49). Tracking issue: #74.
 
@@ -55,7 +55,7 @@ A review on 2026-12-05 checked each candidate against Markdown readers and other
 
 ## **5A. Marks and reserved glyphs**
 
-**Defined (D53).** Rise is ↗ (U+2197) and fall is ↘ (U+2198), the diagonal arrows the IPA uses for global rise and fall [R7]. They are drawn as text, not emoji (text-style variation selector U+FE0E). A writer types them as cues: `{@rise@}` and `{@fall@}` (D56). The arrows are how they display. Which word a mark attaches to, and whether the arrows are also accepted as typed input, are open (section 6).
+**Defined (D53).** Rise is ↗ (U+2197) and fall is ↘ (U+2198), the diagonal arrows the IPA uses for global rise and fall [R7]. They are drawn as text, not emoji (text-style variation selector U+FE0E). A writer types them as cues: `{@rise@}` and `{@fall@}` (D56). The arrows are how they display. A mark applies to the word that follows it (D57), as the IPA places its arrows before the syllable they describe [R7]: in `The deal closes {@fall@} tomorrow.` the fall is on "tomorrow". Whether the arrows are also accepted as typed input is open (section 6).
 
 **Stress (D54).** Stress is written as Markdown bold or ALL CAPS (with the acronym guards in the requirements). Underline is not a stress form, because standard Markdown has no underline syntax [R21, not verified]. Italics is reserved (D55, below). There is one stress mark for now; levels are reserved below.
 
@@ -77,7 +77,7 @@ There is no rich-text import on the roadmap, so formats that can carry underline
 ## **6. Open items**
 
 - [ ] Inner grammar: cue names and vocabulary (#14), close markers, pauses and tone or stress marks (#16), multi-sentence scope (#24).
-- [ ] Which word a rise or fall mark attaches to (before or after the word), and whether ↗ and ↘ are also accepted as typed input.
+- [ ] Whether ↗ and ↘ are also accepted as typed input.
 - [ ] Glyphs for stress and long pause (#16).
 - [ ] Which form of emphasis italics carries (reserved, D55; see "Forms of emphasis" in section 5A).
 - [ ] Escape syntax, including how to write a literal `{@` or `@}` (#36).
@@ -94,7 +94,7 @@ How the established notations map to Sightline. "Adopted" means Sightline uses i
 
 | Concept | Established notation | Source | Sightline |
 | --- | --- | --- | --- |
-| Rise or fall of a phrase | ↗ global rise, ↘ global fall | IPA [R7] | Adopted (D53); typed as `{@rise@}` and `{@fall@}` (D56) |
+| Rise or fall of a phrase | ↗ global rise, ↘ global fall | IPA [R7] | Adopted (D53); typed as `{@rise@}` and `{@fall@}` (D56); applies to the following word (D57) |
 | Marked pitch jump on a word | ↑ and ↓ | Jefferson [R8] | Reserved (section 5A) |
 | Inflection on a word | Upward or downward angled arrow over the word | Voice-over practice [R10] | Same idea as ↗ and ↘ |
 | Stress | Underline or bold; more underlines for more stress | NPR [R9], Drew [R10], Jefferson [R8] | Bold and ALL CAPS, one level; underline is not a stress form (D54); levels reserved (section 5A) |
@@ -146,6 +146,7 @@ Verification: "Read" means the page was retrieved and the cited claim checked on
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.9 | 2026-12-05 | A rise or fall mark applies to the word that follows it (D57). |
 | 0.8 | 2026-12-05 | Rise and fall are typed as `{@rise@}` and `{@fall@}` (D56). |
 | 0.7 | 2026-12-05 | Italics reserved for a future form of emphasis, with the research behind the different forms (section 5A, R22 to R25). Rich-text import noted as not on the roadmap (D55). |
 | 0.6 | 2026-12-05 | Stress is bold or ALL CAPS; underline removed (D54). |

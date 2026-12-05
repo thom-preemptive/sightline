@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.19 · 2026-12-05
+Version 0.20 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -102,6 +102,7 @@ Version 0.19 · 2026-12-05
 | D54 | Stress forms | Stress is Markdown bold or ALL CAPS, one level for now (levels reserved). Underline is removed as a stress form: standard Markdown has no underline syntax. Italics is reserved (D55). Other kinds of emphasis (louder, slower, pause, pitch) use cues, pauses and the rise and fall arrows, not more stress variants (#16, #74). |
 | D55 | Italics reserved | Italics is reserved in Sightline markup for a future, distinct form of emphasis, because emphasis has several forms (pitch, loudness, duration, pause; phrasal versus contrastive stress). Until defined it carries no delivery meaning. Rich-text import is not on the roadmap, so underline has no import path either. The markup spec cites the voice-coaching and prosody sources (#16, #74). |
 | D56 | Typing rise and fall | A writer types rise and fall as cues inside the native delimiter, `{@rise@}` and `{@fall@}`. The arrows ↗ and ↘ (D53) are how they display. Which word the mark attaches to, and whether the arrows are also accepted as typed input, are open (#16, #74). |
+| D57 | Mark attachment | A rise or fall mark applies to the word that follows it, as the IPA places its arrows before the syllable they describe. In `The deal closes {@fall@} tomorrow.` the fall is on "tomorrow". Whether the arrows are also accepted as typed input is open (#16, #74). |
 
 ### Pending inputs
 
