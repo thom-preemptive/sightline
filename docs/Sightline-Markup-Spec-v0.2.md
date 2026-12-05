@@ -1,8 +1,8 @@
-# **Sightline Markup Specification v0.1 (draft)**
+# **Sightline Markup Specification v0.2 (draft)**
 
-**Version: 0.1,** 2026-12-05. Status: draft. Only the cue delimiter is decided; the rest is open and listed in section 6.
+**Version: 0.2,** 2026-12-05. Status: draft. Only the cue delimiter and the status of square brackets are decided; the rest is open and listed in section 6.
 
-This is the specification for Sightline markup, the native way to mark delivery directions in a script. The product requirements are in `Sightline-Requirements-v0.69.md` (or its current version) and the decision record is `DECISIONS.md` (D49). Tracking issue: #74.
+This is the specification for Sightline markup, the native way to mark delivery directions in a script. The product requirements are in `Sightline-Requirements-v0.70.md` (or its current version) and the decision record is `DECISIONS.md` (D49). Tracking issue: #74.
 
 Changes go through pull requests, like the rest of `docs/`. See `CONTRIBUTING.md` and `CLA.md`.
 
@@ -50,14 +50,14 @@ An informal review on 2026-12-05 checked each candidate against Markdown readers
 ## **5. Relationship to other dialects**
 
 - Profiles (Broadcast conventions, SSML, Audio tags for ElevenLabs and Google) read their own syntax and translate it to the same internal cues. The Google audio-tags profile reads both square-bracket and angle-bracket tags (D48).
-- Square-bracket cues (`[warm]`) remain readable through profiles and in existing scripts. Whether a bare `[word]` is a cue in a Sightline-markup file is open (section 6).
+- Square brackets are cues only when the active profile reads them (D50). In a native Sightline-markup file, `[warm]` is plain text. The bracket profiles translate their brackets into `{@ @}` cues on import.
 - HTML-comment stage directions remain a supported authoring form (D46).
 
 ## **6. Open items**
 
 - [ ] Inner grammar: cue names and vocabulary (#14), close markers, pauses and tone or stress marks (#16), multi-sentence scope (#24).
 - [ ] Escape syntax, including how to write a literal `{@` or `@}` (#36).
-- [ ] Bare square brackets in a Sightline-markup file: cue or plain text (affects D45).
+- [x] Bare square brackets in a Sightline-markup file: plain text; cues only through a bracket profile (D50).
 - [ ] Final name of the format (working name: Sightline markup).
 - [ ] How the markup version is declared (for example in front matter) and the compatibility promise.
 - [ ] Worked example script.
@@ -67,4 +67,5 @@ An informal review on 2026-12-05 checked each candidate against Markdown readers
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.2 | 2026-12-05 | Square brackets are plain text in native files; cues only through a bracket profile (D50). |
 | 0.1 | 2026-12-05 | Draft started. Cue delimiter `{@ @}` decided (D49). |
