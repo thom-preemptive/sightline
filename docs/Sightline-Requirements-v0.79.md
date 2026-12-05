@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.78**
+# **Sightline Requirements v0.79**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.78,** italics is reserved for a future form of emphasis; rich-text import is not on the roadmap. Status: desktop and mobile prototypes exist.
+  - **Version: 0.79,** rise and fall are typed as `{@rise@}` and `{@fall@}`. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.79 | 2026-12-05 | Rise and fall are typed as cues, `{@rise@}` and `{@fall@}`, and shown as the arrows ↗ and ↘ (D56). Updated section 3. |
 | 0.78 | 2026-12-05 | Italics reserved for a future form of emphasis; rich-text import is not on the roadmap (D55). Updated section 3. |
 | 0.77 | 2026-12-05 | Stress is Markdown bold or ALL CAPS. Underline is removed as a stress form because standard Markdown has no underline syntax; italics stays undecided (D54). Updated section 3. |
 | 0.76 | 2026-12-05 | The markup specification (now v0.5) reserves stress levels for future expansion and lists italics as open. The reference to it no longer names a version. |
@@ -87,6 +88,7 @@ Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in it
 | \\\[warm\\\], \\\[slower\\\], \\\[smile\\\] | The same cue in square brackets, as in broadcast and audio-tag scripts | Profile input |
 | `{@x@}`, `{@end@}`, `{@natural@}` | Close current cue; return to natural voice | Native (Sightline markup, D49) |
 | \\\[x\\\], \\\[end\\\], \\\[natural\\\] | The same close markers in square brackets | Profile input |
+| `{@rise@}`, `{@fall@}` | Pitch rises or falls; displayed as ↗ and ↘ (D53) | Native (Sightline markup, D56) |
 | (smile), (slow) | Same as bracket cue, only when the word is a recognized cue term | Convention |
 | ... | Short pause | Convention |
 | \\- or -- between words | Beat | Convention |
@@ -111,7 +113,7 @@ Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in it
   - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Where the active profile reads brackets, they are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. In native Sightline markup, brackets are plain text (D50). Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
   - **Draft core list** (starting set, to be finalized with parser tests). Tone: warm, friendly, upbeat, calm, gentle, serious, firm, urgent, sincere, sarcastic, playful, excited, somber, curious. Expression: smile, sigh, laugh. Pace: slow, faster, steady. Volume: softer, louder, whisper. Pause: pause, beat, short pause, long pause, breath.
   - **Stress forms (D54).** Stress is written as Markdown bold or ALL CAPS. Underline is not a stress form, because standard Markdown has no underline syntax. Italics is reserved for a future form of emphasis (D55) and carries no delivery meaning today. There is no rich-text import on the roadmap.
-  - **Native tone and stress glyphs** are defined in the marker vocabulary. Rise and fall are the diagonal arrows ↗ and ↘ (D53), as in the IPA's global rise and fall. The glyphs for stress and long pause are still open (section 10). Straight arrows ↑ and ↓ are reserved post-v1 for a marked pitch jump on one word. The arrows are drawn as text, not emoji, using the text-style variation selector (U+FE0E).
+  - **Native tone and stress glyphs** are defined in the marker vocabulary. Rise and fall are the diagonal arrows ↗ and ↘ (D53), as in the IPA's global rise and fall, and a writer types them as `{@rise@}` and `{@fall@}` (D56). The glyphs for stress and long pause are still open (section 10). Straight arrows ↑ and ↓ are reserved post-v1 for a marked pitch jump on one word. The arrows are drawn as text, not emoji, using the text-style variation selector (U+FE0E).
 
 The parser reads these forms through the active style profile (section 3A). The AI pass (section 8) writes whichever output style the writer selects.
 
