@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.65**
+# **Sightline Requirements v0.81**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,10 +6,11 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.65,** defines how cue terms are recognized (the cue vocabulary). Status: desktop and mobile prototypes exist.
+  - **Version: 0.81,** the rise and fall arrows are display only; writers type `{@rise@}` and `{@fall@}`. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
+  - **Source of truth:** this file in the repository (`docs/`). Changes go through pull requests. The Google Doc copies, last v0.61, are superseded and are not updated.
 
 **Design principles**
 
@@ -24,6 +25,22 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.81 | 2026-12-05 | The rise and fall arrows ↗ and ↘ are display only; a writer does not type them (D58). Updated section 3. |
+| 0.80 | 2026-12-05 | A rise or fall mark applies to the word that follows it (D57). Updated section 3. |
+| 0.79 | 2026-12-05 | Rise and fall are typed as cues, `{@rise@}` and `{@fall@}`, and shown as the arrows ↗ and ↘ (D56). Updated section 3. |
+| 0.78 | 2026-12-05 | Italics reserved for a future form of emphasis; rich-text import is not on the roadmap (D55). Updated section 3. |
+| 0.77 | 2026-12-05 | Stress is Markdown bold or ALL CAPS. Underline is removed as a stress form because standard Markdown has no underline syntax; italics stays undecided (D54). Updated section 3. |
+| 0.76 | 2026-12-05 | The markup specification (now v0.5) reserves stress levels for future expansion and lists italics as open. The reference to it no longer names a version. |
+| 0.75 | 2026-12-05 | The markup specification (now v0.4) carries citations, a reference-notations appendix and a references appendix. Reference updated. |
+| 0.74 | 2026-12-05 | The markup specification (now v0.3) lists the straight arrows ↑ and ↓ as reserved. Reference updated. |
+| 0.73 | 2026-12-05 | Rise and fall glyphs: diagonal arrows ↗ and ↘ (D53); straight arrows ↑ and ↓ reserved post-v1 for a pitch jump on one word. Updated sections 3 and 10. |
+| 0.72 | 2026-12-05 | Cue and mark styling: smaller typeface than the script text, distinct color, and color is never the only signal (D52). Updated section 5. |
+| 0.71 | 2026-12-05 | Placement of cues and marks: inline in Scroll; above the text in RSVP and PRISM (D51). Updated section 5 and the open items. |
+| 0.70 | 2026-12-05 | Square brackets are cues only where the active profile reads them; in native Sightline markup a bracketed word is plain text (D50). Updated section 3 and the open items. |
+| 0.69 | 2026-12-05 | Sightline markup is a first-class, documented format with its own specification (the latest `Sightline-Markup-Spec-v*.md` in this folder, #74). Native cue delimiter is `{@ @}` (D49); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. Updated sections 3 and 10; examples elsewhere still show square brackets until the markup spec settles. |
+| 0.68 | 2026-12-05 | Google audio-tags profile accepts both square-bracket and angle-bracket tags on import and maps either to the same cues; no per-model split (D48). Updated sections 3A and 10. |
+| 0.67 | 2026-12-05 | Source of truth: this repository copy is canonical. The earlier Google Doc copies (last v0.61) are superseded and are not updated. Updated section 1. |
+| 0.66 | 2026-12-05 | Section 3: HTML-comment stage directions stay a supported way to write directions long term, not only a compatibility path. Closed the matching open item in section 10. Updated sections 1, 3, 10. |
 | 0.65 | 2026-12-05 | Section 3: cue vocabulary defined. Layered lookup (writer terms, active profile, Sightline core list), strict matching in parentheses and HTML comments, any word in brackets, matches counted in the load notice with a one-tap override. Draft core list added. Updated sections 1, 3, 10. |
 | 0.64 | 2026-12-05 | Section 3: an HTML-comment stage direction becomes a cue when its content matches the cue vocabulary, and a director note otherwise (confirmed). Updated sections 1, 3, 10. |
 | 0.63 | 2026-12-05 | Section 3A: import picker with five options, Auto-detect (the default) plus the four built-in profiles; choosing a profile skips detection. Updated sections 1, 3A, 10. |
@@ -64,13 +81,16 @@ Sightline ships three modes that all read from the same parsed script; the user 
 
 ## **3. Markup syntax**
 
-Scripts stay plain Markdown. Square brackets are the native cue syntax, and the parser also accepts common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
+Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in its own specification (the latest `Sightline-Markup-Spec-v*.md` in this folder). The parser also reads square-bracket cues and common prompter conventions so an existing newsroom script pastes in and works. Every notation normalizes to the same internal cue or mark, so display modes never care which form produced it.
 
 |  |  |  |
 | :-: | :-: | :-: |
 | Input form | Meaning | Source |
-| \\\[warm\\\], \\\[slower\\\], \\\[smile\\\] | Tone or delivery cue, scoped per section 5 | Native (convention) |
-| \\\[x\\\], \\\[end\\\], \\\[natural\\\] | Close current cue; return to natural voice | Native |
+| `{@warm@}`, `{@slower@}`, `{@smile@}` | Tone or delivery cue, scoped per section 5 | Native (Sightline markup, D49) |
+| \\\[warm\\\], \\\[slower\\\], \\\[smile\\\] | The same cue in square brackets, as in broadcast and audio-tag scripts | Profile input |
+| `{@x@}`, `{@end@}`, `{@natural@}` | Close current cue; return to natural voice | Native (Sightline markup, D49) |
+| \\\[x\\\], \\\[end\\\], \\\[natural\\\] | The same close markers in square brackets | Profile input |
+| `{@rise@}`, `{@fall@}` | Pitch rises or falls; displayed as ↗ and ↘ (D53) | Native (Sightline markup, D56) |
 | (smile), (slow) | Same as bracket cue, only when the word is a recognized cue term | Convention |
 | ... | Short pause | Convention |
 | \\- or -- between words | Beat | Convention |
@@ -78,23 +98,24 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
 | // | Longer break | Convention |
 | \\\[pause\\\], \\\[beat\\\] | Explicit pause | Convention |
 | ALL CAPS word | Stress, subject to acronym guards (section 7) | Convention |
-| Markdown bold or underline | Stress | Convention |
+| Markdown bold | Stress | Convention |
 | ? . , | Intonation carried by punctuation; no extra mark added | Convention |
 | SOT, VO, NAT, TAKE | Director notes: parsed, never spoken | Newsroom convention |
-| `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Existing scripts (shipped macOS build) |
-| {warm} | Alias for bracket cue; post-v1 house-style preset | Optional alias |
+| `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Supported form (shipped macOS build) |
 
 **Rules**
 
-  - **Link guard.** A bracket is a cue unless it is a Markdown link: \[text\](url) or \[text\]\[ref\]. Links render as plain text.
+  - **Sightline markup.** Native cues are written `{@ ... @}`. Square brackets are cues only when the active profile reads them (D50): in a native Sightline-markup file a bracketed word is plain text, and the bracket profiles (Broadcast conventions, ElevenLabs and Google audio tags) translate their brackets into cues on import. The inner grammar and escaping are open (section 10, #74). Examples in the rest of this document still show square brackets and are converted as the markup specification settles.
+  - **Link guard.** Where the active profile reads brackets, a bracket is a cue unless it is a Markdown link: \[text\](url) or \[text\]\[ref\]. Links render as plain text.
   - **Task-list guard.** \[x\] and \[ \] at the start of a list item are Markdown task items, not close markers.
   - **Parentheses.** Treated as cues only when the content matches the cue vocabulary. Otherwise it is spoken text, e.g. a parenthetical aside.
   - **Stray close.** A close marker with no cue open is ignored, not an error. A close where the cue would end anyway is also ignored.
   - **Director notes** are hidden from the presenter by default, with a setting to show them.
-  - **Existing stage directions.** Bracket cues are the canonical syntax. A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note.
-  - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Brackets are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
+  - **Existing stage directions.** `{@ @}` cues are the canonical syntax (D49). A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note. HTML comments remain a supported way to write stage directions long term, not only a compatibility path.
+  - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Where the active profile reads brackets, they are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. In native Sightline markup, brackets are plain text (D50). Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
   - **Draft core list** (starting set, to be finalized with parser tests). Tone: warm, friendly, upbeat, calm, gentle, serious, firm, urgent, sincere, sarcastic, playful, excited, somber, curious. Expression: smile, sigh, laugh. Pace: slow, faster, steady. Volume: softer, louder, whisper. Pause: pause, beat, short pause, long pause, breath.
-  - **Native tone and stress glyphs** (rise, fall, stress, long pause) are defined in the marker vocabulary, still open (section 10).
+  - **Stress forms (D54).** Stress is written as Markdown bold or ALL CAPS. Underline is not a stress form, because standard Markdown has no underline syntax. Italics is reserved for a future form of emphasis (D55) and carries no delivery meaning today. There is no rich-text import on the roadmap.
+  - **Native tone and stress glyphs** are defined in the marker vocabulary. Rise and fall are the diagonal arrows ↗ and ↘ (D53), as in the IPA's global rise and fall, and a writer types them as `{@rise@}` and `{@fall@}` (D56). A mark applies to the word that follows it (D57). The arrows are display only; a writer does not type them (D58). The glyphs for stress and long pause are still open (section 10). Straight arrows ↑ and ↓ are reserved post-v1 for a marked pitch jump on one word. The arrows are drawn as text, not emoji, using the text-style variation selector (U+FE0E).
 
 The parser reads these forms through the active style profile (section 3A). The AI pass (section 8) writes whichever output style the writer selects.
 
@@ -111,7 +132,7 @@ Sightline reads and writes three markup style families, each defined by a profil
 | SSML | W3C structured XML markup for speech synthesis: breaks, emphasis, speaking rate, pitch, phonemes | \\\<break time="1s"/\\\> | Used by engines such as Amazon Polly and Azure Speech, each with its own extensions. |
 | Audio tags | Inline natural-language cues in square brackets that direct emotion, pace and delivery in expressive voice models | \\\[whispers\\\], \\\[excited\\\] | Closest thing to an established name; no formal standard. Tag vocabularies differ per vendor (for example Eleven v3 and v4, Gemini 3.1 Flash TTS). |
 
-**Built-in profiles.** One profile per style, four to start: Broadcast conventions, SSML, Audio tags (ElevenLabs), Audio tags (Google). Audio tags are one syntax family with a profile per vendor, because the tag dictionaries differ. A new vendor is a new profile file, with no parser changes.
+**Built-in profiles.** One profile per style, four to start: Broadcast conventions, SSML, Audio tags (ElevenLabs), Audio tags (Google). Audio tags are one syntax family with a profile per vendor, because the tag dictionaries differ. A new vendor is a new profile file, with no parser changes. **Audio tags (Google) reads both bracket forms.** Google's published docs show square-bracket tags for Gemini 3.1 and 2.5 Flash TTS and angle-bracket tags for Gemini 3.8 Flash TTS (checked 2026-12-05). Sightline reads these tags only on import and never sends text to a speech engine, so the profile accepts either form and maps it to the same cues, with no per-model split.
 
 **What a profile contains**
 
@@ -218,9 +239,13 @@ A cue applies from where it is written until the next cue, the end of the senten
 |  |  |  |
 | :-: | :-: | :-: |
 | Mode | Cues | Marks (stress, rise, fall, pause) |
-| Scroll | Inline, in a contrasting color, visually distinct from script text | Inline treatment on or beside the word |
-| RSVP | Off by default; available for consistency. Hidden or brief flash when on | Hidden or minimal when on |
-| PRISM | Label above the upcoming word, one word of lookahead | Small glyph or baseline shift on the word |
+| Scroll | Inline, in a smaller typeface and a contrasting color, visually distinct from script text | Inline treatment on or beside the word |
+| RSVP | Label above the word or chunk, the same layer as PRISM. Off by default; available for consistency | Drawn above the word when on |
+| PRISM | Label above the upcoming word, one word of lookahead | Small glyph above the word, or a baseline shift (exact treatment open) |
+
+**Placement rule (D51).** Scroll draws cues and marks inline with the script text. RSVP and PRISM draw them in a layer above the text, never as words in the stream. This matches how existing prompters show directions (inline, often in brackets or parentheses) for Scroll; above-the-text is a Sightline design choice for the single-word modes.
+
+**Styling rule (D52).** In every mode, cue and mark notation is set in a smaller typeface than the script text, so it is not mistaken for words to be read. It also has a distinct color, but color is never the only signal: size, weight or style, and position carry the distinction too, so it holds up for people with color-vision deficiencies. The palette is checked against the common types of color blindness.
 
 **PRISM cue layer**
 
@@ -351,13 +376,12 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 
 **Open items**
 
-  - ☐ Marker vocabulary: native glyphs for rise, fall, stress, short and long pause, and their visual treatment in each mode.
+  - ☐ Marker vocabulary: native glyphs for stress and short and long pause (rise and fall are ↗ and ↘, D53), and their visual treatment in each mode (placement decided: D51).
   - ☐ Syntax for a cue that deliberately spans several sentences.
   - ☐ Inline escape syntax to force a word to stress or not-stress.
   - ☐ Final cue term list and synonym map. The basis is settled (section 3) and the draft core list is the starting set.
   - ☐ Controls not yet decided: flip (vertical) for glass rigs, and how the shipped scroll and RSVP speed, mirror and voice-following controls carry to iOS. Voice-following is shipped in the macOS build (section 6).
-  - ☐ Whether HTML-comment stage directions stay valid for authors long term, or are read for compatibility only. The mapping itself is settled (section 3).
-  - ☐ RSVP behavior for marks when enabled: hide, flash, or minimal glyph.
+  - ☐ RSVP marks when enabled are drawn above the text (D51); the exact glyph and whether they are on by default are still open.
   - ☐ Density scale definition (light, medium, heavy) for the AI pass.
 
 <!-- end list -->
@@ -368,6 +392,8 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Confirm v1 scope: four built-in profiles, profile file import and the duplicate-and-edit editor (v0.1 had broadcast conventions only).
   - ☐ SSML dialect: which elements and vendor extensions the SSML profile supports.
   - ☐ Vendor tag lists for the ElevenLabs and Google profiles, and how profiles stay current as vendor vocabularies change.
+  - ☐ Sightline markup specification: inner grammar, escaping, format name and versioning (#74).
+  - ☐ Which bracket form the Google profile writes (the sample and the AI delivery-marks pass), and whether square-bracket speaker labels in multi-speaker Gemini scripts are told apart from cues on import.
 
 <!-- end list -->
 
