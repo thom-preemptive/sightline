@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.62**
+# **Sightline Requirements v0.63**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.62,** reconciles the spec with the shipped macOS build (voice-following, stage directions). Status: desktop and mobile prototypes exist.
+  - **Version: 0.63,** adds the import picker (Auto-detect plus the four built-in profiles). Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -24,6 +24,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.63 | 2026-12-05 | Section 3A: import picker with five options, Auto-detect (the default) plus the four built-in profiles; choosing a profile skips detection. Updated sections 1, 3A, 10. |
 | 0.62 | 2026-12-05 | Reconciled with the shipped macOS build. Voice-following recorded as shipped (section 6, section 10). Bracket cues confirmed as the canonical syntax, and stage directions already in a script, such as HTML comments, are read on ingest and normalized to a cue or director note (sections 3 and 10). Updated sections 1, 3, 6, 10. |
 | 0.61 | 2026-12-04 | Inserted measured SSML examples for the three section 11 fixture slots. Removed copyright notes and memory-hypothesis disclaimers. |
 | 0.6 | 2026-12-03 | Confirmed fixture slot 3 source as Andor season 1, episode 10. Updated section 11 and section 10. |
@@ -120,6 +121,7 @@ Sightline reads and writes three markup style families, each defined by a profil
 
 **Import and detection**
 
+  - **Import picker.** On import the writer chooses how the script is read from five options: **Auto-detect (the default)**, Broadcast conventions, SSML, Audio tags (ElevenLabs) and Audio tags (Google). Custom profiles are listed after the built-ins. Choosing a profile skips detection and parses with it. Auto-detect runs the detection below and shows its guess for one-tap correction. The same picker is the style dropdown used later for AI output (section 8).
   - Auto-detect the family on import. Angle-bracket tags such as break and emphasis mean SSML. Lowercase bracketed words such as whispers or excited mean audio tags. Caps for stress, slashes, ellipses and parenthetical directions mean broadcast conventions.
   - Show the guess (for example "Looks like broadcast style") and let the writer correct it with one tap.
   - Mixed script: report the mix, let the writer pick the dominant style, and still parse the minority marks.
@@ -392,6 +394,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 
   - Importing a script marked in SSML, audio tags or broadcast conventions auto-detects the family and shows the guess; one tap corrects it.
   - A mixed-style import reports the mix, and minority marks are still parsed.
+  - The import picker offers Auto-detect (preselected) and the four built-in profiles; choosing a profile skips detection.
   - Choosing an output style never modifies the source file. The output saves as a new version named script, style, version, and the version increments on regeneration.
   - For every output style, stripping markup from the output returns the source words exactly.
   - An imported profile file containing anything beyond declarative data is rejected; older schema versions still load.
