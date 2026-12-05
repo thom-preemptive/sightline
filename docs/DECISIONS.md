@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.4 · 2026-12-03
+Version 0.5 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -81,6 +81,13 @@ Version 0.4 · 2026-12-03
 | D38 | Phrase ORP | In phrase mode the fixation letter is the ORP rule applied to the whole phrase, snapped to the nearest letter. |
 | D39 | Pedal keys | PageUp/PageDown/arrows step paragraph (Scroll) or phrase (RSVP) while Sightline is frontmost and no text field has focus; global capture of PageUp/PageDown is opt-in. |
 | D40 | Telemetry key | Aptabase app key is a build setting (`SIGHTLINE_APTABASE_APP_KEY`), empty by default; builds without it cannot send anything. |
+
+### Spec reconciliation (2026-12-05)
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D41 | Voice-following | Shipped in the macOS build (D5, D6, D17, D36). The requirements record it as shipped, no longer an open control. |
+| D42 | Stage directions | Bracket cues are the canonical delivery-direction syntax. HTML-comment stage directions (D11) stay valid input: the parser reads any stage direction already in a script and normalizes it to a cue or director note, and never speaks or drops one (#67). Exact HTML-comment mapping is open. |
 
 ### Pending inputs
 

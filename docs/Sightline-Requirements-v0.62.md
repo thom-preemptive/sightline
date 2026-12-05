@@ -1,12 +1,12 @@
-# **Sightline Requirements v0.61**
+# **Sightline Requirements v0.62**
 
-Dec 3, 2026 · @Thom Kozik
+Dec 5, 2026 · @Thom Kozik
 
 ## **1. Overview**
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.61,** confirms the Andor fixture episode. Status: desktop and mobile prototypes exist.
+  - **Version: 0.62,** reconciles the spec with the shipped macOS build (voice-following, stage directions). Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -24,6 +24,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.62 | 2026-12-05 | Reconciled with the shipped macOS build. Voice-following recorded as shipped (section 6, section 10). Bracket cues confirmed as the canonical syntax, and stage directions already in a script, such as HTML comments, are read on ingest and normalized to a cue or director note (sections 3 and 10). Updated sections 1, 3, 6, 10. |
 | 0.61 | 2026-12-04 | Inserted measured SSML examples for the three section 11 fixture slots. Removed copyright notes and memory-hypothesis disclaimers. |
 | 0.6 | 2026-12-03 | Confirmed fixture slot 3 source as Andor season 1, episode 10. Updated section 11 and section 10. |
 | 0.5 | 2026-12-03 | Section 11: defined the developer fixture format and three fixture slots (The King's Speech, Barbie, Andor) with markup plans. Transcripts are added locally, not stored in the spec. Updated section 10. |
@@ -77,6 +78,7 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
 | Markdown bold or underline | Stress | Convention |
 | ? . , | Intonation carried by punctuation; no extra mark added | Convention |
 | SOT, VO, NAT, TAKE | Director notes: parsed, never spoken | Newsroom convention |
+| `<!-- smile, slow down -->` | Stage direction already in an existing script: read on ingest and normalized to a cue or a director note; never spoken | Existing scripts (shipped macOS build) |
 | {warm} | Alias for bracket cue; post-v1 house-style preset | Optional alias |
 
 **Rules**
@@ -86,6 +88,7 @@ Scripts stay plain Markdown. Square brackets are the native cue syntax, and the 
   - **Parentheses.** Treated as cues only when the content matches the cue vocabulary. Otherwise it is spoken text, e.g. a parenthetical aside.
   - **Stray close.** A close marker with no cue open is ignored, not an error. A close where the cue would end anyway is also ignored.
   - **Director notes** are hidden from the presenter by default, with a setting to show them.
+  - **Existing stage directions.** Bracket cues are the canonical syntax. A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. The exact HTML-comment mapping is open (section 10).
   - **Native tone and stress glyphs** (rise, fall, stress, long pause) are defined in the marker vocabulary, still open (section 10).
 
 The parser reads these forms through the active style profile (section 3A). The AI pass (section 8) writes whichever output style the writer selects.
@@ -233,6 +236,7 @@ Cues and marks are two independent toggles on the main screen, one tap away, rem
   - **Hide only.** Toggling changes rendering, never parsing, word count or timing.
   - **Presets:** named presets, starting with Rehearse and Live, bundle toggle and display settings. One tap applies a preset. Preset definitions sync across devices; which preset is active stays local to each device (section 9).
   - **Acronym and stress override:** long-press or right-click an ambiguous word to set its treatment (section 7).
+  - **Voice-following (shipped in the macOS build):** on-device speech recognition follows the reader and advances the text. The manual speed setting is the ceiling: the voice can slow or pause the display, never speed it up, and if the reader skips ahead the display jumps to them (DECISIONS D5, D6, D17, D36). Works in Scroll and RSVP; PRISM support is tracked separately.
 
 ## **7. Glossary and acronym handling**
 
@@ -335,7 +339,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 |  |  |
 | :-: | :-: |
 | Stage | Scope |
-| v1 | Three display modes, parser (sections 3 to 5), cue and mark toggles per mode, glossary with acronym handling (section 7), style profile schema with four built-in profiles for input parsing and auto-detect (section 3A), profile file import with schema validation and template preview, duplicate-and-edit profile editor (form, raw JSON view, test pane), built-in sample script (section 11), one default interpretation of conventions |
+| v1 | Three display modes, parser (sections 3 to 5), cue and mark toggles per mode, glossary with acronym handling (section 7), style profile schema with four built-in profiles for input parsing and auto-detect (section 3A), profile file import with schema validation and template preview, duplicate-and-edit profile editor (form, raw JSON view, test pane), built-in sample script (section 11), existing stage directions read on ingest (section 3), one default interpretation of conventions |
 | Next | AI delivery-marks pass (section 8) with output style selection and versioned output files, Rehearse and Live presets, iCloud sync of library, presets and profiles (section 9) |
 | Post-v1 | Security scan for prompt injection on profile import, profile export as a single file, published profile library with versioned profiles and signed publishers, AI-drafted profiles from vendor docs, export to any profile format without the AI pass, house-style presets as custom broadcast profiles, curly-brace cue alias |
 
@@ -345,7 +349,8 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Syntax for a cue that deliberately spans several sentences.
   - ☐ Inline escape syntax to force a word to stress or not-stress.
   - ☐ Cue term list used to recognize parenthetical direction such as (smile).
-  - ☐ Controls not yet decided: scroll and RSVP speed, mirror and flip for glass rigs, voice-following that advances text as the presenter speaks.
+  - ☐ Controls not yet decided: flip (vertical) for glass rigs, and how the shipped scroll and RSVP speed, mirror and voice-following controls carry to iOS. Voice-following is shipped in the macOS build (section 6).
+  - ☐ HTML-comment stage directions: proposed mapping is a cue when the content matches the cue vocabulary and a director note otherwise; also whether comments stay valid for authors long term.
   - ☐ RSVP behavior for marks when enabled: hide, flash, or minimal glyph.
   - ☐ Density scale definition (light, medium, heavy) for the AI pass.
 
@@ -377,6 +382,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - Toggling cues or marks changes no word count or timing.
   - A malformed or stray marker never throws an error and renders as plain text.
   - Markdown links containing brackets are never treated as cues.
+  - A script that already contains stage directions (HTML comments, brackets, parentheses or SOT/VO) loads with no edits; each direction becomes a cue or director note, and none is spoken or dropped.
   - Acronyms like NASA and FBI are never marked as stress; longer all-caps words are.
   - PRISM shows the cue label above the next word one word early and drops the tint when the cue ends.
   - A script opened on desktop and mobile with the same glossary produces identical token streams.
