@@ -95,9 +95,7 @@ final class VoiceEngine {
         pipe.onLevel = { [weak self] rms in
             Task { @MainActor in self?.handleLevel(rms) }
         }
-        input.installTap(onBus: 0, bufferSize: 2048, format: inputFormat) { buffer, _ in
-            pipe.process(buffer)
-        }
+        input.installTap(onBus: 0, bufferSize: 2048, format: inputFormat, block: Self.tapBlock(pipe))
 
         if let transcriber {
             let analyzer = SpeechAnalyzer(modules: [transcriber])
@@ -174,6 +172,13 @@ final class VoiceEngine {
         let latency = CACurrentMediaTime() - start - audioEnd
         if latency >= 0, latency < 10 { latencySamples.append(latency) }
         if latencySamples.count > 2000 { latencySamples.removeFirst(1000) }
+    }
+
+    /// The tap runs on AVFAudio's realtime queue. A closure written inside this @MainActor class
+    /// inherits main-actor isolation, and Swift 6 traps when it runs off the main thread, so build
+    /// it in a nonisolated context.
+    private nonisolated static func tapBlock(_ pipe: AudioPipe) -> AVAudioNodeTapBlock {
+        { buffer, _ in pipe.process(buffer) }
     }
 
     private func handleLevel(_ rms: Double) {
