@@ -1,6 +1,6 @@
-# **Sightline Markup Specification v0.4 (draft)**
+# **Sightline Markup Specification v0.5 (draft)**
 
-**Version: 0.4,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets and the rise and fall glyphs are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R21] and listed in Appendix B.
+**Version: 0.5,** 2026-12-05. Status: draft. Only the cue delimiter, the status of square brackets and the rise and fall glyphs are decided; the rest is open and listed in section 6. Sources are cited as [R1] to [R21] and listed in Appendix B.
 
 This is the specification for Sightline markup, the native way to mark delivery directions in a script. The product requirements are in the latest `Sightline-Requirements-v*.md` in this folder and the decision record is `DECISIONS.md` (D49). Tracking issue: #74.
 
@@ -63,7 +63,7 @@ A review on 2026-12-05 checked each candidate against Markdown readers and other
 | --- | --- |
 | ↑ (U+2191) | A marked upward pitch jump on one word (post-v1) |
 | ↓ (U+2193) | A marked downward pitch jump on one word (post-v1) |
-| `>text<` and `<text>` | Inline speed-up and slow-down marks, as in [R8] and [R9] (future expansion). Until then, pace is set with cues such as `{@slower@}`. These forms overlap HTML and SSML tags, so any use must be designed with that in mind. |
+| Stress levels | Degrees of stress, for example caps versus bold caps, or more underlines for more stress as in [R10] (future expansion). Until then, every stress form means one level. |
 
 The straight arrows mark a jump at a single word, as in conversation-analysis transcripts [R8]. The diagonal arrows mark the movement of a phrase.
 
@@ -72,6 +72,7 @@ The straight arrows mark a jump at a single word, as in conversation-analysis tr
 - [ ] Inner grammar: cue names and vocabulary (#14), close markers, pauses and tone or stress marks (#16), multi-sentence scope (#24).
 - [ ] How a writer types rise and fall (the glyphs themselves are defined in section 5A).
 - [ ] Glyphs for stress and long pause (#16).
+- [ ] Italics: whether it marks light stress or stays visual only (the requirements list only bold and underline as stress).
 - [ ] Escape syntax, including how to write a literal `{@` or `@}` (#36).
 - [x] Bare square brackets in a Sightline-markup file: plain text; cues only through a bracket profile (D50).
 - [ ] Final name of the format (working name: Sightline markup).
@@ -89,11 +90,11 @@ How the established notations map to Sightline. "Adopted" means Sightline uses i
 | Rise or fall of a phrase | ↗ global rise, ↘ global fall | IPA [R7] | Adopted (D53) |
 | Marked pitch jump on a word | ↑ and ↓ | Jefferson [R8] | Reserved (section 5A) |
 | Inflection on a word | Upward or downward angled arrow over the word | Voice-over practice [R10] | Same idea as ↗ and ↘ |
-| Stress | Underline or bold; more underlines for more stress | NPR [R9], Drew [R10], Jefferson [R8] | ALL CAPS and bold (requirements section 3) |
+| Stress | Underline or bold; more underlines for more stress | NPR [R9], Drew [R10], Jefferson [R8] | ALL CAPS and bold, one level (requirements section 3); levels reserved (section 5A) |
 | Louder | Upper case | Jefferson [R8] | Not adopted (caps mean stress) |
 | Brief pause or breath | `/` | NPR [R9], Drew [R10] | Adopted (`/`) |
 | Longer pause | Larger or repeated slashes; timed pause such as `(1.4)` | Drew [R10], Jefferson [R8] | Adopted (`//`) |
-| Speed up, slow down | `>` and `<` | NPR [R9], Jefferson [R8] | Reserved (section 5A); pace is a cue for now |
+| Speed up, slow down | `>` and `<` | NPR [R9], Jefferson [R8] | Not adopted; pace is a cue for now |
 | Tone or attitude | Parenthetical notes; emoji; a letter in a circle | NPR [R9], Drew [R10] | Parentheses count as a cue only when the content matches the cue vocabulary (D45) |
 | Intonation labels | ToBI tones H and L, boundary tones H% and L% | [R7] | Not adopted |
 | Vendor expressive tags, square brackets | `[short pause]`, `[laughs]`, `[whispers]` | Google [R1] [R3], ElevenLabs [R5] | Read by profiles (D50) |
@@ -132,6 +133,7 @@ Verification: "Read" means the page was retrieved and the cited claim checked on
 
 | Version | Date | Change |
 | --- | --- | --- |
+| 0.5 | 2026-12-05 | Reserved stress levels (caps versus bold caps) for future expansion. Removed the speed-mark reservation added in v0.4 by mistake. Italics listed as an open item. |
 | 0.4 | 2026-12-05 | Reserved inline speed-up and slow-down marks for future expansion (section 5A). Added citations [R1] to [R21], Appendix A (reference notations) and Appendix B (references). Corrected the `(( ))` entry: Obsidian does not use double parentheses for block references; Roam does. |
 | 0.3 | 2026-12-05 | Rise and fall glyphs defined (D53). Straight arrows ↑ and ↓ listed as reserved (section 5A). |
 | 0.2 | 2026-12-05 | Square brackets are plain text in native files; cues only through a bracket profile (D50). |
