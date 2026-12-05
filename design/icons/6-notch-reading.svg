@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F5F5F7"/><stop offset="1" stop-color="#D2D4DA"/></linearGradient>
+<radialGradient id="lens" cx=".4" cy=".35" r=".7"><stop offset="0" stop-color="#4A5A7A"/><stop offset=".45" stop-color="#141822"/><stop offset="1" stop-color="#000"/></radialGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2B2E3A"/><stop offset="1" stop-color="#0B0C10"/></linearGradient>
+<linearGradient id="hl" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".10"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="sh"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-opacity=".22"/></filter>
+<clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+<clipPath id="pc"><rect x="170" y="300" width="684" height="540" rx="56"/></clipPath>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+<!-- Notch outline: hairline gray, hanging from the top edge with soft shoulder fillets -->
+<path d="M352 100 Q382 100 382 130 V188 Q382 228 422 228 H602 Q642 228 642 188 V130 Q642 100 672 100"
+      clip-path="url(#tile)" fill="none" stroke="#8E8E93" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="512" cy="164" r="38" fill="url(#lens)" stroke="#3A3C44" stroke-width="6"/>
+<circle cx="499" cy="152" r="9" fill="#fff" opacity=".55"/>
+<circle cx="558" cy="164" r="5" fill="#30D158"/>
+<!-- Prompter panel with #1's reading line -->
+<rect x="170" y="300" width="684" height="540" rx="56" fill="url(#panel)" filter="url(#sh)"/>
+<g clip-path="url(#pc)">
+<rect x="250" y="380" width="360" height="34" rx="17" fill="#fff" opacity=".18"/>
+<rect x="170" y="513" width="684" height="94" fill="url(#hl)"/>
+<rect x="250" y="537" width="500" height="46" rx="23" fill="#fff"/>
+<circle cx="500" cy="560" r="16" fill="#FF3B30"/>
+<circle cx="500" cy="560" r="24" fill="#FF3B30" opacity=".5" filter="url(#glow)"/>
+<rect x="250" y="680" width="440" height="34" rx="17" fill="#fff" opacity=".35"/>
+<rect x="250" y="750" width="290" height="34" rx="17" fill="#fff" opacity=".18"/>
+<path d="M200 560 l24 -17 v34z M824 560 l-24 -17 v34z" fill="#FF3B30"/>
+</g>
+</svg>

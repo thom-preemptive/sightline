@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1A1033"/><stop offset="1" stop-color="#05060B"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset=".6" stop-color="#9FB4FF" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<linearGradient id="spray" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<clipPath id="tile"><rect x="100" y="100" width="824" height="824" rx="185"/></clipPath>
+</defs>
+<rect x="100" y="100" width="824" height="824" rx="185" fill="url(#bg)"/>
+<g clip-path="url(#tile)">
+<path d="M100 330 L380 470" stroke="url(#beam)" stroke-width="14" stroke-linecap="round"/>
+<path d="M470 512 L900 600 L900 760 Z" fill="url(#spray)" opacity=".5"/>
+</g>
+<path d="M330 250 L600 560 L240 640 Z" fill="url(#glass)" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-linejoin="round"/>
+<rect x="250" y="745" width="120" height="30" rx="15" fill="#fff" opacity=".28"/>
+<rect x="392" y="735" width="250" height="50" rx="25" fill="#fff"/>
+<circle cx="490" cy="760" r="14" fill="#FF3B30"/>
+<rect x="664" y="745" width="140" height="30" rx="15" fill="#fff" opacity=".5"/>
+</svg>
