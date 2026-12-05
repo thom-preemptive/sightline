@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.70**
+# **Sightline Requirements v0.71**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.70,** square brackets are cues only where the active profile reads them; in native Sightline markup they are plain text. Status: desktop and mobile prototypes exist.
+  - **Version: 0.71,** cues and marks are drawn inline in Scroll and in a layer above the text in RSVP and PRISM. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.71 | 2026-12-05 | Placement of cues and marks: inline in Scroll; above the text in RSVP and PRISM (D51). Updated section 5 and the open items. |
 | 0.70 | 2026-12-05 | Square brackets are cues only where the active profile reads them; in native Sightline markup a bracketed word is plain text (D50). Updated section 3 and the open items. |
 | 0.69 | 2026-12-05 | Sightline markup is a first-class, documented format with its own specification (`Sightline-Markup-Spec-v0.2.md`, #74). Native cue delimiter is `{@ @}` (D49); square-bracket cues stay readable through profiles; the `{warm}` alias is dropped. Updated sections 3 and 10; examples elsewhere still show square brackets until the markup spec settles. |
 | 0.68 | 2026-12-05 | Google audio-tags profile accepts both square-bracket and angle-bracket tags on import and maps either to the same cues; no per-model split (D48). Updated sections 3A and 10. |
@@ -227,8 +228,10 @@ A cue applies from where it is written until the next cue, the end of the senten
 | :-: | :-: | :-: |
 | Mode | Cues | Marks (stress, rise, fall, pause) |
 | Scroll | Inline, in a contrasting color, visually distinct from script text | Inline treatment on or beside the word |
-| RSVP | Off by default; available for consistency. Hidden or brief flash when on | Hidden or minimal when on |
-| PRISM | Label above the upcoming word, one word of lookahead | Small glyph or baseline shift on the word |
+| RSVP | Label above the word or chunk, the same layer as PRISM. Off by default; available for consistency | Drawn above the word when on |
+| PRISM | Label above the upcoming word, one word of lookahead | Small glyph above the word, or a baseline shift (exact treatment open) |
+
+**Placement rule (D51).** Scroll draws cues and marks inline with the script text. RSVP and PRISM draw them in a layer above the text, never as words in the stream. This matches how existing prompters show directions (inline, often in brackets or parentheses) for Scroll; above-the-text is a Sightline design choice for the single-word modes.
 
 **PRISM cue layer**
 
@@ -359,12 +362,12 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 
 **Open items**
 
-  - ☐ Marker vocabulary: native glyphs for rise, fall, stress, short and long pause, and their visual treatment in each mode.
+  - ☐ Marker vocabulary: native glyphs for rise, fall, stress, short and long pause, and their visual treatment in each mode (placement decided: D51).
   - ☐ Syntax for a cue that deliberately spans several sentences.
   - ☐ Inline escape syntax to force a word to stress or not-stress.
   - ☐ Final cue term list and synonym map. The basis is settled (section 3) and the draft core list is the starting set.
   - ☐ Controls not yet decided: flip (vertical) for glass rigs, and how the shipped scroll and RSVP speed, mirror and voice-following controls carry to iOS. Voice-following is shipped in the macOS build (section 6).
-  - ☐ RSVP behavior for marks when enabled: hide, flash, or minimal glyph.
+  - ☐ RSVP marks when enabled are drawn above the text (D51); the exact glyph and whether they are on by default are still open.
   - ☐ Density scale definition (light, medium, heavy) for the AI pass.
 
 <!-- end list -->
