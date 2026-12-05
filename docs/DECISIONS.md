@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.5 · 2026-12-05
+Version 0.6 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -88,6 +88,7 @@ Version 0.5 · 2026-12-05
 |---|-------|----------|
 | D41 | Voice-following | Shipped in the macOS build (D5, D6, D17, D36). The requirements record it as shipped, no longer an open control. |
 | D42 | Stage directions | Bracket cues are the canonical delivery-direction syntax. HTML-comment stage directions (D11) stay valid input: the parser reads any stage direction already in a script and normalizes it to a cue or director note, and never speaks or drops one (#67). Exact HTML-comment mapping is open. |
+| D43 | Import picker | On import the writer picks how a script is read: Auto-detect (default), Broadcast conventions, SSML, Audio tags (ElevenLabs) or Audio tags (Google). A chosen profile skips detection; Auto-detect shows its guess for one-tap correction (#44, #45). |
 
 ### Pending inputs
 
