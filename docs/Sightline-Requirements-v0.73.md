@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.72**
+# **Sightline Requirements v0.73**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.72,** cues and marks use a smaller typeface and a distinct color that is never the only signal. Status: desktop and mobile prototypes exist.
+  - **Version: 0.73,** rise and fall are marked with the diagonal arrows ↗ and ↘. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.73 | 2026-12-05 | Rise and fall glyphs: diagonal arrows ↗ and ↘ (D53); straight arrows ↑ and ↓ reserved post-v1 for a pitch jump on one word. Updated sections 3 and 10. |
 | 0.72 | 2026-12-05 | Cue and mark styling: smaller typeface than the script text, distinct color, and color is never the only signal (D52). Updated section 5. |
 | 0.71 | 2026-12-05 | Placement of cues and marks: inline in Scroll; above the text in RSVP and PRISM (D51). Updated section 5 and the open items. |
 | 0.70 | 2026-12-05 | Square brackets are cues only where the active profile reads them; in native Sightline markup a bracketed word is plain text (D50). Updated section 3 and the open items. |
@@ -104,7 +105,7 @@ Scripts stay plain Markdown. The native cue syntax is `{@ ... @}`, defined in it
   - **Existing stage directions.** `{@ @}` cues are the canonical syntax (D49). A script that already carries stage directions in another form, such as HTML comments (`<!-- ... -->`, read by the shipped macOS build), brackets, parentheses or SOT/VO tags, loads with no edits. The parser classifies each direction as a cue (the content matches the cue vocabulary), a director note, or a pause, and normalizes it to the same internal form. Anything it cannot classify is kept as a director note and counted in the load notice (section 4). It is never spoken and never dropped. An HTML comment whose content matches the cue vocabulary becomes a cue; any other HTML comment becomes a director note. HTML comments remain a supported way to write stage directions long term, not only a compatibility path.
   - **Cue vocabulary.** Parentheses and HTML comments are checked against a cue vocabulary, looked up in layers like the glossary (section 7): the writer's own terms first, then the active profile's vocabulary (section 3A), then the Sightline core list. Synonyms map to one canonical cue, so slow, slower and slow down are the same cue. A parenthetical is a cue only when its whole content is cue terms, for example `(smile)` or `(smile, slow down)`; anything else is spoken text, such as `(see page 3)`. Where the active profile reads brackets, they are not checked against the vocabulary: any `[word]` is a cue, subject to the link and task-list guards. In native Sightline markup, brackets are plain text (D50). Every match made through the vocabulary counts toward the load notice (section 4), and the writer can mark it as spoken text with one tap. The vendor tag lists are not copied wholesale, because they are open-ended and differ by vendor; each profile maps its own tags onto the core cues.
   - **Draft core list** (starting set, to be finalized with parser tests). Tone: warm, friendly, upbeat, calm, gentle, serious, firm, urgent, sincere, sarcastic, playful, excited, somber, curious. Expression: smile, sigh, laugh. Pace: slow, faster, steady. Volume: softer, louder, whisper. Pause: pause, beat, short pause, long pause, breath.
-  - **Native tone and stress glyphs** (rise, fall, stress, long pause) are defined in the marker vocabulary, still open (section 10).
+  - **Native tone and stress glyphs** are defined in the marker vocabulary. Rise and fall are the diagonal arrows ↗ and ↘ (D53), as in the IPA's global rise and fall. The glyphs for stress and long pause are still open (section 10). Straight arrows ↑ and ↓ are reserved post-v1 for a marked pitch jump on one word. The arrows are drawn as text, not emoji, using the text-style variation selector (U+FE0E).
 
 The parser reads these forms through the active style profile (section 3A). The AI pass (section 8) writes whichever output style the writer selects.
 
@@ -365,7 +366,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 
 **Open items**
 
-  - ☐ Marker vocabulary: native glyphs for rise, fall, stress, short and long pause, and their visual treatment in each mode (placement decided: D51).
+  - ☐ Marker vocabulary: native glyphs for stress and short and long pause (rise and fall are ↗ and ↘, D53), and their visual treatment in each mode (placement decided: D51).
   - ☐ Syntax for a cue that deliberately spans several sentences.
   - ☐ Inline escape syntax to force a word to stress or not-stress.
   - ☐ Final cue term list and synonym map. The basis is settled (section 3) and the draft core list is the starting set.

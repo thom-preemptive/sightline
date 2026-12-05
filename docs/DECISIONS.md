@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.15 · 2026-12-05
+Version 0.16 · 2026-12-05
 
 ## Requirements (from kickoff)
 
@@ -98,6 +98,7 @@ Version 0.15 · 2026-12-05
 | D50 | Square brackets | Square brackets are cues only when the active profile reads them (Broadcast conventions, ElevenLabs and Google audio tags). In a native Sightline-markup file a bracketed word is plain text. Settles the Gemini 3.8 speaker-label case (D45, D48, D49, #74). |
 | D51 | Cue and mark placement | Scroll draws cues and marks inline with the script text, as existing prompters do. RSVP and PRISM draw them in a layer above the text, never as words in the stream. Exact glyphs and the RSVP on/off default stay open (#16, #26). |
 | D52 | Cue and mark styling | Cue and mark notation is set in a smaller typeface than the script text, in every mode, so it is not mistaken for words to be read. It also has a distinct color, but color is never the only signal (size, weight or style, and position carry it too), and the palette is checked for color-vision deficiencies (#16). |
+| D53 | Rise and fall glyphs | Rise is ↗ and fall is ↘, the diagonal arrows used for global rise and fall in the IPA. Straight arrows ↑ and ↓ (a marked pitch jump on one word, as in conversation-analysis transcripts) are reserved post-v1. Drawn as text, not emoji. How a writer types them in markup is open (#16, #74). |
 
 ### Pending inputs
 
