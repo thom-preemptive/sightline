@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import SwiftUI
 
-/// Settings → AI (D44–D47): provider, keys (Keychain only) and the prompt template library.
+/// Settings → AI (D67–D70): provider, keys (Keychain only) and the prompt template library.
 struct AISettingsView: View {
     @Environment(AppModel.self) private var app
 

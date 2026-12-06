@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
 
-/// A saved instruction for the AI script assist (D47). The selected template is the instruction
+/// A saved instruction for the AI script assist (D70). The selected template is the instruction
 /// sent to the model; `builtInID` marks one of the shipped templates so it can be reset.
 struct PromptTemplate: Codable, Hashable, Identifiable, Sendable {
     var id = UUID()
@@ -95,7 +95,7 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
 }
 
 extension TemplateLibrary {
-    /// The ten shipped templates (D47). IDs are fixed so built-ins survive renames and app updates.
+    /// The ten shipped templates (D70). IDs are fixed so built-ins survive renames and app updates.
     static let builtIns: [PromptTemplate] = [
         b("readability", "Teleprompter readability", """
         Make this script easy to read aloud from a teleprompter. Use short sentences and plain, \

@@ -90,7 +90,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 
 ## Pending inputs
 
-## M11 — Placement cycle, PRISM, AI assist (D41–D47)
+## M11 — Placement cycle, PRISM, AI assist (D64–D70)
 - [x] ⌃⌥P cycles Docked → Top edge → Hidden; placement persisted; per-placement frames; notch band
 - [x] `DisplayMode.prism`; engine treats RSVP/PRISM as serial modes; PRISM uses 1-word chunks
 - [x] `PrismWindow` (prev/current/next per paragraph rules) + unit tests

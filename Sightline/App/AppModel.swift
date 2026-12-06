@@ -23,7 +23,7 @@ final class AppModel {
     /// Requested editor line selection (jump-to-line, D9).
     var editorJump: EditorJump?
     var showConsent = false
-    /// Black band at the top of the strip that keeps text out from behind the notch (D41).
+    /// Black band at the top of the strip that keeps text out from behind the notch (D64).
     var prompterTopInset: CGFloat = 0
 
     init() {
@@ -35,7 +35,7 @@ final class AppModel {
         store.onTextChange = { [weak self] doc in self?.textChanged(doc) }
         voice.onSignal = { [weak self] s in self?.engine.voice = s }
         voice.positionProvider = { [weak self] in self?.engine.wordIndex ?? 0 }
-        // Only the provider type, scope and outcome; never prompts or script text (D45).
+        // Only the provider type, scope and outcome; never prompts or script text (D68).
         ai.onFinish = { [weak self] provider, scope, outcome in
             self?.telemetry.track("ai_rewrite", [
                 "provider": .label(provider.rawValue), "scope": .label(scope.rawValue), "outcome": .label(outcome),

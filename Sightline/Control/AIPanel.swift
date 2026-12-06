@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import SwiftUI
 
-/// Editor side panel for AI script assist (D46): template, one-off instruction, improve
+/// Editor side panel for AI script assist (D69): template, one-off instruction, improve
 /// selection or whole script, then review before/after and accept or reject.
 struct AIPanel: View {
     @Environment(AppModel.self) private var app

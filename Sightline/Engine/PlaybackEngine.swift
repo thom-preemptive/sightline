@@ -63,7 +63,7 @@ final class PlaybackEngine {
     }
 
     func rebuildChunks() {
-        // PRISM always centers one word (D42).
+        // PRISM always centers one word (D65).
         let maxWords = mode == .prism ? 1 : settings.s.rsvpMaxWords
         chunks = RSVPChunker.chunks(for: script, maxWords: maxWords, timing: settings.s.rsvpTiming)
         syncChunkToPosition()
