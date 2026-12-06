@@ -90,7 +90,7 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 
 ## Pending inputs
 
-## M11 — Placement cycle, PRISM, AI assist (D41–D47)
+## M11 — Placement cycle, PRISM, AI assist (D64–D70)
 - [x] ⌃⌥P cycles Docked → Top edge → Hidden; placement persisted; per-placement frames; notch band
 - [x] `DisplayMode.prism`; engine treats RSVP/PRISM as serial modes; PRISM uses 1-word chunks
 - [x] `PrismWindow` (prev/current/next per paragraph rules) + unit tests
@@ -103,10 +103,10 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Verify: build, 64 tests, offscreen renders of the AI panel and Settings → AI
 - [ ] Live check (needs the user's running instance closed): PRISM slide, ⌃⌥P cycle, a real AI rewrite + ⌘Z
 
-## M12 — iOS app (D48)
+## M12 — iOS app (D71)
 - [x] Step 1: extract `SightlineCore` local package (model, engine, settings, voice, AI, telemetry); Mac app unchanged; 65 tests pass; core builds for iOS Simulator; CI builds core for iOS
 - [x] Step 2: shared SwiftUI prompter views in core (script column, block view, RSVP, PRISM, ORP word, reading-line marker, progress hairline); PRISM measures with Core Text (matches NSFont within 0.5 pt, tested)
-- [x] Document storage protocol: not needed; iOS uses `DocumentGroup` (D49)
+- [x] Document storage protocol: not needed; iOS uses `DocumentGroup` (D72)
 - [x] iOS scroll host `ScrollStripIOS`; scroll geometry shared in core
 - [x] Step 3: `SightlineMobile` iOS target: document list (Files/iCloud), editor, full-screen prompter with mirror, voice pacing (AVAudioSession), Bluetooth remote keys
 - [ ] Verify live in the simulator and on a device (simulator access not yet granted)

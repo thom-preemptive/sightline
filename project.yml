@@ -52,7 +52,7 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Sightline/Resources/Sightline.entitlements
         INFOPLIST_FILE: Sightline/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
-  # iOS app (D49): documents via Files/iCloud Drive, shares SightlineCore with the Mac app.
+  # iOS app (D72): documents via Files/iCloud Drive, shares SightlineCore with the Mac app.
   SightlineMobile:
     type: application
     platform: iOS

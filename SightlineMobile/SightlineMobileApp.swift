@@ -2,7 +2,7 @@
 import SightlineCore
 import SwiftUI
 
-/// iOS / iPadOS app (D48). Scripts are plain Markdown files opened from Files or iCloud Drive
+/// iOS / iPadOS app (D71). Scripts are plain Markdown files opened from Files or iCloud Drive
 /// through the system document browser; the parser, engine and prompter views are shared with macOS.
 @main
 struct SightlineMobileApp: App {

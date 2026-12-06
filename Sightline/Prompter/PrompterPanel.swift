@@ -30,7 +30,7 @@ final class PrompterPanel: NSPanel {
     override var canBecomeKey: Bool { true }
 
     /// Centers the strip horizontally on `screen`: below the menu bar and notch when docked,
-    /// flush with the screen's top edge for `.top` (D41).
+    /// flush with the screen's top edge for `.top` (D64).
     func dock(on screen: NSScreen, placement: PrompterPlacement = .docked, widthFraction: CGFloat = 0.5, height: CGFloat = 180) {
         let full = screen.frame
         let width = (full.width * widthFraction).rounded()

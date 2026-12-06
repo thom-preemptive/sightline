@@ -13,15 +13,15 @@ xcodebuild -project Sightline.xcodeproj -scheme Sightline -destination 'platform
 
 The `.xcodeproj` is generated and gitignored; `project.yml` is the source of truth. The scheme's tests include the core package's tests.
 
-## Layout (D48)
+## Layout (D71)
 
 - `Packages/SightlineCore/`: platform-neutral core shared with the planned iOS app. No AppKit/UIKit imports; anything the app uses must be `public`. Test it alone with `cd Packages/SightlineCore && swift test`.
 - `Sightline/`: the macOS app (AppKit editor, prompter panel, hotkeys, Sparkle).
-- `SightlineMobile/`: the iOS/iPadOS app (D49). Build: `xcodebuild -project Sightline.xcodeproj -scheme SightlineMobile -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath build-ios CODE_SIGNING_ALLOWED=NO build`.
+- `SightlineMobile/`: the iOS/iPadOS app (D72). Build: `xcodebuild -project Sightline.xcodeproj -scheme SightlineMobile -destination 'platform=iOS Simulator,name=iPhone 17 Pro' -derivedDataPath build-ios CODE_SIGNING_ALLOWED=NO build`.
 
 ## Rules
 
-- Privacy is a product feature: never send audio, transcripts, script text, or file names/paths off device. The one exception is the user-initiated AI assist to the cloud provider they configured (D45). New telemetry events must be listed in `PRIVACY.md`.
+- Privacy is a product feature: never send audio, transcripts, script text, or file names/paths off device. The one exception is the user-initiated AI assist to the cloud provider they configured (D68). New telemetry events must be listed in `PRIVACY.md`.
 - Telemetry is opt-in, behind the `Telemetry` protocol; nothing is sent before consent.
 - Speech recognition is on-device only (`SpeechAnalyzer`).
 - Keep code sandbox-friendly (security-scoped bookmarks for file access) even though v1 ships unsandboxed.

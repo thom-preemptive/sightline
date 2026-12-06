@@ -2,7 +2,7 @@
 import Foundation
 
 /// Runs one rewrite with the configured provider: splits text the model can't take in one go,
-/// streams each part and cleans the result. Shared by the Mac AI panel and the iOS AI sheet (D46).
+/// streams each part and cleans the result. Shared by the Mac AI panel and the iOS AI sheet (D69).
 public enum AIRewriteRunner {
     public struct Progress: Sendable {
         public let wordsReceived: Int

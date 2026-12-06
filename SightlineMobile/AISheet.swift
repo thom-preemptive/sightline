@@ -3,7 +3,7 @@ import Observation
 import SightlineCore
 import SwiftUI
 
-/// State for AI assist on iOS (D46): one rewrite at a time, reviewed before it touches the script.
+/// State for AI assist on iOS (D69): one rewrite at a time, reviewed before it touches the script.
 @MainActor @Observable
 final class MobileAI {
     struct Target {
@@ -21,7 +21,7 @@ final class MobileAI {
 
     var phase: Phase = .idle
     var instruction = ""
-    /// Cloud host awaiting the one-time "this sends text to…" confirmation (D45).
+    /// Cloud host awaiting the one-time "this sends text to…" confirmation (D68).
     var pendingCloud: String?
     @ObservationIgnored private var pendingTarget: Target?
     @ObservationIgnored private var task: Task<Void, Never>?
