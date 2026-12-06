@@ -353,10 +353,10 @@ Sightline already hears the reader on device and aligns every spoken word to the
 
 **Build order** (D60). Four parts, each useful alone; each later part reuses the earlier ones.
 
-1.  **Pacing report** (every run).
-2.  **Rehearse recording and take review.**
-3.  **Script review.**
-4.  **Progress across takes.**
+1.  **Pacing report** (every run). #75
+2.  **Rehearse recording and take review.** #76
+3.  **Script review.** #77
+4.  **Progress across takes.** #78
 
 **1. Pacing report**
 
@@ -439,10 +439,10 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 <!-- end list -->
 
   - ☐ AI coaching: the Rehearse preset (section 6) and the Rehearse recording action (section 8A) share a name; decide whether recording is part of the preset or named differently.
-  - ☐ AI coaching: whether on-device transcription keeps filler words ("um", "uh"); if not, filler detection needs separate audio analysis or is dropped.
+  - ☐ AI coaching: whether on-device transcription keeps filler words ("um", "uh"); if not, filler detection needs separate audio analysis or is dropped (#80).
   - ☐ AI coaching: where the target length and target speed come from (script front matter, settings, or the first take).
   - ☐ AI coaching: how many takes are kept per script, and whether takes sync (video is large; the default is device only).
-  - ☐ AI coaching: gaze accuracy on a Mac webcam without depth sensing, to be checked with a spike before part 2 is built.
+  - ☐ AI coaching: gaze accuracy on a Mac webcam without depth sensing, to be checked with a spike before part 2 is built (#79).
 
 <!-- end list -->
 
