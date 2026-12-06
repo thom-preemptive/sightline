@@ -4,7 +4,7 @@ import Observation
 
 public enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
     case scroll, rsvp
-    /// Preemptive Reading In Serial Motion (D42).
+    /// Preemptive Reading In Serial Motion (D65).
     case prism
     public var id: String { rawValue }
     public var label: String {
@@ -20,7 +20,7 @@ public enum DisplayMode: String, Codable, CaseIterable, Identifiable, Sendable {
     public var next: DisplayMode { let all = Self.allCases; return all[(all.firstIndex(of: self)! + 1) % all.count] }
 }
 
-/// Where the prompter strip sits when shown (D41). Hidden is a third, non-persisted step of the ⌃⌥P cycle.
+/// Where the prompter strip sits when shown (D64). Hidden is a third, non-persisted step of the ⌃⌥P cycle.
 public enum PrompterPlacement: String, Codable, CaseIterable, Sendable {
     /// Below the menu bar (and notch).
     case docked

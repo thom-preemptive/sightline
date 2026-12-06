@@ -314,7 +314,7 @@ struct RSVPView: View {
 
 // MARK: - PRISM
 
-/// PRISM (D42): previous · current · next on one line. The current word's fixation letter is
+/// PRISM (D65): previous · current · next on one line. The current word's fixation letter is
 /// pinned to the same center point as RSVP; neighbours sit a space away in the same type, grayed.
 /// Words keep their identity as they move, so each advance slides the row left.
 struct PrismView: View {
