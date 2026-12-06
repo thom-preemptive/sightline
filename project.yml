@@ -3,6 +3,7 @@ options:
   bundleIdPrefix: tech.preemptive
   deploymentTarget:
     macOS: "26.0"
+    iOS: "26.0"
   createIntermediateGroups: true
 
 packages:
@@ -51,6 +52,23 @@ targets:
         CODE_SIGN_ENTITLEMENTS: Sightline/Resources/Sightline.entitlements
         INFOPLIST_FILE: Sightline/Resources/Info.plist
         GENERATE_INFOPLIST_FILE: NO
+  # iOS app (D72): documents via Files/iCloud Drive, shares SightlineCore with the Mac app.
+  SightlineMobile:
+    type: application
+    platform: iOS
+    sources: [SightlineMobile]
+    dependencies:
+      - package: SightlineCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: tech.preemptive.sightline.ios
+        PRODUCT_NAME: Sightline
+        INFOPLIST_FILE: SightlineMobile/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ENABLE_HARDENED_RUNTIME: NO
+        CODE_SIGN_STYLE: Automatic
+        CODE_SIGN_IDENTITY: "Apple Development"
   SightlineTests:
     type: bundle.unit-test
     platform: macOS
@@ -73,3 +91,7 @@ schemes:
       targets:
         - SightlineTests
         - package: SightlineCore/SightlineCoreTests
+  SightlineMobile:
+    build:
+      targets:
+        SightlineMobile: all

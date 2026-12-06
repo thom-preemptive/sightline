@@ -1,13 +1,14 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
-import SightlineCore
 import SwiftUI
 
 /// Settings → AI (D67–D70): provider, keys (Keychain only) and the prompt template library.
-struct AISettingsView: View {
-    @Environment(AppModel.self) private var app
+/// Shared by the Mac Settings window and the iOS settings sheet.
+public struct AISettingsForm: View {
+    @Bindable var settings: AppSettings
 
-    var body: some View {
-        @Bindable var settings = app.settings
+    public init(settings: AppSettings) { self.settings = settings }
+
+    public var body: some View {
         Form {
             Section {
                 Picker("Provider", selection: $settings.s.ai.provider) {
@@ -18,7 +19,7 @@ struct AISettingsView: View {
                     if let msg = AppleIntelligenceClient.availabilityMessage {
                         Label(msg, systemImage: "exclamationmark.triangle").foregroundStyle(.orange)
                     } else {
-                        Label("Ready. Runs on this Mac; nothing is sent anywhere.", systemImage: "checkmark.circle")
+                        Label("Ready. Runs on this device; nothing is sent anywhere.", systemImage: "checkmark.circle")
                             .foregroundStyle(.secondary)
                     }
                     Text("The on-device model works on a few paragraphs at a time, so long scripts are rewritten in parts.")
@@ -40,7 +41,7 @@ struct AISettingsView: View {
             } footer: {
                 Text("Script text is sent only when you press an AI button, and only to the provider chosen here. Chat subscriptions can't be connected; cloud providers need an API key, which is kept in your Keychain.")
             }
-            TemplatesSection()
+            TemplatesSection(settings: settings)
         }
         .formStyle(.grouped)
     }
@@ -77,11 +78,10 @@ private struct KeyField: View {
 }
 
 private struct TemplatesSection: View {
-    @Environment(AppModel.self) private var app
+    @Bindable var settings: AppSettings
     @State private var editingID: UUID?
 
     var body: some View {
-        @Bindable var settings = app.settings
         let lib = settings.s.ai.library
         let current = lib.templates.first { $0.id == (editingID ?? lib.selected?.id) }
         Section {
@@ -123,7 +123,7 @@ private struct TemplatesSection: View {
         } header: {
             Text("Prompt templates")
         } footer: {
-            Text("The template chosen in the editor's AI panel is the instruction sent to the model. Every template keeps your Markdown and <!-- stage directions -->.")
+            Text("The template chosen when you run AI assist is the instruction sent to the model. Every template keeps your Markdown and <!-- stage directions -->.")
         }
     }
 }
