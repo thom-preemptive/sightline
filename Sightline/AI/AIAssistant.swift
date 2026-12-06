@@ -37,7 +37,7 @@ final class EditorBridge {
     }
 }
 
-/// State of the editor's AI side panel (D46).
+/// State of the editor's AI side panel (D69).
 @MainActor @Observable
 final class AIAssistant {
     enum Scope: String { case selection, script }
@@ -59,7 +59,7 @@ final class AIAssistant {
 
     var phase: Phase = .idle
     var instruction = ""
-    /// Set when a cloud provider hasn't been acknowledged yet; the panel asks before sending (D45).
+    /// Set when a cloud provider hasn't been acknowledged yet; the panel asks before sending (D68).
     var pendingCloudConfirmation: (destination: String, scope: Scope)?
 
     let editor = EditorBridge()

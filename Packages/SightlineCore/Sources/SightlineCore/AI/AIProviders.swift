@@ -3,7 +3,7 @@ import Foundation
 import FoundationModels
 import Security
 
-/// Which model the script assist talks to (D44).
+/// Which model the script assist talks to (D67).
 public enum AIProviderKind: String, Codable, CaseIterable, Identifiable, Sendable {
     case apple, anthropic, openAI
     public var id: String { rawValue }
@@ -32,7 +32,7 @@ public struct AISettings: Codable, Hashable, Sendable {
     public var anthropicModel = Self.defaultAnthropicModel
     public var openAIBaseURL = Self.defaultOpenAIBaseURL
     public var openAIModel = ""
-    /// Cloud destinations the user has seen the one-time notice for (D45).
+    /// Cloud destinations the user has seen the one-time notice for (D68).
     public var acknowledgedCloud: Set<String> = []
     public var library = TemplateLibrary()
 
@@ -228,7 +228,7 @@ public struct OpenAICompatibleClient: AIClient {
 
 // MARK: Keychain
 
-/// API keys for cloud providers. Stored only in the login Keychain (D44).
+/// API keys for cloud providers. Stored only in the login Keychain (D67).
 public enum AIKeychain {
     private static let service = "tech.preemptive.sightline.ai"
 

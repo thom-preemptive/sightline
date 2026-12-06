@@ -37,7 +37,7 @@ final class PrompterController: NSObject, NSWindowDelegate {
         if isVisible { panel?.orderOut(nil) } else { show(root) }
     }
 
-    /// ⌃⌥P (D41): Docked → Top edge → Hidden → Docked.
+    /// ⌃⌥P (D64): Docked → Top edge → Hidden → Docked.
     func cyclePlacement<V: View>(_ root: V) {
         if !isVisible {
             settings.s.placement = .docked
@@ -80,7 +80,7 @@ final class PrompterController: NSObject, NSWindowDelegate {
         placeOnChosenScreen()
     }
 
-    /// Saved frames are kept per display and per placement (D41).
+    /// Saved frames are kept per display and per placement (D64).
     private func frameKey(_ id: CGDirectDisplayID, _ placement: PrompterPlacement) -> String {
         placement == .docked ? String(id) : "\(id).\(placement.rawValue)"
     }

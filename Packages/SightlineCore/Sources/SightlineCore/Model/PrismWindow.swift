@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
 
-/// The three word slots PRISM shows (D42): previous (dim, left), current (fixation, center),
+/// The three word slots PRISM shows (D65): previous (dim, left), current (fixation, center),
 /// next (gray, right). Neighbours never cross a paragraph boundary.
 public struct PrismWindow: Equatable, Sendable {
     public var previous: Int?

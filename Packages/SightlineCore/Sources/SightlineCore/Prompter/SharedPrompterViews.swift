@@ -2,7 +2,7 @@
 import CoreText
 import SwiftUI
 
-// Prompter views shared by the macOS and iOS apps (D48). Platform windows, scrolling hosts and
+// Prompter views shared by the macOS and iOS apps (D71). Platform windows, scrolling hosts and
 // chrome stay in each app.
 
 public struct ScriptColumn: View, Equatable {
@@ -171,7 +171,7 @@ public struct RSVPView: View {
 
 // MARK: - PRISM
 
-/// PRISM (D42): previous · current · next on one line. The current word's fixation letter is
+/// PRISM (D65): previous · current · next on one line. The current word's fixation letter is
 /// pinned to the same center point as RSVP; neighbours sit a space away in the same type, grayed.
 /// Words keep their identity as they move, so each advance slides the row left.
 public struct PrismView: View {

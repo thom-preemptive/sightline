@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 import Foundation
 
-/// Builds the request text for a rewrite and cleans up what comes back (D46, D47). Pure functions.
+/// Builds the request text for a rewrite and cleans up what comes back (D69, D70). Pure functions.
 public enum AIRewrite {
     /// Fixed rules sent with every template so Markdown and stage directions survive.
     public static let systemRules = """

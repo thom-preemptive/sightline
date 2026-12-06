@@ -13,7 +13,7 @@ struct EditorJump: Equatable {
 struct MarkdownEditor: NSViewRepresentable {
     @Binding var text: String
     var jump: EditorJump?
-    /// Lets the AI panel read the selection and apply undoable edits (D46).
+    /// Lets the AI panel read the selection and apply undoable edits (D69).
     var bridge: EditorBridge?
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
