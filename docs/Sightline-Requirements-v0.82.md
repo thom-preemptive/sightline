@@ -1,4 +1,4 @@
-# **Sightline Requirements v0.81**
+# **Sightline Requirements v0.82**
 
 Dec 5, 2026 · @Thom Kozik
 
@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.81,** the rise and fall arrows are display only; writers type `{@rise@}` and `{@fall@}`. Status: desktop and mobile prototypes exist.
+  - **Version: 0.82,** adds AI coaching (section 8A): a pacing report after every run, recorded rehearsals with a take review, a script review, and progress across takes. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.82 | 2026-12-05 | Added AI coaching (section 8A, D59–D63): pacing report after every run, recorded rehearsal with gaze and a take review, script review with likely audience questions, progress across takes. Nothing is shown in the prompter during a take. Updated section 10. |
 | 0.81 | 2026-12-05 | The rise and fall arrows ↗ and ↘ are display only; a writer does not type them (D58). Updated section 3. |
 | 0.80 | 2026-12-05 | A rise or fall mark applies to the word that follows it (D57). Updated section 3. |
 | 0.79 | 2026-12-05 | Rise and fall are typed as cues, `{@rise@}` and `{@fall@}`, and shown as the arrows ↗ and ↘ (D56). Updated section 3. |
@@ -335,6 +336,57 @@ An explicit, writer-initiated action inserts cues and marks into the script usin
   - **Output:** AI marks are a first draft. Nothing is applied until accepted. The source script is never modified; the pass writes a new versioned file in the chosen output style.
   - **Scope:** whole script or a selected passage.
 
+## **8A. AI coaching**
+
+Sightline already hears the reader on device and aligns every spoken word to the script. Coaching builds on that: it shows how a script was delivered, line by line, and helps the writer fix the script before a take and the delivery after it. Coaching is about delivery, not rewriting (rewriting is the AI assist and section 8).
+
+**Principles**
+
+  - **Nothing in the prompter during a take.** No live nudges, warnings or indicators in the strip. Coaching happens before a take (script review) and after it (reports). (D59)
+  - **On device.** Pacing data, video, gaze data and transcripts stay on the device and are never uploaded. Coaching notes are written by the on-device model. The only exception is a script review the writer runs with a cloud AI provider they configured, the same exception as the AI assist.
+  - **Tied to the script.** Every finding points at a line of the script, not only at a time in a recording. This is the differentiator over generic speech coaches, which score a recording without knowing the script.
+
+**Problems it targets** (from the product owner's own takes)
+
+  - **Pacing:** rushing or dragging, unevenly across a script.
+  - **Eye contact, two kinds:** looking away from the lens (notes, another window, one's own preview), and reading the strip too visibly (eyes sweeping side to side across each line).
+
+**Build order** (D60). Four parts, each useful alone; each later part reuses the earlier ones.
+
+1.  **Pacing report** (every run). #75
+2.  **Rehearse recording and take review.** #76
+3.  **Script review.** #77
+4.  **Progress across takes.** #78
+
+**1. Pacing report**
+
+  - Recorded on every run, from the microphone Sightline already uses for voice pacing. No camera, no extra cost. A setting turns recording off. (D61)
+  - What a take records: per-word spoken times aligned to the script, pauses, skipped passages, ad-libs (speech that matches no script words), stumbles (repeats and restarts), and input level over time. Not audio.
+  - The report: pace per section against the target speed, total run time against a target length, rushed and dragging stretches, pauses held or missed at pause cues and paragraph breaks, skipped and ad-libbed passages, and volume trailing off. Findings link to the script line.
+  - A short coaching summary (two or three notes) written on device.
+  - Takes appear in a list per script; nothing pops up after a live run.
+
+**2. Rehearse recording and take review** (D62)
+
+  - A Rehearse action, separate from Play, records video and gaze in addition to the pacing data, and opens the take review when it ends.
+  - Gaze is recorded only in rehearsals. On iOS the camera can belong to one app at a time, so live gaze is not possible there. Live gaze on macOS (where apps can share the camera) is deferred and would be opt-in.
+  - A short calibration at the start (look at the lens, then each end of the strip) so gaze is measured as an angle, not guessed.
+  - Gaze measures two things: **looking away** (each glance off the lens and strip: duration and the script line it happened on) and **reading sweep** (horizontal eye travel per line). A large sweep is reported with its likely cause and a fix, for example a narrower line width or PRISM, which the writer can apply in one step.
+  - Video is for review, not publishing: modest quality, stored on device, a bounded number of takes kept per script; a take can be pinned to keep it.
+  - **Take review layout (chosen):** the rehearsal video with the prompter strip replayed over it exactly as it was at each moment, drawn from recorded positions rather than a screen capture. Below the video: a timeline colored by pace, with markers for stumbles, looking away and rushing; clicking a marker seeks there. Below that: the script following playback, marking stumbles, skips and ad-libs. The coaching summary sits at the top.
+
+**3. Script review** (D63)
+
+  - Writer-initiated, before a take, using the configured AI provider. Flags rather than rewrites: tongue-twisters, number strings, acronyms and names that need a pronunciation hint (section 7), sentences too long for one breath.
+  - Suggests breath and emphasis marks as stage directions the writer accepts or ignores, in the same review flow as section 8.
+  - Optionally drafts likely audience questions, to help tighten the script or prepare for Q&A.
+  - Can be offered from a take: a line that tripped the reader up repeatedly can be sent to the review.
+
+**4. Progress across takes**
+
+  - History per script: run time, pace, stumbles and glances away per take, and trends ("intro still rushed", "this line tripped you up in 3 of the last 4 takes").
+  - Optional memorize mode that fades lines delivered cleanly. To be designed.
+
 ## **9. Sync and settings**
 
 Content-like data syncs across a user's devices; display-like settings stay local, because a phone at arm's length and a Mac on a prompter rig need different values.
@@ -371,8 +423,8 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 | :-: | :-: |
 | Stage | Scope |
 | v1 | Three display modes, parser (sections 3 to 5), cue and mark toggles per mode, glossary with acronym handling (section 7), style profile schema with four built-in profiles for input parsing and auto-detect (section 3A), profile file import with schema validation and template preview, duplicate-and-edit profile editor (form, raw JSON view, test pane), built-in sample script (section 11), existing stage directions read on ingest (section 3), one default interpretation of conventions |
-| Next | AI delivery-marks pass (section 8) with output style selection and versioned output files, Rehearse and Live presets, iCloud sync of library, presets and profiles (section 9) |
-| Post-v1 | Security scan for prompt injection on profile import, profile export as a single file, published profile library with versioned profiles and signed publishers, AI-drafted profiles from vendor docs, export to any profile format without the AI pass, house-style presets as custom broadcast profiles, curly-brace cue alias |
+| Next | AI coaching parts 1 to 3 in order: pacing report, Rehearse recording with take review, script review (section 8A); AI delivery-marks pass (section 8) with output style selection and versioned output files, Rehearse and Live presets, iCloud sync of library, presets and profiles (section 9) |
+| Post-v1 | AI coaching progress across takes and memorize mode (section 8A), live gaze on macOS (opt-in), security scan for prompt injection on profile import, profile export as a single file, published profile library with versioned profiles and signed publishers, AI-drafted profiles from vendor docs, export to any profile format without the AI pass, house-style presets as custom broadcast profiles, curly-brace cue alias |
 
 **Open items**
 
@@ -383,6 +435,14 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
   - ☐ Controls not yet decided: flip (vertical) for glass rigs, and how the shipped scroll and RSVP speed, mirror and voice-following controls carry to iOS. Voice-following is shipped in the macOS build (section 6).
   - ☐ RSVP marks when enabled are drawn above the text (D51); the exact glyph and whether they are on by default are still open.
   - ☐ Density scale definition (light, medium, heavy) for the AI pass.
+
+<!-- end list -->
+
+  - ☐ AI coaching: the Rehearse preset (section 6) and the Rehearse recording action (section 8A) share a name; decide whether recording is part of the preset or named differently.
+  - ☐ AI coaching: whether on-device transcription keeps filler words ("um", "uh"); if not, filler detection needs separate audio analysis or is dropped (#80).
+  - ☐ AI coaching: where the target length and target speed come from (script front matter, settings, or the first take).
+  - ☐ AI coaching: how many takes are kept per script, and whether takes sync (video is large; the default is device only).
+  - ☐ AI coaching: gaze accuracy on a Mac webcam without depth sensing, to be checked with a spike before part 2 is built (#79).
 
 <!-- end list -->
 
