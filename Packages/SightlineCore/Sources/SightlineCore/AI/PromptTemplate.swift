@@ -3,32 +3,39 @@ import Foundation
 
 /// A saved instruction for the AI script assist (D70). The selected template is the instruction
 /// sent to the model; `builtInID` marks one of the shipped templates so it can be reset.
-struct PromptTemplate: Codable, Hashable, Identifiable, Sendable {
-    var id = UUID()
-    var name: String
-    var instruction: String
-    var builtInID: String?
+public struct PromptTemplate: Codable, Hashable, Identifiable, Sendable {
+    public var id = UUID()
+    public var name: String
+    public var instruction: String
+    public var builtInID: String?
 
-    var isBuiltIn: Bool { builtInID != nil }
+    public var isBuiltIn: Bool { builtInID != nil }
+
+    public init(id: UUID = UUID(), name: String, instruction: String, builtInID: String? = nil) {
+        self.id = id
+        self.name = name
+        self.instruction = instruction
+        self.builtInID = builtInID
+    }
 }
 
 /// The user's template list. Pure value type so editing rules are unit-testable.
-struct TemplateLibrary: Codable, Hashable, Sendable {
-    var templates: [PromptTemplate]
-    var selectedID: UUID?
+public struct TemplateLibrary: Codable, Hashable, Sendable {
+    public var templates: [PromptTemplate]
+    public var selectedID: UUID?
 
-    init(templates: [PromptTemplate] = TemplateLibrary.builtIns, selectedID: UUID? = nil) {
+    public init(templates: [PromptTemplate] = TemplateLibrary.builtIns, selectedID: UUID? = nil) {
         self.templates = templates
         self.selectedID = selectedID ?? templates.first?.id
     }
 
     /// Selected template, falling back to the first one.
-    var selected: PromptTemplate? {
+    public var selected: PromptTemplate? {
         templates.first { $0.id == selectedID } ?? templates.first
     }
 
     @discardableResult
-    mutating func add(name: String = "New Template", instruction: String = "") -> PromptTemplate {
+    public mutating func add(name: String = "New Template", instruction: String = "") -> PromptTemplate {
         let t = PromptTemplate(name: uniqueName(name), instruction: instruction)
         templates.append(t)
         selectedID = t.id
@@ -37,7 +44,7 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
 
     /// Copies a template right after the original. The copy is a user template, never a built-in.
     @discardableResult
-    mutating func duplicate(_ id: UUID) -> PromptTemplate? {
+    public mutating func duplicate(_ id: UUID) -> PromptTemplate? {
         guard let i = templates.firstIndex(where: { $0.id == id }) else { return nil }
         let src = templates[i]
         let copy = PromptTemplate(name: uniqueName("\(src.name) Copy"), instruction: src.instruction)
@@ -46,19 +53,19 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
         return copy
     }
 
-    mutating func delete(_ id: UUID) {
+    public mutating func delete(_ id: UUID) {
         guard let i = templates.firstIndex(where: { $0.id == id }) else { return }
         templates.remove(at: i)
         if selectedID == id { selectedID = templates.isEmpty ? nil : templates[min(i, templates.count - 1)].id }
     }
 
-    mutating func update(_ t: PromptTemplate) {
+    public mutating func update(_ t: PromptTemplate) {
         guard let i = templates.firstIndex(where: { $0.id == t.id }) else { return }
         templates[i] = t
     }
 
     /// Restores one built-in's shipped name and text, keeping its position and ID.
-    mutating func reset(_ id: UUID) {
+    public mutating func reset(_ id: UUID) {
         guard let i = templates.firstIndex(where: { $0.id == id }),
               let bid = templates[i].builtInID,
               let shipped = Self.builtIns.first(where: { $0.builtInID == bid }) else { return }
@@ -67,7 +74,7 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
     }
 
     /// Resets every built-in and re-adds any that were deleted. User templates are kept.
-    mutating func restoreBuiltIns() {
+    public mutating func restoreBuiltIns() {
         for shipped in Self.builtIns {
             if let i = templates.firstIndex(where: { $0.builtInID == shipped.builtInID }) {
                 templates[i].name = shipped.name
@@ -80,7 +87,7 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
         if selected == nil { selectedID = templates.first?.id }
     }
 
-    func isModified(_ t: PromptTemplate) -> Bool {
+    public func isModified(_ t: PromptTemplate) -> Bool {
         guard let bid = t.builtInID, let shipped = Self.builtIns.first(where: { $0.builtInID == bid }) else { return false }
         return shipped.name != t.name || shipped.instruction != t.instruction
     }
@@ -96,7 +103,7 @@ struct TemplateLibrary: Codable, Hashable, Sendable {
 
 extension TemplateLibrary {
     /// The ten shipped templates (D70). IDs are fixed so built-ins survive renames and app updates.
-    static let builtIns: [PromptTemplate] = [
+    public static let builtIns: [PromptTemplate] = [
         b("readability", "Teleprompter readability", """
         Make this script easy to read aloud from a teleprompter. Use short sentences and plain, \
         conversational words. Break long sentences at natural breath points. Replace hard-to-say \

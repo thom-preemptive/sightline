@@ -11,7 +11,12 @@ xcodegen generate   # after adding/removing files or editing project.yml
 xcodebuild -project Sightline.xcodeproj -scheme Sightline -destination 'platform=macOS' -derivedDataPath build test
 ```
 
-The `.xcodeproj` is generated and gitignored; `project.yml` is the source of truth.
+The `.xcodeproj` is generated and gitignored; `project.yml` is the source of truth. The scheme's tests include the core package's tests.
+
+## Layout (D71)
+
+- `Packages/SightlineCore/`: platform-neutral core shared with the planned iOS app. No AppKit/UIKit imports; anything the app uses must be `public`. Test it alone with `cd Packages/SightlineCore && swift test`.
+- `Sightline/`: the macOS app (AppKit editor, prompter panel, hotkeys, Sparkle).
 
 ## Rules
 

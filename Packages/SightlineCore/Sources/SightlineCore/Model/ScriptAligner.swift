@@ -2,27 +2,27 @@
 import Foundation
 
 /// Matches recently spoken words to the script to find where the presenter is (D5).
-struct ScriptAligner: Sendable {
-    struct Match: Equatable, Sendable {
+public struct ScriptAligner: Sendable {
+    public struct Match: Equatable, Sendable {
         /// Index of the next word to be read.
-        let nextIndex: Int
+        public let nextIndex: Int
         /// 0…1 share of the spoken tail that matched.
-        let confidence: Double
+        public let confidence: Double
     }
 
-    let words: [String]
-    var tailLength = 6
-    var lookBehind = 12
-    var lookAhead = 60
-    var minConfidence = 0.5
+    public let words: [String]
+    public var tailLength = 6
+    public var lookBehind = 12
+    public var lookAhead = 60
+    public var minConfidence = 0.5
 
-    init(script: Script) { words = script.words.map(\.normalized) }
-    init(words: [String]) { self.words = words.map(Script.normalize) }
+    public init(script: Script) { words = script.words.map(\.normalized) }
+    public init(words: [String]) { self.words = words.map(Script.normalize) }
 
     /// - Parameters:
     ///   - spoken: recent recognized words (already normalized or raw), oldest first.
     ///   - position: current best guess of the next word index.
-    func align(spoken: [String], near position: Int) -> Match? {
+    public func align(spoken: [String], near position: Int) -> Match? {
         let tail = Array(spoken.map(Script.normalize).filter { !$0.isEmpty }.suffix(tailLength))
         guard !tail.isEmpty, !words.isEmpty else { return nil }
         // A single spoken word is too ambiguous unless it's long.
@@ -69,7 +69,7 @@ struct ScriptAligner: Sendable {
     private func weight(_ i: Int, of n: Int) -> Double { 0.5 + Double(i + 1) / Double(n) }
 
     /// 1 for equal, partial for near-equal (recognizer spelling drift), else 0.
-    func similarity(_ a: String, _ b: String) -> Double {
+    public func similarity(_ a: String, _ b: String) -> Double {
         if a == b { return 1 }
         guard a.count >= 4, b.count >= 4 else { return 0 }
         if a.hasPrefix(b) || b.hasPrefix(a) { return 0.8 }
@@ -80,7 +80,7 @@ struct ScriptAligner: Sendable {
 
     /// Optimal string alignment distance (Levenshtein + adjacent transpositions,
     /// which recognizers and typists both produce: "reveiw").
-    static func editDistance(_ a: String, _ b: String) -> Int {
+    public static func editDistance(_ a: String, _ b: String) -> Int {
         let a = Array(a), b = Array(b)
         if a.isEmpty { return b.count }
         if b.isEmpty { return a.count }

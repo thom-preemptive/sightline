@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.6 · 2026-12-03
+Version 0.7 · 2026-12-03
 
 ## Requirements (from kickoff)
 
@@ -93,6 +93,7 @@ Version 0.6 · 2026-12-03
 | D68 | AI privacy | Script text goes to a cloud provider only when the user presses an AI action, only to the provider they configured, after a one-time per-provider notice. Apple Intelligence and local endpoints stay on the machine. Telemetry never includes AI prompts, script text or responses. Amends the D31 "script text never leaves the device" rule for this explicit, user-initiated case. |
 | D69 | AI workflow | Provider, keys and prompt templates are configured in **Settings → AI**. The editor has an **AI side panel**: pick a template, add an optional one-off instruction, then **Improve Selection** or **Improve Whole Script**. Results show as before/after with **Accept / Reject**; Accept is undoable (⌘Z). Nothing is overwritten automatically. |
 | D70 | Prompt templates | Ten built-ins: Teleprompter readability (default), Business presentation, Sales call, Keynote / conference talk, Investor pitch, Video / YouTube, Webinar / training, Internal all-hands / announcement, Press statement / crisis communication, Tighten to time. All preserve Markdown and stage directions and optimize for speaking aloud. Templates can be edited, duplicated, deleted and added; built-ins can be reset. The selected template is the instruction sent to the model. |
+| D71 | Shared core for iOS | One repo, no fork. Platform-neutral code (script model, RSVP/PRISM chunking, playback engine, pacer, settings, hotkey binding data, voice pacing, AI assist, telemetry) lives in the local Swift package `Packages/SightlineCore`, which builds for macOS and iOS and imports no AppKit or UIKit. Each app target keeps its own UI, windowing, input and update mechanism. CI builds the core for iOS to keep it that way. |
 
 ### Pending inputs
 

@@ -10,10 +10,10 @@ import Aptabase
 
 /// A telemetry property value. Deliberately limited to scalars so no free text
 /// (script words, file names) can slip in by accident (D31).
-enum TelemetryValue: Codable, Hashable, Sendable, CustomStringConvertible {
+public enum TelemetryValue: Codable, Hashable, Sendable, CustomStringConvertible {
     case int(Int), double(Double), bool(Bool), label(String)
 
-    var description: String {
+    public var description: String {
         switch self {
         case .int(let v): "\(v)"
         case .double(let v): String(format: "%.3f", v)
@@ -24,18 +24,18 @@ enum TelemetryValue: Codable, Hashable, Sendable, CustomStringConvertible {
 }
 
 /// Swappable backend: forks can point this at their own server or compile it out (D32).
-protocol TelemetryBackend: Sendable {
+public protocol TelemetryBackend: Sendable {
     func send(_ name: String, _ props: [String: TelemetryValue])
 }
 
-struct NoopTelemetryBackend: TelemetryBackend {
-    func send(_ name: String, _ props: [String: TelemetryValue]) {}
+public struct NoopTelemetryBackend: TelemetryBackend {
+    public func send(_ name: String, _ props: [String: TelemetryValue]) {}
 }
 
 #if !SIGHTLINE_NO_TELEMETRY
 /// Aptabase (MIT SDK, AGPL self-hostable server).
-struct AptabaseBackend: TelemetryBackend {
-    init(appKey: String, host: String?) {
+public struct AptabaseBackend: TelemetryBackend {
+    public init(appKey: String, host: String?) {
         if let host, !host.isEmpty {
             Aptabase.shared.initialize(appKey: appKey, with: InitOptions(host: host))
         } else {
@@ -43,7 +43,7 @@ struct AptabaseBackend: TelemetryBackend {
         }
     }
 
-    func send(_ name: String, _ props: [String: TelemetryValue]) {
+    public func send(_ name: String, _ props: [String: TelemetryValue]) {
         var p: [String: Value] = [:]
         for (k, v) in props {
             switch v {
@@ -60,22 +60,22 @@ struct AptabaseBackend: TelemetryBackend {
 
 /// Opt-in telemetry with an inspectable log (D30). Nothing is sent before consent.
 @MainActor @Observable
-final class TelemetryCenter {
-    enum Consent: String, Codable { case undecided, granted, denied }
+public final class TelemetryCenter {
+    public enum Consent: String, Codable { case undecided, granted, denied }
 
-    struct SentEvent: Codable, Identifiable, Hashable {
-        var id = UUID()
-        var date: Date
-        var name: String
-        var props: [String: TelemetryValue]
+    public struct SentEvent: Codable, Identifiable, Hashable {
+        public var id = UUID()
+        public var date: Date
+        public var name: String
+        public var props: [String: TelemetryValue]
     }
 
-    private(set) var consent: Consent { didSet { defaults.set(consent.rawValue, forKey: Keys.consent) } }
-    private(set) var log: [SentEvent] = []
-    private(set) var installID: String
+    public private(set) var consent: Consent { didSet { defaults.set(consent.rawValue, forKey: Keys.consent) } }
+    public private(set) var log: [SentEvent] = []
+    public private(set) var installID: String
 
     /// True when this build has a backend configured (an Aptabase app key in Info.plist).
-    let isAvailable: Bool
+    public let isAvailable: Bool
 
     @ObservationIgnored private var backend: TelemetryBackend = NoopTelemetryBackend()
     @ObservationIgnored private let defaults: UserDefaults
@@ -87,7 +87,7 @@ final class TelemetryCenter {
     }
     private static let logLimit = 500
 
-    init(defaults: UserDefaults = .standard, bundle: Bundle = .main) {
+    public init(defaults: UserDefaults = .standard, bundle: Bundle = .main) {
         self.defaults = defaults
         consent = Consent(rawValue: defaults.string(forKey: Keys.consent) ?? "") ?? .undecided
         installID = defaults.string(forKey: Keys.install) ?? UUID().uuidString
@@ -104,23 +104,23 @@ final class TelemetryCenter {
         if consent == .granted { activate(bundle: bundle) }
     }
 
-    func setConsent(_ granted: Bool) {
+    public func setConsent(_ granted: Bool) {
         consent = granted ? .granted : .denied
         if granted { activate(bundle: .main) } else { deactivate() }
     }
 
-    func resetInstallID() {
+    public func resetInstallID() {
         installID = UUID().uuidString
         defaults.set(installID, forKey: Keys.install)
     }
 
-    func clearLog() {
+    public func clearLog() {
         log = []
         defaults.removeObject(forKey: Keys.log)
     }
 
     /// Record an event. Dropped unless the user opted in.
-    func track(_ name: String, _ props: [String: TelemetryValue] = [:]) {
+    public func track(_ name: String, _ props: [String: TelemetryValue] = [:]) {
         guard consent == .granted, isAvailable else { return }
         var p = props
         p["install"] = .label(installID)
@@ -160,12 +160,12 @@ final class TelemetryCenter {
 #if canImport(MetricKit)
 /// Forwards crash/hang counts from Apple's on-device MetricKit diagnostics. Only counts and
 /// exception types are sent, never call stacks or anything that could carry user content.
-final class MetricsSubscriber: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {
+public final class MetricsSubscriber: NSObject, MXMetricManagerSubscriber, @unchecked Sendable {
     private let emit: @Sendable (String, [String: TelemetryValue]) -> Void
 
-    init(emit: @escaping @Sendable (String, [String: TelemetryValue]) -> Void) { self.emit = emit }
+    public init(emit: @escaping @Sendable (String, [String: TelemetryValue]) -> Void) { self.emit = emit }
 
-    func didReceive(_ payloads: [MXDiagnosticPayload]) {
+    public func didReceive(_ payloads: [MXDiagnosticPayload]) {
         for p in payloads {
             let crashes = p.crashDiagnostics ?? []
             let hangs = p.hangDiagnostics ?? []

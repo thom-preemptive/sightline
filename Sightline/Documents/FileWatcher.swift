@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import SightlineCore
 import Foundation
 
 /// Watches a file for external edits (D19). Editors often save atomically by replacing
