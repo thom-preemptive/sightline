@@ -2,6 +2,7 @@
 import Foundation
 import Testing
 @testable import Sightline
+import SightlineCore
 
 @MainActor
 struct DocumentTests {

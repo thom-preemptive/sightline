@@ -23,3 +23,9 @@ jobs:
           xcodebuild -project Sightline.xcodeproj -scheme Sightline \
             -destination 'platform=macOS' -derivedDataPath build \
             CODE_SIGN_IDENTITY=- test
+      # Keeps the shared core free of AppKit so the iOS app can use it.
+      - name: Build SightlineCore for iOS
+        working-directory: Packages/SightlineCore
+        run: |
+          xcodebuild -scheme SightlineCore -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ../../build-ios build

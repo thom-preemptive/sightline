@@ -7,28 +7,30 @@ import Speech
 /// Microphone → voice activity + on-device speech recognition → script position (D5).
 /// Audio is processed in memory on this Mac only; nothing is recorded or uploaded.
 @MainActor @Observable
-final class VoiceEngine {
-    enum Status: Equatable {
+public final class VoiceEngine {
+    public enum Status: Equatable {
         case off
         case starting(String)
         case listening
         case failed(String)
     }
 
-    private(set) var status: Status = .off
+    public private(set) var status: Status = .off
     /// Smoothed input level 0…1 for the meter.
-    private(set) var level: Double = 0
-    private(set) var isSpeaking = false
+    public private(set) var level: Double = 0
+    public private(set) var isSpeaking = false
     /// Last few recognized words (for display/debug only; never persisted or sent).
-    private(set) var recentWords: [String] = []
-    private(set) var signal = VoiceSignal()
-    private(set) var recognitionEnabled = false
+    public private(set) var recentWords: [String] = []
+    public private(set) var signal = VoiceSignal()
+    public private(set) var recognitionEnabled = false
 
     /// Called on the main actor whenever `signal` changes.
-    @ObservationIgnored var onSignal: ((VoiceSignal) -> Void)?
+    public init() {}
+
+    @ObservationIgnored public var onSignal: ((VoiceSignal) -> Void)?
     /// Current display position, used to bias alignment toward where the reader is.
-    @ObservationIgnored var positionProvider: () -> Int = { 0 }
-    @ObservationIgnored var aligner = ScriptAligner(words: [])
+    @ObservationIgnored public var positionProvider: () -> Int = { 0 }
+    @ObservationIgnored public var aligner = ScriptAligner(words: [])
 
     @ObservationIgnored private var audioEngine: AVAudioEngine?
     @ObservationIgnored private var pipe: AudioPipe?
@@ -38,20 +40,20 @@ final class VoiceEngine {
     @ObservationIgnored private var noiseFloor: Double = 0.01
     @ObservationIgnored private var audioStart: CFTimeInterval?
     /// Recognition latency samples (seconds from speech to result), for telemetry (D31).
-    @ObservationIgnored private(set) var latencySamples: [Double] = []
+    @ObservationIgnored public private(set) var latencySamples: [Double] = []
 
     /// Mean latency since the last call, then reset.
-    func drainMeanLatency() -> Double? {
+    public func drainMeanLatency() -> Double? {
         defer { latencySamples = [] }
         return latencySamples.isEmpty ? nil : latencySamples.reduce(0, +) / Double(latencySamples.count)
     }
 
-    var isRunning: Bool { audioEngine != nil }
+    public var isRunning: Bool { audioEngine != nil }
 
-    func updateScript(_ script: Script) { aligner = ScriptAligner(script: script) }
+    public func updateScript(_ script: Script) { aligner = ScriptAligner(script: script) }
 
     /// Start listening. `recognize` = speech-follow; false = voice-activity only.
-    func start(recognize: Bool, localeID: String?) async {
+    public func start(recognize: Bool, localeID: String?) async {
         stop()
         status = .starting("Requesting microphone access…")
         guard await AVAudioApplication.requestRecordPermission() else {
@@ -136,7 +138,7 @@ final class VoiceEngine {
         if case .failed = status {} else { status = .listening }
     }
 
-    func stop() {
+    public func stop() {
         audioEngine?.inputNode.removeTap(onBus: 0)
         audioEngine?.stop()
         audioEngine = nil
@@ -158,7 +160,7 @@ final class VoiceEngine {
     }
 
     /// Forget alignment (e.g. after a manual seek or document switch).
-    func resetAlignment() {
+    public func resetAlignment() {
         finalized = []
         signal.spokenIndex = nil
         signal.lastAlignment = nil

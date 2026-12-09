@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import SightlineCore
 import SwiftUI
 
 /// Settings → AI (D67–D70): provider, keys (Keychain only) and the prompt template library.

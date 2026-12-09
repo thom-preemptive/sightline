@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
+import SightlineCore
 import AppKit
 import Observation
 import UniformTypeIdentifiers

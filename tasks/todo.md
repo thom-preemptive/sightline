@@ -102,3 +102,10 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Editor AI side panel: template, instruction, Improve Selection / Whole Script, before/after, Accept (undoable) / Reject
 - [x] Verify: build, 64 tests, offscreen renders of the AI panel and Settings → AI
 - [ ] Live check (needs the user's running instance closed): PRISM slide, ⌃⌥P cycle, a real AI rewrite + ⌘Z
+
+## M12 — iOS app (D71)
+- [x] Step 1: extract `SightlineCore` local package (model, engine, settings, voice, AI, telemetry); Mac app unchanged; 65 tests pass; core builds for iOS Simulator; CI builds core for iOS
+- [ ] Step 2: move shared SwiftUI prompter views into core (replace NSFont measuring in PRISM with a cross-platform approach); put document storage behind a protocol
+- [ ] Step 3: `SightlineMobile` iOS target: document list (Files/iCloud), editor, full-screen prompter with mirror, voice pacing (AVAudioSession), Bluetooth remote keys
+- [ ] Step 4: iOS CI job building and testing the app target
+- [ ] Step 5: App Store provisioning, TestFlight
