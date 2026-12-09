@@ -152,23 +152,13 @@ private struct ScrollStrip: NSViewRepresentable {
             if host.frame.origin.y != y { host.setFrameOrigin(NSPoint(x: host.frame.origin.x, y: y)) }
         }
 
-        /// Y of a fractional word position: interpolated through its block's height.
         private func yOffset(for position: Double) -> CGFloat {
             guard let engine else { return 0 }
-            let script = engine.script
-            guard let bi = script.blockIndex(containing: Int(position)) else {
-                return blockFrames.values.map(\.maxY).max() ?? 0
-            }
-            let block = script.blocks[bi]
-            guard let frame = blockFrames[block.id], let range = block.wordRange else { return 0 }
-            let frac = min(1, max(0, (position - Double(range.lowerBound)) / Double(range.count)))
-            let lineHeight = fontSize * 1.25
-            return frame.minY + lineHeight / 2 + CGFloat(frac) * max(0, frame.height - lineHeight)
+            return ScrollGeometry.yOffset(for: position, script: engine.script, blockFrames: blockFrames, fontSize: fontSize)
         }
     }
 }
 
-/// The laid-out script. Re-renders only when the script, size or current word changes.
 // MARK: - Chrome
 
 /// Borderless panels get no resize edges, so draw our own while paused (D2).

@@ -57,9 +57,21 @@ public final class VoiceEngine {
         stop()
         status = .starting("Requesting microphone access…")
         guard await AVAudioApplication.requestRecordPermission() else {
-            status = .failed("Microphone access denied. Enable Sightline in System Settings › Privacy & Security › Microphone.")
+            status = .failed(Self.micDeniedMessage)
             return
         }
+        #if os(iOS)
+        do {
+            // Measurement mode keeps the system's voice processing off the level and recognition input;
+            // mixWithOthers lets a video app record at the same time.
+            let session = AVAudioSession.sharedInstance()
+            try session.setCategory(.playAndRecord, mode: .measurement, options: [.mixWithOthers, .allowBluetoothHFP, .defaultToSpeaker])
+            try session.setActive(true)
+        } catch {
+            status = .failed("Couldn't start the audio session (\(error.localizedDescription)).")
+            return
+        }
+        #endif
 
         var transcriber: SpeechTranscriber?
         var analyzerFormat: AVAudioFormat?
@@ -138,7 +150,16 @@ public final class VoiceEngine {
         if case .failed = status {} else { status = .listening }
     }
 
+    #if os(iOS)
+    static let micDeniedMessage = "Microphone access denied. Enable it in Settings › Sightline."
+    #else
+    static let micDeniedMessage = "Microphone access denied. Enable Sightline in System Settings › Privacy & Security › Microphone."
+    #endif
+
     public func stop() {
+        #if os(iOS)
+        if audioEngine != nil { try? AVAudioSession.sharedInstance().setActive(false, options: .notifyOthersOnDeactivation) }
+        #endif
         audioEngine?.inputNode.removeTap(onBus: 0)
         audioEngine?.stop()
         audioEngine = nil
