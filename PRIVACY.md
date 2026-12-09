@@ -29,7 +29,7 @@ Every event sent is listed in Settings → Privacy → Sent Events.
 
 ## Where telemetry goes
 
-Events are sent to [Aptabase](https://aptabase.com), an open-source, privacy-focused analytics service (server licensed AGPL-3.0, self-hostable). The integration sits behind a `Telemetry` protocol in the source, so builds from forks can send to their own Aptabase instance or remove telemetry at compile time.
+Events are sent to [Aptabase](https://aptabase.com) (hosted in the United States), an open-source, privacy-focused analytics service (server licensed AGPL-3.0, self-hostable). The integration sits behind a `Telemetry` protocol in the source, so builds from forks can send to their own Aptabase instance or remove telemetry at compile time.
 
 ## Questions
 

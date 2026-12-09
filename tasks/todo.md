@@ -62,11 +62,12 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Pedal keys while frontmost (not in text fields); optional global PageUp/PageDown
 - [ ] Test with a physical Bluetooth clicker
 
-## M8 — Telemetry (D30–D32) ✅ (needs Aptabase app key)
+## M8 — Telemetry (D30–D32) ✅
 - [x] `TelemetryBackend` protocol, no-op default, `SIGHTLINE_NO_TELEMETRY` compile flag
 - [x] Aptabase backend (key from build setting `SIGHTLINE_APTABASE_APP_KEY`); MetricKit crash/hang counts; opt-in sheet; sent-events log; resettable install ID
 - [x] Events: app_launched, session_started/ended (tracking share, sync losses, resync jumps, frame-drop share), mode_switched, diagnostics
-- [ ] Create Aptabase app, add key as CI secret / local xcconfig
+- [x] Aptabase app created (US region); key in CI secret APTABASE_APP_KEY
+- [ ] Verify one opted-in event reaches the Aptabase dashboard (Thom)
 - [ ] Proxy check: zero requests before consent
 
 ## M9 — Release pipeline (D21, D23, D24)

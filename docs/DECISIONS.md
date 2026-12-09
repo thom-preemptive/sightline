@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.8 · 2026-12-05
+Version 0.9 · 2026-12-09
 
 ## Requirements (from kickoff)
 
@@ -67,7 +67,7 @@ Version 0.8 · 2026-12-05
 |---|-------|----------|
 | D30 | Telemetry consent | Opt-in (default off) via plain-language first-run prompt; Settings toggle; inspectable "what's been sent" log; single kill switch. |
 | D31 | Telemetry scope | Anonymous only: app/OS version, modes and features used, session length, speech-follow tracking quality (lost-sync rate, latency, VAD fallbacks), launch time, scroll frame drops, crashes. Never audio, transcripts, script text, file names or paths. Resettable random install ID. |
-| D32 | Telemetry stack | Aptabase (MIT Swift SDK, AGPL self-hostable server; start on their cloud) + Apple MetricKit for crash/perf, forwarded only when opted in. Behind a `Telemetry` protocol so forks can repoint or compile it out. |
+| D32 | Telemetry stack | Aptabase (MIT Swift SDK, AGPL self-hostable server; start on their cloud, US region; app key in the `APTABASE_APP_KEY` CI secret, never committed) + Apple MetricKit for crash/perf, forwarded only when opted in. Behind a `Telemetry` protocol so forks can repoint or compile it out. |
 | D33 | CLA | Lightweight CLA enforced by CLA Assistant bot, preserving the right to relicense/dual-license (e.g. a future App Store build). |
 | D34 | Repo name | GitHub repo `thom-preemptive/sightline`; local folder renamed `~/dev/teleprompter` → `~/dev/sightline`. "Teleprompter" kept as README keyword and repo topic. |
 | D35 | README | Hero: webcam dot with one word below it, ORP letter in red; tagline along the lines of "Look them in the eye. Read every word."; animated SVG of scroll morphing into RSVP, generated from the app's own renderer; "eyes stay on the lens" diagram; privacy/telemetry promise block; one-line Homebrew install. |
@@ -94,7 +94,6 @@ Version 0.8 · 2026-12-05
 
 ### Pending inputs
 
-- Aptabase app key (create app at aptabase.com or self-host) — unblocks telemetry delivery (D32).
 
 Environment facts (2026-12-02): macOS 27.2.1, Xcode 27.2, GitHub CLI signed in as `thom-preemptive`, no code-signing identities in keychain.
 
