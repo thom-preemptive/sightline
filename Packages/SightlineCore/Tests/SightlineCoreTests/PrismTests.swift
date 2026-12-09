@@ -70,3 +70,30 @@ struct PrismEngineTests {
         #expect(DisplayMode.prism.next == .scroll)
     }
 }
+
+struct PrismLayoutTests {
+    let script = Script.parse("alpha bravo charlie")
+
+    /// Fixed-width measure: 10 points per character, including the space.
+    func measure(_ s: String) -> CGFloat { CGFloat(s.count) * 10 }
+
+    @Test func currentWordPivotSitsOnCenterAndNeighboursAreSpaced() {
+        let window = PrismWindow(previous: 0, current: 1, next: 2)
+        let slots = PrismView.layout(window: window, words: script.words, centerX: 500, width: measure)
+        let cur = slots.first { $0.role == .current }!
+        let orp = ORP.characterIndex(in: "bravo")!
+        let start = cur.midX - 25                    // "bravo" is 50 wide
+        #expect(start + CGFloat(orp) * 10 + 5 == 500) // pivot letter's center on centerX
+        let prev = slots.first { $0.role == .previous }!
+        let next = slots.first { $0.role == .next }!
+        #expect(prev.midX == start - 10 - 25)        // gap one space, "alpha" 50 wide
+        #expect(next.midX == start + 50 + 10 + 35)   // "charlie" 70 wide
+    }
+
+    @Test func coreTextMeasuresRealText() {
+        let font = TextMeasure.semiboldSystemFont(size: 40)
+        let a = TextMeasure.width(of: "Sightline", font: font)
+        #expect(a > 100 && a < 300)
+        #expect(TextMeasure.width(of: "Sightline Sightline", font: font) > a * 2)
+    }
+}
