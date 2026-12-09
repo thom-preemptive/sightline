@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.6 · 2026-12-03
+Version 0.9 · 2026-12-09
 
 ## Requirements (from kickoff)
 
@@ -81,6 +81,16 @@ Version 0.6 · 2026-12-03
 | D38 | Phrase ORP | In phrase mode the fixation letter is the ORP rule applied to the whole phrase, snapped to the nearest letter. |
 | D39 | Pedal keys | PageUp/PageDown/arrows step paragraph (Scroll) or phrase (RSVP) while Sightline is frontmost and no text field has focus; global capture of PageUp/PageDown is opt-in. |
 | D40 | Telemetry key | Aptabase app key is a build setting (`SIGHTLINE_APTABASE_APP_KEY`), empty by default; builds without it cannot send anything. |
+
+### Spec reconciliation (2026-12-05)
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D41 | Voice-following | Shipped in the macOS build (D5, D6, D17, D36). The requirements record it as shipped, no longer an open control. |
+| D42 | Stage directions | Bracket cues are the canonical delivery-direction syntax. HTML-comment stage directions (D11) stay valid input: the parser reads any stage direction already in a script and normalizes it to a cue or director note, and never speaks or drops one (#67). Exact HTML-comment mapping is open. |
+| D43 | Import picker | On import the writer picks how a script is read: Auto-detect (default), Broadcast conventions, SSML, Audio tags (ElevenLabs) or Audio tags (Google). A chosen profile skips detection; Auto-detect shows its guess for one-tap correction (#44, #45). |
+| D44 | HTML-comment stage directions | Confirmed mapping for D42: a comment whose content matches the cue vocabulary becomes a cue; any other comment becomes a director note (hidden by default). Never spoken or dropped (#67). Whether comments stay valid for authors long term is open. |
+| D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue. Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
 
 ### Round 5: PRISM, placement cycle, AI assist (2026-12-03)
 
