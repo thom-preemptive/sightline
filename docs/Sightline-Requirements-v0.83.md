@@ -6,7 +6,7 @@ Dec 5, 2026 · @Thom Kozik
 
 Sightline is a teleprompter app for desktop and mobile with three display modes and a Markdown script format that carries delivery cues (tone, stress, pauses) alongside the words.
 
-  - **Version: 0.82,** adds AI coaching (section 8A): a pacing report after every run, recorded rehearsals with a take review, a script review, and progress across takes. Status: desktop and mobile prototypes exist.
+  - **Version: 0.83,** adds AI coaching (section 8A): a pacing report after every run, recorded rehearsals with a take review, a script review, and progress across takes. Status: desktop and mobile prototypes exist.
   - **Platforms:** macOS desktop, iOS (iPhone and tablet).
   - **Audience:** anyone who reads from a prompter: news and broadcast talent, presenters, video creators, executives, voice-over artists.
   - **Core differentiator:** presenter sees how to say the next word, not just which word. Standard prompters show words only.
@@ -25,6 +25,7 @@ Sightline is a teleprompter app for desktop and mobile with three display modes 
 |  |  |  |
 | :-: | :-: | :-: |
 | Version | Date | Change |
+| 0.83 | 2026-12-09 | Named the coaching recording action Record Take, independent of the Rehearse preset; works with any preset (D62). Closed the naming open item. |
 | 0.82 | 2026-12-05 | Added AI coaching (section 8A, D59–D63): pacing report after every run, recorded rehearsal with gaze and a take review, script review with likely audience questions, progress across takes. Nothing is shown in the prompter during a take. Updated section 10. |
 | 0.81 | 2026-12-05 | The rise and fall arrows ↗ and ↘ are display only; a writer does not type them (D58). Updated section 3. |
 | 0.80 | 2026-12-05 | A rise or fall mark applies to the word that follows it (D57). Updated section 3. |
@@ -354,7 +355,7 @@ Sightline already hears the reader on device and aligns every spoken word to the
 **Build order** (D60). Four parts, each useful alone; each later part reuses the earlier ones.
 
 1.  **Pacing report** (every run). #75
-2.  **Rehearse recording and take review.** #76
+2.  **Record Take and take review.** #76
 3.  **Script review.** #77
 4.  **Progress across takes.** #78
 
@@ -366,10 +367,10 @@ Sightline already hears the reader on device and aligns every spoken word to the
   - A short coaching summary (two or three notes) written on device.
   - Takes appear in a list per script; nothing pops up after a live run.
 
-**2. Rehearse recording and take review** (D62)
+**2. Record Take and take review** (D62)
 
-  - A Rehearse action, separate from Play, records video and gaze in addition to the pacing data, and opens the take review when it ends.
-  - Gaze is recorded only in rehearsals. On iOS the camera can belong to one app at a time, so live gaze is not possible there. Live gaze on macOS (where apps can share the camera) is deferred and would be opt-in.
+  - A Record Take action, separate from Play, records video and gaze in addition to the pacing data, and opens the take review when it ends.
+  - Gaze is recorded only in recorded takes. Record Take works with any preset, so a take can be practiced exactly as it will be delivered; it is independent of the Rehearse preset (section 6). On iOS the camera can belong to one app at a time, so live gaze is not possible there. Live gaze on macOS (where apps can share the camera) is deferred and would be opt-in.
   - A short calibration at the start (look at the lens, then each end of the strip) so gaze is measured as an angle, not guessed.
   - Gaze measures two things: **looking away** (each glance off the lens and strip: duration and the script line it happened on) and **reading sweep** (horizontal eye travel per line). A large sweep is reported with its likely cause and a fix, for example a narrower line width or PRISM, which the writer can apply in one step.
   - Video is for review, not publishing: modest quality, stored on device, a bounded number of takes kept per script; a take can be pinned to keep it.
@@ -423,7 +424,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 | :-: | :-: |
 | Stage | Scope |
 | v1 | Three display modes, parser (sections 3 to 5), cue and mark toggles per mode, glossary with acronym handling (section 7), style profile schema with four built-in profiles for input parsing and auto-detect (section 3A), profile file import with schema validation and template preview, duplicate-and-edit profile editor (form, raw JSON view, test pane), built-in sample script (section 11), existing stage directions read on ingest (section 3), one default interpretation of conventions |
-| Next | AI coaching parts 1 to 3 in order: pacing report, Rehearse recording with take review, script review (section 8A); AI delivery-marks pass (section 8) with output style selection and versioned output files, Rehearse and Live presets, iCloud sync of library, presets and profiles (section 9) |
+| Next | AI coaching parts 1 to 3 in order: pacing report, Record Take with take review, script review (section 8A); AI delivery-marks pass (section 8) with output style selection and versioned output files, Rehearse and Live presets, iCloud sync of library, presets and profiles (section 9) |
 | Post-v1 | AI coaching progress across takes and memorize mode (section 8A), live gaze on macOS (opt-in), security scan for prompt injection on profile import, profile export as a single file, published profile library with versioned profiles and signed publishers, AI-drafted profiles from vendor docs, export to any profile format without the AI pass, house-style presets as custom broadcast profiles, curly-brace cue alias |
 
 **Open items**
@@ -438,7 +439,7 @@ v1 ships the parser, the cue and mark toggles, and the glossary; the AI pass, pr
 
 <!-- end list -->
 
-  - ☐ AI coaching: the Rehearse preset (section 6) and the Rehearse recording action (section 8A) share a name; decide whether recording is part of the preset or named differently.
+  - ☑ AI coaching naming: the recording action is called Record Take and is independent of the Rehearse preset (D62, 2026-12-09).
   - ☐ AI coaching: whether on-device transcription keeps filler words ("um", "uh"); if not, filler detection needs separate audio analysis or is dropped (#80).
   - ☐ AI coaching: where the target length and target speed come from (script front matter, settings, or the first take).
   - ☐ AI coaching: how many takes are kept per script, and whether takes sync (video is large; the default is device only).

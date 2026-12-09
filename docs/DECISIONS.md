@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.22 · 2026-12-05
+Version 0.23 · 2026-12-09
 
 ## Requirements (from kickoff)
 
@@ -110,9 +110,9 @@ Version 0.22 · 2026-12-05
 | # | Topic | Decision |
 |---|-------|----------|
 | D59 | No live coaching | Nothing coaching-related is shown in the prompter during a take: no nudges, warnings or indicators. Coaching happens before a take (script review) and after it (reports). Live nudges were considered and rejected as confusing. |
-| D60 | Coaching build order | Four parts, built in order: (1) pacing report on every run, (2) Rehearse recording with video, gaze and the take review, (3) script review, (4) progress across takes. Each part is designed before it is built. |
+| D60 | Coaching build order | Four parts, built in order: (1) pacing report on every run, (2) Record Take with video, gaze and the take review, (3) script review, (4) progress across takes. Each part is designed before it is built. |
 | D61 | Pacing on every run | Every run records pacing data from the microphone already used for voice pacing (aligned word times, pauses, skips, ad-libs, stumbles, level; never audio), on device, with a setting to turn it off. Reports wait in a per-script takes list; nothing pops up after a live run. |
-| D62 | Rehearse and take review | A Rehearse action records video and gaze as well, on device, for review only (not publishing). Gaze is rehearsal-only (iOS cameras are single-app; live gaze on macOS deferred, opt-in). Gaze measures glances away and reading sweep after a short calibration. The take review shows the video with the prompter strip replayed over it from recorded positions, a pace-colored timeline with clickable markers, and the marked script below. |
+| D62 | Record Take and take review | A Record Take action (independent of the Rehearse preset; works with any preset, renamed 2026-12-09) records video and gaze as well, on device, for review only (not publishing). Gaze is rehearsal-only (iOS cameras are single-app; live gaze on macOS deferred, opt-in). Gaze measures glances away and reading sweep after a short calibration. The take review shows the video with the prompter strip replayed over it from recorded positions, a pace-colored timeline with clickable markers, and the marked script below. |
 | D63 | Script review | Writer-initiated review before a take using the configured AI provider: flags hard-to-say lines and long sentences, suggests breath and emphasis marks for acceptance, and optionally drafts likely audience questions. It flags; it does not rewrite. |
 
 ### Pending inputs
