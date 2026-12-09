@@ -3,7 +3,7 @@ import Foundation
 import Observation
 import QuartzCore
 
-/// Owns the reading position and advances it in Scroll or RSVP mode.
+/// Owns the reading position and advances it in Scroll, RSVP or PRISM mode.
 @MainActor @Observable
 final class PlaybackEngine {
     private(set) var script: Script = .empty
@@ -49,9 +49,6 @@ final class PlaybackEngine {
 
     var mode: DisplayMode { settings.s.mode }
     var currentChunk: RSVPChunk? { chunks.indices.contains(chunkIndex) ? chunks[chunkIndex] : nil }
-    var nextChunk: RSVPChunk? {
-        chunks[min(chunks.count, chunkIndex + 1)...].first { !$0.isBeat }
-    }
     var wordIndex: Int { min(max(0, currentWord), max(0, script.wordCount - 1)) }
     var progress: Double { script.wordCount == 0 ? 0 : Double(currentWord) / Double(script.wordCount) }
 
@@ -66,7 +63,9 @@ final class PlaybackEngine {
     }
 
     func rebuildChunks() {
-        chunks = RSVPChunker.chunks(for: script, maxWords: settings.s.rsvpMaxWords, timing: settings.s.rsvpTiming)
+        // PRISM always centers one word (D65).
+        let maxWords = mode == .prism ? 1 : settings.s.rsvpMaxWords
+        chunks = RSVPChunker.chunks(for: script, maxWords: maxWords, timing: settings.s.rsvpTiming)
         syncChunkToPosition()
     }
 
@@ -100,13 +99,16 @@ final class PlaybackEngine {
 
     func setMode(_ m: DisplayMode) {
         guard m != settings.s.mode else { return }
-        if m == .rsvp { syncChunkToPosition() } else if let c = currentChunk { position = Double(c.wordRange.lowerBound) }
+        // Shared word index (D13): leave serial modes at the start of the chunk on screen.
+        let anchor = mode.isSerial ? (currentChunk?.wordRange.lowerBound ?? Int(position)) : Int(position)
         settings.s.mode = m
+        position = Double(anchor)
+        if m.isSerial { rebuildChunks() }
     }
 
-    /// Pedal / hotkey step: next or previous block (Scroll) or chunk (RSVP).
+    /// Pedal / hotkey step: next or previous block (Scroll) or chunk (RSVP, PRISM).
     func step(_ direction: Int) {
-        if mode == .rsvp {
+        if mode.isSerial {
             var i = chunkIndex + direction
             while chunks.indices.contains(i), chunks[i].isBeat { i += direction }
             guard chunks.indices.contains(i) else { return }
@@ -169,7 +171,7 @@ final class PlaybackEngine {
         switch mode {
         case .scroll:
             position += wps * dt
-        case .rsvp:
+        case .rsvp, .prism:
             guard let c = currentChunk else { break }
             chunkElapsed += dt * f
             if chunkElapsed >= c.seconds(wpm: settings.s.wpm) {

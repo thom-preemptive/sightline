@@ -1,6 +1,6 @@
 # Teleprompter — Design Decisions
 
-Version 0.8 · 2026-12-05
+Version 0.9 · 2026-12-09
 
 ## Requirements (from kickoff)
 
@@ -91,6 +91,18 @@ Version 0.8 · 2026-12-05
 | D43 | Import picker | On import the writer picks how a script is read: Auto-detect (default), Broadcast conventions, SSML, Audio tags (ElevenLabs) or Audio tags (Google). A chosen profile skips detection; Auto-detect shows its guess for one-tap correction (#44, #45). |
 | D44 | HTML-comment stage directions | Confirmed mapping for D42: a comment whose content matches the cue vocabulary becomes a cue; any other comment becomes a director note (hidden by default). Never spoken or dropped (#67). Whether comments stay valid for authors long term is open. |
 | D45 | Cue vocabulary | Layered lookup (writer terms, active profile, Sightline core list) with synonyms mapped to one canonical cue. Parentheses and HTML comments are matched strictly; any `[word]` is a cue. Matches count toward the load notice with a one-tap spoken-text override. Vendor tag lists are not copied wholesale (open-ended, vendor-specific); profiles map their tags onto the core cues (#14). |
+
+### Round 5: PRISM, placement cycle, AI assist (2026-12-03)
+
+| # | Topic | Decision |
+|---|-------|----------|
+| D64 | Prompter placement | ⌃⌥P cycles **Docked** (below the menu bar, default) → **Top edge** (flush with the screen top, covering the menu bar) → **Hidden** → Docked. Docked/Top is remembered across launches; each placement keeps its own saved frame per display. On notch displays Top covers the menu bar with a black band and the text starts below the notch, so nothing sits behind the camera housing. |
+| D65 | PRISM mode | Third display mode, **PRISM** (*Preemptive Reading In Serial Motion*): one word at a time with the RSVP fixation letter in red at the fixed center point, the previous word dimmed gray to the left and the next word gray to the right, same typeface and size, punctuation attached. Each advance slides the row left (~80 ms). Previous slot is empty at a paragraph start; next slot is empty on a paragraph's last word and during the paragraph beat. Always one word in the center; RSVP's words-per-chunk setting does not apply. Timing and voice pacing as RSVP (D15–D17). |
+| D66 | Mode picker | Display mode is a drop-down (Scroll / RSVP / PRISM), not a segmented control. ⌃⌥M cycles the three. RSVP's small corner look-ahead preview is removed (superseded by PRISM). |
+| D67 | AI providers | Optional AI script assist with three provider kinds: Apple Intelligence on-device (default, offline, nothing leaves the Mac), Anthropic API key, and any OpenAI-compatible endpoint (OpenAI, OpenRouter, local Ollama/LM Studio). API keys live in the macOS Keychain only. Chat subscriptions cannot be connected; only API keys. |
+| D68 | AI privacy | Script text goes to a cloud provider only when the user presses an AI action, only to the provider they configured, after a one-time per-provider notice. Apple Intelligence and local endpoints stay on the machine. Telemetry never includes AI prompts, script text or responses. Amends the D31 "script text never leaves the device" rule for this explicit, user-initiated case. |
+| D69 | AI workflow | Provider, keys and prompt templates are configured in **Settings → AI**. The editor has an **AI side panel**: pick a template, add an optional one-off instruction, then **Improve Selection** or **Improve Whole Script**. Results show as before/after with **Accept / Reject**; Accept is undoable (⌘Z). Nothing is overwritten automatically. |
+| D70 | Prompt templates | Ten built-ins: Teleprompter readability (default), Business presentation, Sales call, Keynote / conference talk, Investor pitch, Video / YouTube, Webinar / training, Internal all-hands / announcement, Press statement / crisis communication, Tighten to time. All preserve Markdown and stage directions and optimize for speaking aloud. Templates can be edited, duplicated, deleted and added; built-ins can be reset. The selected template is the instruction sent to the model. |
 
 ### Pending inputs
 

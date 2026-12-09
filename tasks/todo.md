@@ -62,22 +62,22 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [x] Pedal keys while frontmost (not in text fields); optional global PageUp/PageDown
 - [ ] Test with a physical Bluetooth clicker
 
-## M8 — Telemetry (D30–D32) ✅ (needs Aptabase app key)
+## M8 — Telemetry (D30–D32) ✅
 - [x] `TelemetryBackend` protocol, no-op default, `SIGHTLINE_NO_TELEMETRY` compile flag
 - [x] Aptabase backend (key from build setting `SIGHTLINE_APTABASE_APP_KEY`); MetricKit crash/hang counts; opt-in sheet; sent-events log; resettable install ID
 - [x] Events: app_launched, session_started/ended (tracking share, sync losses, resync jumps, frame-drop share), mode_switched, diagnostics
-- [ ] Create Aptabase app, add key as CI secret / local xcconfig
+- [x] Create Aptabase app, add key as CI secret / local xcconfig (US region; events confirmed arriving)
 - [ ] Proxy check: zero requests before consent
 
 ## M9 — Release pipeline (D21, D23, D24)
 - [x] Set DEVELOPMENT_TEAM (D438B49WZ6)
 - [x] Developer ID Application certificate created (login keychain, valid)
-- [ ] Run scripts/setup-signing-secrets.sh (export .p12 + notary .p8 → GitHub secrets) (Thom)
+- [x] Signing secrets in GitHub (scripts/setup-signing-secrets.sh)
 - [x] `scripts/release.sh`: archive → notarize (`notarytool`) → staple → dmg (untested until signing identity exists)
 - [x] Sparkle 2.10 integrated; updater inactive until `SIGHTLINE_SPARKLE_PUBLIC_KEY` set
 - [x] Sparkle EdDSA keys generated (private key in login keychain); public key in project.yml (Release)
 - [x] Appcast feed on gh-pages; release workflow signs + appends entries (scripts/appcast.sh)
-- [ ] Run scripts/setup-sparkle-secret.sh to put the private key in CI + back it up to the vault (Thom)
+- [x] Sparkle private key in CI (scripts/setup-sparkle-secret.sh)
 - [x] `.github/workflows/release.yml` on `v*` tags: signed+notarized dmg with secrets, unsigned zip prerelease without
 - [x] Homebrew cask template `packaging/sightline.rb`
 - Verified: Release config builds; ad-hoc signature has hardened runtime + audio-input entitlement.
@@ -89,3 +89,16 @@ Decisions referenced as Dn are in `docs/DECISIONS.md`.
 - [ ] Control-window screenshot (blocked by a system permission dialog during capture)
 
 ## Pending inputs
+
+## M11 — Placement cycle, PRISM, AI assist (D64–D70)
+- [x] ⌃⌥P cycles Docked → Top edge → Hidden; placement persisted; per-placement frames; notch band
+- [x] `DisplayMode.prism`; engine treats RSVP/PRISM as serial modes; PRISM uses 1-word chunks
+- [x] `PrismWindow` (prev/current/next per paragraph rules) + unit tests
+- [x] PRISM view: fixed ORP center, gray neighbours, 80 ms slide
+- [x] Mode drop-down; ⌃⌥M cycles three modes; remove RSVP corner look-ahead
+- [x] AI providers: Apple Foundation Models, Anthropic, OpenAI-compatible; keys in Keychain
+- [x] Prompt template library (10 built-ins, edit/duplicate/delete/add/reset) + tests
+- [x] Settings → AI tab; one-time cloud notice; PRIVACY.md
+- [x] Editor AI side panel: template, instruction, Improve Selection / Whole Script, before/after, Accept (undoable) / Reject
+- [x] Verify: build, 64 tests, offscreen renders of the AI panel and Settings → AI
+- [ ] Live check (needs the user's running instance closed): PRISM slide, ⌃⌥P cycle, a real AI rewrite + ⌘Z

@@ -15,7 +15,7 @@ The `.xcodeproj` is generated and gitignored; `project.yml` is the source of tru
 
 ## Rules
 
-- Privacy is a product feature: never send audio, transcripts, script text, or file names/paths off device. New telemetry events must be listed in `PRIVACY.md`.
+- Privacy is a product feature: never send audio, transcripts, script text, or file names/paths off device. The one exception is the user-initiated AI assist to the cloud provider they configured (D68). New telemetry events must be listed in `PRIVACY.md`.
 - Telemetry is opt-in, behind the `Telemetry` protocol; nothing is sent before consent.
 - Speech recognition is on-device only (`SpeechAnalyzer`).
 - Keep code sandbox-friendly (security-scoped bookmarks for file access) even though v1 ships unsandboxed.

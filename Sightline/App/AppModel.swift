@@ -12,6 +12,7 @@ final class AppModel {
     let engine: PlaybackEngine
     let voice = VoiceEngine()
     let telemetry = TelemetryCenter()
+    let ai = AIAssistant()
     @ObservationIgnored let updater = Updater()
     @ObservationIgnored let prompter: PrompterController
     @ObservationIgnored private let hotKeys = HotKeyCenter()
@@ -22,6 +23,8 @@ final class AppModel {
     /// Requested editor line selection (jump-to-line, D9).
     var editorJump: EditorJump?
     var showConsent = false
+    /// Black band at the top of the strip that keeps text out from behind the notch (D64).
+    var prompterTopInset: CGFloat = 0
 
     init() {
         settings = AppSettings()
@@ -32,6 +35,15 @@ final class AppModel {
         store.onTextChange = { [weak self] doc in self?.textChanged(doc) }
         voice.onSignal = { [weak self] s in self?.engine.voice = s }
         voice.positionProvider = { [weak self] in self?.engine.wordIndex ?? 0 }
+        // Only the provider type, scope and outcome; never prompts or script text (D68).
+        ai.onFinish = { [weak self] provider, scope, outcome in
+            self?.telemetry.track("ai_rewrite", [
+                "provider": .label(provider.rawValue), "scope": .label(scope.rawValue), "outcome": .label(outcome),
+            ])
+        }
+        prompter.onTopInsetChange = { [weak self] inset in
+            if self?.prompterTopInset != inset { self?.prompterTopInset = inset }
+        }
     }
 
     func launch() {
@@ -180,10 +192,10 @@ final class AppModel {
         case .slower: settings.nudgeWPM(-10)
         case .biggerText: settings.nudgeFont(4)
         case .smallerText: settings.nudgeFont(-4)
-        case .toggleMode: setMode(engine.mode == .scroll ? .rsvp : .scroll)
+        case .toggleMode: setMode(engine.mode.next)
         case .stepForward: engine.step(1); voice.resetAlignment()
         case .stepBack: engine.step(-1); voice.resetAlignment()
-        case .togglePrompter: prompter.toggleVisible(prompterRoot)
+        case .togglePrompter: prompter.cyclePlacement(prompterRoot)
         }
     }
 

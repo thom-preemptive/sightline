@@ -83,6 +83,7 @@ struct SightlineCommands: Commands {
             Divider()
             Button("Scroll Mode") { app.setMode(.scroll) }.keyboardShortcut("1")
             Button("RSVP Mode") { app.setMode(.rsvp) }.keyboardShortcut("2")
+            Button("PRISM Mode") { app.setMode(.prism) }.keyboardShortcut("3")
             Divider()
             Button("Faster") { app.settings.nudgeWPM(10) }.keyboardShortcut("]")
             Button("Slower") { app.settings.nudgeWPM(-10) }.keyboardShortcut("[")
@@ -94,7 +95,7 @@ struct SightlineCommands: Commands {
             }
             Toggle("Mirror", isOn: Binding(get: { app.settings.s.appearance.mirror }, set: { app.settings.s.appearance.mirror = $0 }))
             Divider()
-            Button("Show / Hide Prompter") { app.prompter.toggleVisible(app.prompterRoot) }
+            Button("Cycle Prompter: Docked / Top / Hidden") { app.prompter.cyclePlacement(app.prompterRoot) }
                 .keyboardShortcut("p", modifiers: [.command, .shift])
             Button("Re-center Under Camera") { app.prompter.resetFrame() }
             Divider()

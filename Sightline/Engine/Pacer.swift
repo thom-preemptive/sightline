@@ -15,7 +15,7 @@ struct Pacer: Sendable {
         var sinceAlignment: Double
         /// Seconds since voice activity was last detected.
         var sinceSpeech: Double
-        /// Words in the RSVP chunk on screen (for hold-until-caught-up).
+        /// Words in the RSVP/PRISM chunk on screen (for hold-until-caught-up).
         var chunkWords: Int = 1
     }
 
@@ -39,7 +39,7 @@ struct Pacer: Sendable {
                 // Lost or not yet acquired: behave like the activity gate.
                 return (i.sinceSpeech <= speechHangover ? 1 : 0, .gate)
             }
-            let lead = i.displayMode == .rsvp ? Double(i.chunkWords + 1) : scrollLead
+            let lead = i.displayMode.isSerial ? Double(i.chunkWords + 1) : scrollLead
             let ahead = i.position - Double(spoken)
             // Hold when the display is a full lead ahead; ease off as it approaches.
             let f = min(1, max(0, (lead - ahead) / lead))

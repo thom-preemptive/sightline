@@ -12,6 +12,8 @@ struct EditorJump: Equatable {
 struct MarkdownEditor: NSViewRepresentable {
     @Binding var text: String
     var jump: EditorJump?
+    /// Lets the AI panel read the selection and apply undoable edits (D69).
+    var bridge: EditorBridge?
 
     func makeCoordinator() -> Coordinator { Coordinator(self) }
 
@@ -30,6 +32,7 @@ struct MarkdownEditor: NSViewRepresentable {
         tv.string = text
         MarkdownHighlighter.apply(to: tv.textStorage!)
         context.coordinator.textView = tv
+        bridge?.textView = tv
         return scroll
     }
 
@@ -71,6 +74,10 @@ struct MarkdownEditor: NSViewRepresentable {
             guard let tv = textView else { return }
             MarkdownHighlighter.apply(to: tv.textStorage!)
             parent.text = tv.string
+        }
+
+        func textViewDidChangeSelection(_ notification: Notification) {
+            parent.bridge?.selectionChanged()
         }
     }
 }
